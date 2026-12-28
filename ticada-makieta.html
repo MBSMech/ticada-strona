@@ -181,8 +181,17 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 clamp(32px,4vw,48px)}
 .nums div{border:1px solid var(--line);border-radius:18px;padding:16px 20px}.nums dt{font-size:15px;color:var(--soft)}.nums dd{margin:2px 0 0;font:600 24px/1.2 Jost,sans-serif}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,48px) clamp(32px,6vw,80px)}.cols h3{font-size:26px;margin:0 0 12px}.cols ol{margin:0;padding-left:1.3em}.cols ol li{margin:0 0 10px;padding-left:4px}
-.price{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;margin-top:clamp(32px,4vw,48px);padding-top:28px;border-top:1px solid var(--line)}.price p{margin:0}.price span{display:block;font-size:15px;color:var(--soft)}.price b{font:600 30px/1.2 Jost,sans-serif}.price .btn{margin-left:auto}
-@media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.price .btn{margin-left:0;width:100%}}
+.withbook{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 clamp(32px,4vw,60px)}
+.intro{display:grid;gap:16px;justify-items:start;align-content:start}.intro>p{max-width:62ch}.intro img{width:100%;aspect-ratio:16/9;border-radius:26px;margin:8px 0 0;object-fit:cover}
+.book{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.book form{display:grid;gap:16px}.book h3{font-size:26px;margin:0}.opts{display:grid;gap:10px}
+.opts label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer;font-weight:400}
+.opts label:hover{border-color:var(--sky)}.opts label:has(:checked){border-color:var(--sun);background:#f9df5c1a}.opts label:has(:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+.opts input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--sun)}.opts b{display:block;font-size:17px}.opts small{color:var(--soft);font-size:14px}.opts strong{font:600 20px/1 Jost,sans-serif;white-space:nowrap}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
+#sum{margin:0;padding:12px 16px;border-radius:12px;background:var(--bg);font-weight:600}
+@media(max-width:1000px){.withbook{grid-template-columns:minmax(0,1fr)}.book{grid-column:1;grid-row:auto;position:static;margin-top:28px;width:100%}}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.split .trio img{border-radius:14px;aspect-ratio:3/2}
 .th{font-size:30px;margin:44px 0 18px}
 .trm{display:grid;grid-template-columns:1.2fr 1fr 1.3fr auto;gap:18px;align-items:center;padding:16px 22px;background:var(--card,#fff)}
@@ -280,7 +289,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="head"><h2>Od pierwszej lekcji do Dive Mastera</h2><p>Każdy stopień otwiera następny. Możesz zatrzymać się na dowolnym.</p></div>
     <ol class="path">
       <li><b>Pierwsza lekcja</b><span>55 minut w basenie, 350 zł</span></li>
-      <li><b>Open Water Diver</b><span>Nurkujesz do 18 m, od 2600 zł</span></li>
+      <li><b>Open Water Diver</b><span>Nurkujesz do 18 m, od 2300 zł</span></li>
       <li><b>Advanced OWD</b><span>Nowe rodzaje nurkowań, 1000 zł</span></li>
       <li><b>Rescue Diver</b><span>Uczysz się pomagać innym, 1300 zł</span></li>
       <li><b>Dive Master</b><span>Pracujesz z instruktorem, od 2200 zł</span></li>
@@ -347,14 +356,25 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="depth" id="depth"></div>
   </div></section>
 
-  <section class="band" id="owd"><div class="wrap split">
-    <div><h2>Kurs Open Water Diver</h2>
+  <section class="band" id="owd"><div class="wrap withbook">
+    <div class="intro"><h2>Kurs Open Water Diver</h2>
       <p>To podstawowy kurs nurkowania z certyfikatem SSI, który honorują centra nurkowe na całym świecie. Zaczynasz od zera: najpierw ćwiczysz na basenie, potem schodzisz z instruktorem pod wodę w Zatoce Gdańskiej lub Jeziorze Białym.</p>
       <p>Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień. Instruktor nie musi Wam już towarzyszyć.</p>
-      <div class="row"><button class="btn" data-join="Open Water Diver">Zapisz się na kurs</button><a class="btn line" href="#album-owd">Zobacz zdjęcia</a></div></div>
-    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
-  </div>
-  <div class="wrap course">
+      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
+      <a class="ph" href="#album-owd">Zobacz zdjęcia z kursu</a></div>
+    <aside class="book" aria-labelledby="bh"><form id="book">
+      <h3 id="bh">Zarezerwuj kurs</h3>
+      <div class="opts" role="radiogroup" aria-labelledby="bh">
+        <label><input type="radio" name="kurs" value="2600" data-n="Kurs w grupie" checked><span><b>Kurs w grupie</b><small>Do 4 osób na instruktora</small></span><strong>2600 zł</strong></label>
+        <label><input type="radio" name="kurs" value="2300" data-n="Kurs rodzinny"><span><b>Kurs rodzinny</b><small>Uczycie się razem z bliskimi</small></span><strong>2300 zł</strong></label>
+        <label><input type="radio" name="kurs" value="3600" data-n="Kurs indywidualny"><span><b>Kurs indywidualny</b><small>Instruktor tylko dla Ciebie</small></span><strong>3600 zł</strong></label>
+      </div>
+      <label>Termin rozpoczęcia<select id="bdate"><option data-do="2027-01-14">14.01.2027, czwartek</option><option>Inny, do ustalenia</option></select></label>
+      <p class="sum"><span>Cena kursu</span><output id="bprice">2600 zł</output></p>
+      <button class="btn" type="button" id="bgo" data-join="Open Water Diver">Zapisz się na kurs</button>
+      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
+    </form></aside>
+    <div class="course">
     <dl class="nums"><div class="now" data-do="2027-01-14"><dt>Najbliższy start</dt><dd>14.01.2027</dd></div><div><dt>Wiek</dt><dd>od 10 lat</dd></div><div><dt>Basen</dt><dd>6 zajęć</dd></div><div><dt>Wody otwarte</dt><dd>4 nurkowania</dd></div><div><dt>Głębokość</dt><dd>do 18 m</dd></div><div><dt>Czas szkolenia wg SSI</dt><dd>16–32 godz.</dd></div></dl>
     <div class="cols">
       <div><h3>Jak przebiega kurs</h3><ol><li><b>Teoria.</b> Uczysz się w aplikacji MySSI, we własnym tempie.</li><li><b>Basen.</b> Na jednego instruktora przypadają najwyżej 4 osoby. Ruchome dno pozwala dopasować głębokość do zajęć, maksymalnie do 4,5 m.</li><li><b>Wody otwarte.</b> Powtarzasz ćwiczenia w morzu lub jeziorze.</li><li><b>Egzamin.</b> Zdajesz test z teorii i dostajesz certyfikat w telefonie.</li></ol></div>
@@ -362,7 +382,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
       <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Kompletny sprzęt nurkowy na czas kursu</li><li>Materiały do nauki w aplikacji MySSI</li><li>Wejścia na basen</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić</li></ul></div>
       <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 10 lat</li><li>Badań lekarskich</li><li>Podstaw pływania</li></ul><p>Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.</p></div>
     </div>
-    <div class="price"><p><span>Kurs w grupie, do 4 osób na instruktora</span><b>2600 zł</b></p><p><span>Kurs indywidualny</span><b>3600 zł</b></p><button class="btn" data-join="Open Water Diver">Zapisz się na kurs</button></div>
+    </div>
   </div></section>
 
   <section class="band pale" id="serwis"><div class="wrap split">
@@ -529,6 +549,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 <dialog id="join" aria-labelledby="jt"><form id="form">
   <h2 id="jt" style="font-size:32px">Zapisz się</h2>
   <label>Co Cię interesuje?<select id="what"></select></label>
+  <p id="sum" hidden></p>
   <label>Imię i nazwisko<input id="who" autocomplete="off" required></label>
   <label>Telefon<input id="tel" type="tel" autocomplete="off" required></label>
   <p id="ok" hidden>Tak wyglądałoby potwierdzenie. To makieta, więc nic nie zostało wysłane.</p>
@@ -540,7 +561,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],U='
 // k: start | dalej | spec | dzieci | klub
 const C=[
  ['start','Pierwsza lekcja nurkowania','55 min w wodzie, basen','Pierwsze oddechy pod wodą pod opieką instruktora. Sprzęt i wejście na basen w cenie.','350 zł','2020/03/Kurs-AOWD-3-1.jpg'],
- ['start','Open Water Diver','Od 10 lat, do 18 m','Podstawowy kurs, do 4 osób na instruktora. Po nim nurkujesz z partnerem na całym świecie.','od 2600 zł','2020/03/Kurs-AOWD-7-1.jpg'],
+ ['start','Open Water Diver','Od 10 lat, do 18 m','Podstawowy kurs, do 4 osób na instruktora. Po nim nurkujesz z partnerem na całym świecie.','od 2300 zł','2020/03/Kurs-AOWD-7-1.jpg'],
  ['dalej','Advanced OWD','Od 15 lat, po OWD','Próbujesz różnych rodzajów nurkowań i nabierasz pewności.','1000 zł','2020/03/Kurs-AOWD-10.jpg'],
  ['dalej','Rescue Diver','Od 15 lat','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/Kurs-AOWD-17.jpg'],
  ['dalej','Dive Master','Od 18 lat, 40 nurkowań na start','Pierwszy stopień zawodowy: przewodnik i pomocnik instruktora.','od 2200 zł','2020/03/Wrakowe-8.jpg'],
@@ -606,7 +627,7 @@ const week=()=>{
  $('#range').textContent=fmt(mon)+' – '+fmt(plus(mon,6));$('#prev').disabled=wk<=first;
  $('#week').innerHTML=DAYS.map((d,i)=>{const L=list.filter(w=>w[0]==i),dt=fmt(plus(mon,i));return L.length?`<div class="day"><div class="date"><b>${d}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${t=='n'?'Nurkowanie':'Pływanie'}</span>${j?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''}).join('')};
 week();
-$$('[data-do]').forEach(x=>x.hidden=now>new Date(x.dataset.do+'T23:59')); // znika po terminie
+$$('[data-do]').forEach(x=>now>new Date(x.dataset.do+'T23:59')&&x.remove()); // znika po terminie
 $('#prev').onclick=()=>{wk--;week()};$('#next').onclick=()=>{wk++;week()};
 $('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#filter button').forEach(x=>x.setAttribute('aria-pressed',x==b));flt=b.dataset.f;week()};
 
@@ -658,7 +679,11 @@ $('#terms').innerHTML=T.filter(t=>new Date(t[5]+'T23:59')>now).map(([d,l,c,p,m])
 
 // zapisy
 $('#what').innerHTML=['Jeszcze nie wiem','Pływanie',...X.map(t=>t.n),'Wyprawa: Malediwy',...T.map(t=>'Malediwy '+t[0]),'Nurkowa rekreacja',...C.map(c=>c[1]),...G.map(g=>g[0]),'Serwis sprzętu nurkowego','Zakup sprzętu nurkowego'].map(n=>`<option>${n}</option>`).join('');
-document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;$('#what').value=b.dataset.join||'Jeszcze nie wiem';$('#jt').textContent=/^(Serwis|Zakup)/.test(b.dataset.join)?'Zapytaj o sprzęt':'Zapisz się';$('#ok').hidden=true;$('#join').showModal()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;$('#what').value=b.dataset.join||'Jeszcze nie wiem';$('#jt').textContent=/^(Serwis|Zakup)/.test(b.dataset.join)?'Zapytaj o sprzęt':'Zapisz się';$('#ok').hidden=true;$('#sum').hidden=b.id!='bgo';$('#join').showModal()});
+// panel z cenami kursu OWD
+const book=()=>{const o=$('#book [name=kurs]:checked'),d=$('#bdate').value;$('#bprice').textContent=o.value+' zł';$('#sum').textContent=`${o.dataset.n}, ${o.value} zł. Termin: ${d[0].toLowerCase()+d.slice(1)}`};
+$('#book').onchange=book;$('#book').onsubmit=e=>e.preventDefault();book();
+$('#what').onchange=()=>$('#sum').hidden=true;
 $('#close').onclick=()=>$('#join').close();
 $('#form').onsubmit=e=>{e.preventDefault();$('#ok').hidden=false};
 
