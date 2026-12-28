@@ -188,7 +188,7 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .opts label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer;font-weight:400}
 .opts label:hover{border-color:var(--sky)}.opts label:has(:checked){border-color:var(--sun);background:#f9df5c1a}.opts label:has(:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
 .opts input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--sun)}.opts b{display:block;font-size:17px}.opts small{color:var(--soft);font-size:14px}.opts strong{font:600 20px/1 Jost,sans-serif;white-space:nowrap}
-.sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output,.sum strong{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
+.line{display:flex;justify-content:space-between;gap:12px;margin:0}.line span{color:var(--soft)}.sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output,.sum strong{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
 #sum{margin:0;padding:12px 16px;border-radius:12px;background:var(--bg);font-weight:600}
 @media(max-width:1000px){.withbook{grid-template-columns:minmax(0,1fr)}.book{grid-column:1;grid-row:auto;position:static;margin-top:28px;width:100%}}
 @media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:last-child:nth-child(odd){grid-column:1/-1}}
@@ -341,7 +341,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="head"><h2>Wybierz kurs</h2></div>
     <div class="tabs" id="kinds"></div>
     <div class="cards" id="courses"></div>
-    <p class="mini">Przy specjalizacjach opłata certyfikacyjna i wypożyczenie sprzętu mogą być płatne osobno.</p>
+    <p class="mini">Do ceny specjalizacji doliczamy opłatę certyfikacyjną. Pełną kwotę znajdziesz po kliknięciu „Więcej”.</p>
   </div></section>
 
   <section class="band navy"><div class="wrap split">
@@ -653,9 +653,9 @@ const C=[
  ['dalej','Rescue Diver','Od 15 lat, po AOWD','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/DSC_0872.jpg'],
  ['dalej','Dive Master','Od 18 lat, 40 nurkowań na start','Pierwszy stopień zawodowy: przewodnik i pomocnik instruktora.','od 2200 zł','2020/03/Wrakowe-8.jpg'],
  ['spec','Nurkowanie wrakowe','Od 15 lat, 4 nurkowania','Bezpieczna technika na wrakach zatoki.','1000 zł','2020/03/Wrakowe-2.jpg'],
- ['spec','Suche skafandry','Specjalizacja SSI','Ciepło i komfort w zimnych wodach przez cały rok.','850 zł','2020/03/Podlodowe-10.jpg'],
- ['spec','Nawigacja podwodna','Po OWD, 3 nurkowania','Kompas, punkty odniesienia i szacowanie odległości.','600 zł','2020/03/Kurs-AOWD-13.jpg'],
- ['spec','Deep Diver','Od 15 lat, do 40 m','Cztery nurkowania na głębokości od 20 do 40 m.','600 zł','2020/03/Wrakowe-12.jpg'],
+ ['spec','Suche skafandry','Po OWD, 2 nurkowania','Ciepło i komfort w zimnych wodach przez cały rok.','850 zł','2020/03/Skafandry-8.jpeg'],
+ ['spec','Nawigacja podwodna','Po OWD, 3 nurkowania','Kompas, punkty odniesienia i szacowanie odległości.','600 zł','2020/02/nurkowanie-8.jpg'],
+ ['spec','Deep Diver','Od 15 lat, do 40 m','Cztery nurkowania na głębokości od 20 do 40 m.','600 zł','2020/03/Deep-Diver-13.jpg'],
  ['spec','Nurkowanie podlodowe','Od 18 lat, 3 nurkowania','Planowanie i zabezpieczanie nurkowań pod lodem.','500 zł','2020/03/Podlodowe-20.jpg'],
  ['dzieci','Bubblemaker','Od 8 lat, około 2 godzin','Pierwsze nurkowanie w formie zabawy na basenie.','od 450 zł','2020/03/bubblemaker-2.jpg'],
  ['dzieci','Seal Team','Od 8 lat, 5 zajęć','Pływalność, poszukiwania i fotografowanie pod wodą.','od 700 zł','2020/03/bubblemaker-4.jpg'],
@@ -685,8 +685,11 @@ const A=[
  {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#owd',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
  {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#aowd',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
  {id:'rescue',t:'Kurs Rescue Diver',s:'Ćwiczenia ratownicze',k:['Kursy nurkowe','Ratownictwo'],r:['Rescue Diver'],h:'#rescue',p:N(M+'DSC_',['0872','0867','0868','0869','0870','0871','0873','0874','0875','0879','0882','0889','0890'])},
- {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#kursy',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
- {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#kursy',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
+ {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#nurkowanie-wrakowe',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
+ {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#nurkowanie-podlodowe',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
+ {id:'deep-diver',t:'Deep Diver',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Deep Diver'],h:'#deep-diver',p:N(M+'Deep-Diver-',[13,11,12,14,7,1,2,3,4,5,6])},
+ {id:'suche-skafandry',t:'Suche skafandry',s:'Specjalizacja SSI',k:['Kursy nurkowe'],r:['Suche skafandry'],h:'#suche-skafandry',p:[M+'Skafandry-8.jpeg',...N(M+'Skafandry-',[7,1,2,3,4,5,6])]},
+ {id:'nawigacja-podwodna',t:'Nawigacja podwodna',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nawigacja podwodna'],h:'#nawigacja-podwodna',p:N('2020/02/nurkowanie-',['8.jpg','7.jpg','2-1.jpeg','3.jpg','4.jpg','1-1.jpg','5.jpg','6.jpg','9-1.jpeg'],'')},
  {id:'torpedownia',t:'Nurkowanie przy Torpedowni',s:'Zatoka Gdańska',k:['Wyprawy'],r:[],h:'#nurkowanie',p:N(M+'Torpedownia-',[11,1,2,3,4,5,7,9,13,15,17,19,21,23,29,31])},
  {id:'bubblemaker',t:'Bubblemaker',s:'Od 8 lat',k:['Kursy nurkowe','Dzieci i młodzież'],r:['Bubblemaker'],h:'#kursy',p:N(M+'bubblemaker-',[4,1,2,3,5,6,7,8])},
  {id:'seal',t:'Seal Team',s:'Od 8 lat',k:['Kursy nurkowe','Dzieci i młodzież'],r:['Seal Team'],h:'#kursy',p:N(M+'SealTeam-',[3,1,4,5,6,8,9,10,11,12])},
@@ -700,6 +703,46 @@ const A=[
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
 const PAGE={'Pierwsza lekcja nurkowania':'pierwsza-lekcja','Open Water Diver':'owd','Advanced OWD':'aowd','Rescue Diver':'rescue'}; // kursy z własną stroną
+// specjalizacje: każda strona powstaje z tych danych. cena = kurs, cert = opłata certyfikacyjna
+const S=[
+{id:'nurkowanie-wrakowe',al:'wrakowe',n:'Nurkowanie wrakowe',cena:1000,cert:200,img:'2020/03/Wrakowe-12.jpg',
+ o:['Wraki przyciągają nurków historią i życiem, które się na nich osiedla. Na specjalizacji SSI Wreck Diving uczysz się nurkować nad wrakiem i wokół niego, bez wpływania do środka.','Najpierw poznajesz teorię, a potem ćwiczysz na wrakach Zatoki Gdańskiej. Po kursie dostajesz certyfikat SSI Wreck Diving.'],
+ l:[['Wiek','od 15 lat'],['Stopień','po AOWD'],['Głębokość','do 30 m'],['Nurkowania','4 na wrakach'],['Czas według SSI','5–10 godzin'],['Certyfikat','SSI Wreck Diving']],
+ u:['Planować bezpieczne nurkowanie na wraku','Używać kołowrotka i szpulki','Dokładniej kontrolować pływalność przy wraku','Nawigować w nowym miejscu'],
+ c:['Wykłady teoretyczne','4 nurkowania na wrakach z instruktorem','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu jest płatne osobno.',
+ w:['Ukończone 15 lat','Certyfikat AOWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania','Boja, kołowrotek, przyrząd do cięcia sieci i oświetlenie'],g:'Zatoka Gdańska'},
+{id:'suche-skafandry',al:'suche-skafandry',n:'Suche skafandry',cena:850,cert:250,img:'2020/03/Skafandry-8.jpeg',
+ o:['Suchy skafander daje ciepło w zimnej wodzie, także podczas kilku nurkowań jednego dnia. Nie musisz też co chwilę wkładać mokrej pianki.','Specjalizacja SSI Dry Suit Diving uczy, jak używać go bezpiecznie i wygodnie. Po kursie dostajesz certyfikat SSI Dry Suit Diving.'],
+ l:[['Wiek','od 12 lat'],['Stopień','po OWD'],['Głębokość','do 30 m'],['Nurkowania','2 w skafandrze'],['Czas według SSI','10–15 godzin'],['Certyfikat','SSI Dry Suit Diving']],
+ u:['Korzystać z suchego skafandra i jacketu','Nurkować w skafandrze bezpiecznie i wygodnie','Reagować na sytuacje awaryjne typowe dla suchego skafandra','Oceniać, kiedy suchy skafander sprawdzi się najlepiej'],
+ c:['Suchy skafander na czas kursu','Wykłady teoretyczne','2 nurkowania z instruktorem','Materiały w wersji elektronicznej'],p:'',
+ w:['Ukończone 12 lat','Certyfikat OWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
+{id:'nawigacja-podwodna',al:'nawigacja-podwodna',n:'Nawigacja podwodna',cena:600,cert:200,img:'2020/02/nurkowanie-8.jpg',
+ o:['Na specjalizacji SSI Navigation uczysz się pewnie wyznaczać trasę pod wodą i wracać do wybranego miejsca. Dzięki temu nurkujesz bezpieczniej i więcej zauważasz po drodze.','Łączysz pracę z kompasem z nawigacją naturalną. Po kursie dostajesz certyfikat SSI Navigation.'],
+ l:[['Wiek','od 10 lat'],['Stopień','po OWD'],['Głębokość','do 30 m'],['Nurkowania','3 z kompasem'],['Czas według SSI','5–10 godzin'],['Certyfikat','SSI Navigation']],
+ u:['Używać kompasu nurkowego','Orientować się według naturalnych punktów','Szacować przepłyniętą odległość','Odpłynąć i wrócić w wyznaczone miejsce','Pływać po podstawowych wzorach nawigacyjnych'],
+ c:['Zajęcia teoretyczne','3 nurkowania z przyrządami nawigacyjnymi','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu jest płatne osobno.',
+ w:['Ukończone 10 lat','Certyfikat OWD, Junior OWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
+{id:'deep-diver',al:'deep-diver',n:'Deep Diver',cena:600,cert:160,img:'2020/03/Deep-Diver-13.jpg',
+ o:['Wiele ciekawych miejsc leży głębiej niż 20 metrów. Specjalizacja SSI Deep Diving przygotowuje Cię do nurkowań na głębokości od 18 do 40 m.','To także wstęp do bardziej zaawansowanych kursów. Po ukończeniu dostajesz certyfikat SSI Deep Diving.'],
+ l:[['Wiek','od 15 lat'],['Stopień','po AOWD'],['Głębokość','do 40 m'],['Nurkowania','4 głębokie'],['Czas według SSI','10–15 godzin'],['Certyfikat','SSI Deep Diving']],
+ u:['Planować głębokie nurkowanie i bezpiecznie je kończyć','Sprawnie korzystać z komputera nurkowego','Obliczać zużycie gazu'],
+ c:['Wykłady teoretyczne','4 nurkowania na głębokości od 20 do 40 m','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu jest płatne osobno.',
+ w:['Ukończone 15 lat','Certyfikat AOWD lub równorzędny','Co najmniej 5 zalogowanych nurkowań na 20–30 m','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
+{id:'nurkowanie-podlodowe',al:'podlodowe',n:'Nurkowanie podlodowe',cena:500,cert:160,img:'2020/03/Podlodowe-20.jpg',
+ o:['Nurkowanie pod lodem to niezapomniane przeżycie, ale wymaga szczególnego przygotowania.','Na kursie uczysz się bezpiecznie planować, organizować i zabezpieczać takie nurkowanie. Termin zależy od lodu.'],
+ l:[['Wiek','od 18 lat'],['Stopień','po AOWD'],['Pod lodem','3 nurkowania']],
+ u:['Planować i organizować nurkowanie pod lodem','Zabezpieczać nurków','Dobierać sprzęt do nurkowania pod lodem','Radzić sobie z zagrożeniami'],
+ c:['Zajęcia teoretyczne','3 nurkowania podlodowe','Sprzęt do asekuracji: uprzęże, liny, kołowrotki i śruby','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu nurkowego jest płatne osobno.',
+ w:['Ukończone 18 lat','Certyfikat AOWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Jezioro Narie, Kretowiny'}];
+const ticks=a=>`<ul class="ticks">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('[data-view=galeria]').insertAdjacentHTML('beforebegin',S.map(t=>`<main data-view="${t.id}" data-nav="nurkowanie" hidden><section class="band"><div class="wrap withbook">
+<div class="intro"><a class="ph" href="#kursy" data-kind="spec">← Wszystkie kursy</a><h1>${t.n}</h1>${t.o.map(x=>`<p>${x}</p>`).join('')}<img loading="lazy" src="${U+t.img}" alt="${t.n}"><a class="ph" href="#album-${t.al}">Zobacz zdjęcia z kursu</a></div>
+<aside class="book" aria-label="Zapisy: ${t.n}"><div class="in"><h3>Zarezerwuj kurs</h3><p class="line"><span>Kurs</span><b>${t.cena} zł</b></p><p class="line"><span>Opłata certyfikacyjna</span><b>${t.cert} zł</b></p><p class="sum"><span>Razem</span><strong>${t.cena+t.cert} zł</strong></p><button class="btn" type="button" data-join="${t.n}">Zapisz się na kurs</button><p class="ask">Termin ustalimy telefonicznie: <a href="tel:+48509412001">509 412 001</a></p></div></aside>
+<div class="course"><dl class="nums">${t.l.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+<div class="cols"><div><h3>Czego się nauczysz</h3>${ticks(t.u)}</div><div><h3>Co jest w cenie</h3>${ticks(t.c)}${t.p?`<p>${t.p}</p>`:''}</div><div><h3>Wymagania</h3>${ticks(t.w)}</div><div><h3>Gdzie nurkujemy</h3><p style="margin:0">${t.g}</p></div></div></div>
+</div></section></main>`).join(''));
+S.forEach(t=>PAGE[t.n]=t.id);
 const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${PAGE[n]?'':zdj(n)}<div class="foot"><strong>${p}</strong>${PAGE[n]?`<a class="btn dark" href="#${PAGE[n]}" aria-label="Więcej o kursie ${n}">Więcej</a>`:`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
@@ -787,7 +830,7 @@ glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
- const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#pierwsza-lekcja':'Zobacz lekcję','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#pierwsza-lekcja':'Zobacz lekcję','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h]||'Zobacz kurs';
  $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
