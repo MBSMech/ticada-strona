@@ -184,11 +184,11 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .withbook{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0 clamp(32px,4vw,60px)}
 .intro{display:grid;gap:16px;justify-items:start;align-content:start}.intro>p{max-width:62ch}.intro img{width:100%;aspect-ratio:16/9;border-radius:26px;margin:8px 0 0;object-fit:cover}
 .book{grid-column:2;grid-row:1/3;align-self:start;position:sticky;top:92px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.book form{display:grid;gap:16px}.book h3{font-size:26px;margin:0}.opts{display:grid;gap:10px}
+.book form,.book .in{display:grid;gap:16px}.book h3{font-size:26px;margin:0}.opts{display:grid;gap:10px}
 .opts label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border:2px solid var(--line);border-radius:16px;cursor:pointer;font-weight:400}
 .opts label:hover{border-color:var(--sky)}.opts label:has(:checked){border-color:var(--sun);background:#f9df5c1a}.opts label:has(:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
 .opts input{width:20px;height:20px;min-height:0;margin:0;padding:0;accent-color:var(--sun)}.opts b{display:block;font-size:17px}.opts small{color:var(--soft);font-size:14px}.opts strong{font:600 20px/1 Jost,sans-serif;white-space:nowrap}
-.sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
+.sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output,.sum strong{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
 #sum{margin:0;padding:12px 16px;border-radius:12px;background:var(--bg);font-weight:600}
 @media(max-width:1000px){.withbook{grid-template-columns:minmax(0,1fr)}.book{grid-column:1;grid-row:auto;position:static;margin-top:28px;width:100%}}
 @media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
@@ -426,7 +426,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 
   <section class="band navy"><div class="wrap split top">
     <h2>Przed wyjazdem</h2>
-    <div><ul class="ticks"><li>Paszport ważny co najmniej 6 miesięcy od daty powrotu</li><li>Certyfikat nurkowy i logbook</li><li>Brakuje Ci stopnia? AOWD zrobisz u nas przed wyprawą</li></ul>
+    <div><ul class="ticks"><li>Paszport ważny co najmniej 6 miesięcy od daty powrotu</li><li>Certyfikat nurkowy i logbook</li><li>Brakuje Ci stopnia? <a href="#aowd">AOWD</a> zrobisz u nas przed wyprawą</li></ul>
       <p>Safari w Egipcie i na Malediwach organizuje Nautica Safari, wpis do rejestru organizatorów turystyki nr Z/7/2012. Ticada jest agentem Nautica Safari. Wyprawę na Raja Ampat organizuje Activtour.</p>
       <a class="btn" href="#kursy">Zobacz kursy</a></div>
   </div></section>
@@ -487,7 +487,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 </main>
 
 <!-- ============ KURS OWD ============ -->
-<main data-view="owd" hidden>
+<main data-view="owd" data-nav="nurkowanie" hidden>
   <section class="band"><div class="wrap withbook">
     <div class="intro"><a class="ph" href="#kursy">← Wszystkie kursy</a><h1>Kurs Open Water Diver</h1>
       <p>To podstawowy kurs nurkowania z certyfikatem SSI, który honorują centra nurkowe na całym świecie. Zaczynasz od zera: najpierw ćwiczysz na basenie, potem schodzisz z instruktorem pod wodę w Zatoce Gdańskiej lub Jeziorze Białym.</p>
@@ -513,6 +513,33 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
       <div><h3>Czego się nauczysz</h3><ul class="ticks"><li>Składać i sprawdzać sprzęt z partnerem</li><li>Zanurzać się i wynurzać w bezpiecznym tempie</li><li>Usuwać wodę z maski i odzyskiwać automat</li><li>Utrzymywać pływalność, czyli swobodnie unosić się w wodzie</li><li>Dzielić się powietrzem, gdy partnerowi go zabraknie</li><li>Robić przystanek bezpieczeństwa i używać bojki</li></ul></div>
       <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Kompletny sprzęt nurkowy na czas kursu</li><li>Materiały do nauki w aplikacji MySSI</li><li>Wejścia na basen</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić</li></ul></div>
       <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 10 lat</li><li>Badań lekarskich</li><li>Podstaw pływania</li></ul><p>Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.</p></div>
+    </div>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ KURS AOWD ============ -->
+<main data-view="aowd" data-nav="nurkowanie" hidden>
+  <section class="band"><div class="wrap withbook">
+    <div class="intro"><a class="ph" href="#kursy" data-kind="dalej">← Wszystkie kursy</a><h1>Kurs Advanced OWD</h1>
+      <p>To drugi stopień po Open Water Diver. Możesz zacząć zaraz po kursie podstawowym. W ciągu 5 nurkowań sprawdzasz różne rodzaje nurkowania, a instruktor pomaga Ci poprawić technikę.</p>
+      <p>Po kursie nurkujesz do 30 m i możesz wybrać specjalizacje, które najbardziej Ci się spodobały.</p>
+      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Torpedownia-11.jpg" alt="Nurek z latarką w zielonej wodzie Zatoki Gdańskiej">
+      <a class="ph" href="#album-aowd">Zobacz zdjęcia z kursu</a></div>
+    <aside class="book" aria-labelledby="ah"><div class="in">
+      <h3 id="ah">Zarezerwuj kurs</h3>
+      <ul class="ticks"><li>5 nurkowań w 2 dni</li><li>Materiały i certyfikat w cenie</li><li>Termin ustalimy z Tobą telefonicznie</li></ul>
+      <p class="sum"><span>Cena kursu</span><strong>1000 zł</strong></p>
+      <button class="btn" type="button" data-join="Advanced OWD">Zapisz się na kurs</button>
+      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
+    </div></aside>
+    <div class="course">
+    <dl class="nums"><div><dt>Wiek</dt><dd>od 15 lat</dd></div><div><dt>Stopień</dt><dd>po OWD</dd></div><div><dt>Czas trwania</dt><dd>2 dni</dd></div><div><dt>Wody otwarte</dt><dd>5 nurkowań</dd></div><div><dt>Głębokość</dt><dd>do 30 m</dd></div><div><dt>Gdzie</dt><dd>Zatoka Gdańska</dd></div></dl>
+    <div class="cols">
+      <div><h3>Dwa nurkowania obowiązkowe</h3><ul class="ticks"><li><b>Nawigacja.</b> Uczysz się pływać z kompasem i wracać do punktu wyjścia.</li><li><b>Nurkowanie głębokie.</b> Schodzisz głębiej niż na kursie OWD i uczysz się planować takie nurkowanie.</li></ul></div>
+      <div><h3>Trzy, które wybierasz</h3><ul class="ticks"><li>W suchym skafandrze</li><li>Na wraku</li><li>Nocne</li><li>Poszukiwanie i wydobywanie</li><li>Fotografia podwodna</li></ul></div>
+      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Butle z powietrzem</li><li>Pas balastowy</li><li>Materiały szkoleniowe</li><li>Międzynarodowy certyfikat</li></ul><p>Nie masz swojego sprzętu? Zapytaj nas o wypożyczenie.</p></div>
+      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 15 lat, a przed osiemnastką także zgody rodziców</li><li>Certyfikatu OWD lub równorzędnego</li><li>Zaświadczenia lekarskiego o braku przeciwwskazań do nurkowania</li></ul></div>
     </div>
     </div>
   </div></section>
@@ -599,7 +626,7 @@ const A=[
  {id:'malediwy',t:'Malediwy pod wodą',s:'Ocean Indyjski',k:['Wyprawy'],r:['malediwy'],h:'#malediwy',p:[...N('2022/01/',['PB192237','manta2-1','zolw-4','DSC5251','DSC4052','manti2-1']),...N('2020/04/Malediwy-Pod-Woda-',['0080','0074','0069','0020'])]},
  {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
  {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#owd',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
- {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#kursy',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
+ {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#aowd',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
  {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#kursy',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
  {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#kursy',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
  {id:'torpedownia',t:'Nurkowanie przy Torpedowni',s:'Zatoka Gdańska',k:['Wyprawy'],r:[],h:'#nurkowanie',p:N(M+'Torpedownia-',[11,1,2,3,4,5,7,9,13,15,17,19,21,23,29,31])},
@@ -614,7 +641,8 @@ const A=[
 ];
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
-const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${n=='Open Water Diver'?'':zdj(n)}<div class="foot"><strong>${p}</strong>${n=='Open Water Diver'?'<a class="btn dark" href="#owd" aria-label="Więcej o kursie Open Water Diver">Więcej</a>':`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
+const PAGE={'Open Water Diver':'owd','Advanced OWD':'aowd'}; // kursy z własną stroną
+const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${PAGE[n]?'':zdj(n)}<div class="foot"><strong>${p}</strong>${PAGE[n]?`<a class="btn dark" href="#${PAGE[n]}" aria-label="Więcej o kursie ${n}">Więcej</a>`:`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
 
@@ -701,7 +729,7 @@ glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
- const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#aowd':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
  $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
@@ -717,7 +745,7 @@ const go=()=>{
  const el=document.getElementById(id),to=v.find(x=>x.dataset.view==(al?'galeria':id))||(el&&el.closest('[data-view]'))||now;
  if(to.dataset.view=='galeria')album(al);if($('#box').open)$('#box').close();
  v.forEach(x=>x.hidden=x!=to);
- $$('#nav a').forEach(a=>a.hash=='#'+(to.dataset.view=='owd'?'nurkowanie':to.dataset.view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $$('#nav a').forEach(a=>a.hash=='#'+(to.dataset.nav||to.dataset.view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(el)el.scrollIntoView();else scrollTo({top:0,behavior:'instant'});
 };
