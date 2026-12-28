@@ -341,7 +341,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="head"><h2>Wybierz kurs</h2></div>
     <div class="tabs" id="kinds"></div>
     <div class="cards" id="courses"></div>
-    <p class="mini">Do ceny specjalizacji doliczamy opłatę certyfikacyjną. Pełną kwotę znajdziesz po kliknięciu „Więcej”.</p>
+    <p class="mini">Do ceny specjalizacji doliczamy opłatę certyfikacyjną 250 zł. Pełną kwotę znajdziesz po kliknięciu „Więcej”.</p>
   </div></section>
 
   <section class="band navy"><div class="wrap split">
@@ -878,7 +878,7 @@ const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?
 const PAGE={'SSI Try Scuba: pierwsza lekcja nurkowania':'pierwsza-lekcja','Open Water Diver':'owd','Advanced OWD':'aowd','Rescue Diver':'rescue','Dive Master':'dive-master','SSI Explorers':'ssi-explorers','Open Water Diver dla dzieci':'owd-dzieci','Sekcja dzieci i młodzieży':'sekcja-dzieci','Zajęcia kondycyjne ABC':'zajecia-abc','Zajęcia ze sprzętem nurkowym':'zajecia-ze-sprzetem'}; // kursy z własną stroną
 // specjalizacje: każda strona powstaje z tych danych. cena = kurs, cert = opłata certyfikacyjna
 const S=[
-{id:'nurkowanie-wrakowe',al:'wrakowe',n:'Nurkowanie wrakowe',cena:1000,cert:200,img:'2020/03/Wrakowe-12.jpg',
+{id:'nurkowanie-wrakowe',al:'wrakowe',n:'Nurkowanie wrakowe',cena:1000,cert:250,img:'2020/03/Wrakowe-12.jpg',
  o:['Wraki przyciągają nurków historią i życiem, które się na nich osiedla. Na specjalizacji SSI Wreck Diving uczysz się nurkować nad wrakiem i wokół niego, bez wpływania do środka.','Najpierw poznajesz teorię, a potem ćwiczysz na wrakach Zatoki Gdańskiej. Po kursie dostajesz certyfikat SSI Wreck Diving.'],
  l:[['Wiek','od 15 lat'],['Stopień','po AOWD'],['Głębokość','do 30 m'],['Nurkowania','4 na wrakach'],['Czas według SSI','5–10 godzin'],['Certyfikat','SSI Wreck Diving']],
  u:['Planować bezpieczne nurkowanie na wraku','Używać kołowrotka i szpulki','Dokładniej kontrolować pływalność przy wraku','Nawigować w nowym miejscu'],
@@ -890,19 +890,19 @@ const S=[
  u:['Korzystać z suchego skafandra i jacketu','Nurkować w skafandrze bezpiecznie i wygodnie','Reagować na sytuacje awaryjne typowe dla suchego skafandra','Oceniać, kiedy suchy skafander sprawdzi się najlepiej'],
  c:['Suchy skafander na czas kursu','Wykłady teoretyczne','2 nurkowania z instruktorem','Materiały w wersji elektronicznej'],p:'',
  w:['Ukończone 12 lat','Certyfikat OWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
-{id:'nawigacja-podwodna',al:'nawigacja-podwodna',n:'Nawigacja podwodna',cena:600,cert:200,img:'2020/02/nurkowanie-8.jpg',
+{id:'nawigacja-podwodna',al:'nawigacja-podwodna',n:'Nawigacja podwodna',cena:600,cert:250,img:'2020/02/nurkowanie-8.jpg',
  o:['Na specjalizacji SSI Navigation uczysz się pewnie wyznaczać trasę pod wodą i wracać do wybranego miejsca. Dzięki temu nurkujesz bezpieczniej i więcej zauważasz po drodze.','Łączysz pracę z kompasem z nawigacją naturalną. Po kursie dostajesz certyfikat SSI Navigation.'],
  l:[['Wiek','od 10 lat'],['Stopień','po OWD'],['Głębokość','do 30 m'],['Nurkowania','3 z kompasem'],['Czas według SSI','5–10 godzin'],['Certyfikat','SSI Navigation']],
  u:['Używać kompasu nurkowego','Orientować się według naturalnych punktów','Szacować przepłyniętą odległość','Odpłynąć i wrócić w wyznaczone miejsce','Pływać po podstawowych wzorach nawigacyjnych'],
  c:['Zajęcia teoretyczne','3 nurkowania z przyrządami nawigacyjnymi','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu jest płatne osobno.',
  w:['Ukończone 10 lat','Certyfikat OWD lub równorzędny','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
-{id:'deep-diver',al:'deep-diver',n:'Deep Diver',cena:600,cert:160,img:'2020/03/Deep-Diver-13.jpg',
+{id:'deep-diver',al:'deep-diver',n:'Deep Diver',cena:600,cert:250,img:'2020/03/Deep-Diver-13.jpg',
  o:['Wiele ciekawych miejsc leży głębiej niż 20 metrów. Specjalizacja SSI Deep Diving przygotowuje Cię do nurkowań na głębokości od 18 do 40 m.','To także wstęp do bardziej zaawansowanych kursów. Po ukończeniu dostajesz certyfikat SSI Deep Diving.'],
  l:[['Wiek','od 15 lat'],['Stopień','po AOWD'],['Głębokość','do 40 m'],['Nurkowania','4 głębokie'],['Czas według SSI','10–15 godzin'],['Certyfikat','SSI Deep Diving']],
  u:['Planować głębokie nurkowanie i bezpiecznie je kończyć','Sprawnie korzystać z komputera nurkowego','Obliczać zużycie gazu'],
  c:['Wykłady teoretyczne','4 nurkowania na głębokości od 20 do 40 m','Materiały szkoleniowe'],p:'Wypożyczenie sprzętu jest płatne osobno.',
  w:['Ukończone 15 lat','Certyfikat AOWD lub równorzędny','Co najmniej 5 zalogowanych nurkowań na 20–30 m','Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania'],g:'Zatoka Gdańska'},
-{id:'nurkowanie-podlodowe',al:'podlodowe',n:'Nurkowanie podlodowe',cena:500,cert:160,img:'2020/03/Podlodowe-20.jpg',
+{id:'nurkowanie-podlodowe',al:'podlodowe',n:'Nurkowanie podlodowe',cena:500,cert:250,img:'2020/03/Podlodowe-20.jpg',
  o:['Nurkowanie pod lodem to niezapomniane przeżycie, ale wymaga szczególnego przygotowania.','Na kursie uczysz się bezpiecznie planować, organizować i zabezpieczać takie nurkowanie. Po kursie dostajesz certyfikat SSI Ice Diving.'],
  l:[['Wiek','od 18 lat'],['Stopień','po AOWD'],['Pod lodem','3 nurkowania'],['Gdzie','Jezioro Narie'],['Termin','zależy od lodu'],['Certyfikat','SSI Ice Diving']],
  u:['Planować i organizować nurkowanie pod lodem','Zabezpieczać nurków','Dobierać sprzęt do nurkowania pod lodem','Radzić sobie z zagrożeniami'],
