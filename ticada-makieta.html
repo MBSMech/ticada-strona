@@ -191,7 +191,7 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .sum{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding-top:16px;border-top:1px solid var(--line);font-weight:600}.sum output,.sum strong{font:600 34px/1 Jost,sans-serif;color:var(--sun)}.ask{margin:0;text-align:center;font-size:15px;color:var(--soft)}.ask a{color:var(--ink)}
 #sum{margin:0;padding:12px 16px;border-radius:12px;background:var(--bg);font-weight:600}
 @media(max-width:1000px){.withbook{grid-template-columns:minmax(0,1fr)}.book{grid-column:1;grid-row:auto;position:static;margin-top:28px;width:100%}}
-@media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:last-child:nth-child(odd){grid-column:1/-1}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.split .trio img{border-radius:14px;aspect-ratio:3/2}
 .th{font-size:30px;margin:44px 0 18px}
 .trm{display:grid;grid-template-columns:1.2fr 1fr 1.3fr auto;gap:18px;align-items:center;padding:16px 22px;background:var(--card,#fff)}
@@ -545,6 +545,34 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
   </div></section>
 </main>
 
+<!-- ============ KURS RESCUE ============ -->
+<main data-view="rescue" data-nav="nurkowanie" hidden>
+  <section class="band"><div class="wrap withbook">
+    <div class="intro"><a class="ph" href="#kursy" data-kind="dalej">← Wszystkie kursy</a><h1>Kurs Rescue Diver</h1>
+      <p>Uczysz się dostrzegać problemy, zanim zamienią się w wypadek, i pomagać sobie oraz partnerowi, gdy coś pójdzie nie tak. To wymagający kurs, ale wielu nurków wspomina go jako najbardziej satysfakcjonujący.</p>
+      <p>Po nim jesteś lepszym partnerem pod wodą. To także stopień wymagany na kurs Dive Master.</p>
+      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/DSC_0872.jpg" alt="Ćwiczenie holowania nurka do łodzi">
+      <a class="ph" href="#album-rescue">Zobacz zdjęcia z kursu</a></div>
+    <aside class="book" aria-labelledby="rh"><div class="in">
+      <h3 id="rh">Zarezerwuj kurs</h3>
+      <ul class="ticks"><li>Teoria, ćwiczenia i symulowane akcje</li><li>Materiały i certyfikat w cenie</li><li>Termin ustalimy z Tobą telefonicznie</li></ul>
+      <p class="sum"><span>Cena kursu</span><strong>1300 zł</strong></p>
+      <button class="btn" type="button" data-join="Rescue Diver">Zapisz się na kurs</button>
+      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
+    </div></aside>
+    <div class="course">
+    <dl class="nums"><div><dt>Wiek</dt><dd>od 15 lat</dd></div><div><dt>Stopień</dt><dd>po AOWD</dd></div><div><dt>Gdzie</dt><dd>Zatoka Gdańska</dd></div></dl>
+    <div class="cols">
+      <div><h3>Jak przebiega kurs</h3><ol><li><b>Teoria.</b> Poznajesz przyczyny wypadków i zasady postępowania.</li><li><b>Ćwiczenia ratownicze.</b> Powtarzasz techniki, aż robisz je odruchowo.</li><li><b>Symulowane akcje.</b> Łączysz wszystko w scenariuszach zbliżonych do prawdziwych zdarzeń.</li></ol></div>
+      <div><h3>Czego się nauczysz</h3><ul class="ticks"><li>Rozpoznawać, że nurek ma kłopoty</li><li>Rozwiązywać problemy pod wodą i na powierzchni</li><li>Holować nurka do łodzi lub brzegu</li><li>Wyciągać poszkodowanego z wody</li><li>Udzielać pierwszej pomocy do przyjazdu ratowników</li></ul></div>
+      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Butle z powietrzem i balast na czas kursu</li><li>Materiały szkoleniowe</li><li>Międzynarodowy certyfikat</li></ul><p>Nie masz swojego sprzętu? Zapytaj nas o wypożyczenie.</p></div>
+      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 15 lat</li><li>Certyfikatu AOWD lub równorzędnego</li><li>Kursu pierwszej pomocy EFR z ostatnich 2 lat</li><li>Badań lekarskich</li></ul><p>Masz od 12 do 15 lat? Zapytaj o kurs Junior Rescue Diver.</p></div>
+    </div>
+    <p style="margin:32px 0 0">Nie masz jeszcze stopnia AOWD? <a href="#aowd">Zobacz kurs Advanced OWD</a>.</p>
+    </div>
+  </div></section>
+</main>
+
 <!-- ============ GALERIA ============ -->
 <main data-view="galeria" hidden>
   <section class="band" id="albumy"><div class="wrap">
@@ -594,7 +622,7 @@ const C=[
  ['start','Pierwsza lekcja nurkowania','55 min w wodzie, basen','Pierwsze oddechy pod wodą pod opieką instruktora. Sprzęt i wejście na basen w cenie.','350 zł','2020/03/Kurs-AOWD-3-1.jpg'],
  ['start','Open Water Diver','Od 10 lat, do 18 m','Podstawowy kurs, do 4 osób na instruktora. Po nim nurkujesz z partnerem na całym świecie.','od 2300 zł','2020/03/Kurs-AOWD-7-1.jpg'],
  ['dalej','Advanced OWD','Od 15 lat, po OWD','Próbujesz różnych rodzajów nurkowań i nabierasz pewności.','1000 zł','2020/03/Kurs-AOWD-10.jpg'],
- ['dalej','Rescue Diver','Od 15 lat','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/Kurs-AOWD-17.jpg'],
+ ['dalej','Rescue Diver','Od 15 lat, po AOWD','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/DSC_0872.jpg'],
  ['dalej','Dive Master','Od 18 lat, 40 nurkowań na start','Pierwszy stopień zawodowy: przewodnik i pomocnik instruktora.','od 2200 zł','2020/03/Wrakowe-8.jpg'],
  ['spec','Nurkowanie wrakowe','Od 15 lat, 4 nurkowania','Bezpieczna technika na wrakach zatoki.','1000 zł','2020/03/Wrakowe-2.jpg'],
  ['spec','Suche skafandry','Specjalizacja SSI','Ciepło i komfort w zimnych wodach przez cały rok.','850 zł','2020/03/Podlodowe-10.jpg'],
@@ -627,6 +655,7 @@ const A=[
  {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
  {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#owd',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
  {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#aowd',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
+ {id:'rescue',t:'Kurs Rescue Diver',s:'Ćwiczenia ratownicze',k:['Kursy nurkowe','Ratownictwo'],r:['Rescue Diver'],h:'#rescue',p:N(M+'DSC_',['0872','0867','0868','0869','0870','0871','0873','0874','0875','0879','0882','0889','0890'])},
  {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#kursy',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
  {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#kursy',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
  {id:'torpedownia',t:'Nurkowanie przy Torpedowni',s:'Zatoka Gdańska',k:['Wyprawy'],r:[],h:'#nurkowanie',p:N(M+'Torpedownia-',[11,1,2,3,4,5,7,9,13,15,17,19,21,23,29,31])},
@@ -641,7 +670,7 @@ const A=[
 ];
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
-const PAGE={'Open Water Diver':'owd','Advanced OWD':'aowd'}; // kursy z własną stroną
+const PAGE={'Open Water Diver':'owd','Advanced OWD':'aowd','Rescue Diver':'rescue'}; // kursy z własną stroną
 const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${PAGE[n]?'':zdj(n)}<div class="foot"><strong>${p}</strong>${PAGE[n]?`<a class="btn dark" href="#${PAGE[n]}" aria-label="Więcej o kursie ${n}">Więcej</a>`:`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
@@ -729,7 +758,7 @@ glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
- const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#aowd':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
  $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
