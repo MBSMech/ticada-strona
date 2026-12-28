@@ -176,7 +176,7 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 @media(max-width:720px){.norms .two{grid-template-columns:1fr}.norms .two>div{padding:20px}}
 /* opis kursu */
 .nums .now{background:var(--sun);border-color:var(--sun);color:#08243f}.nums .now dt{color:inherit}
-.links{display:grid;justify-items:start}.cols .ticks+p{margin:14px 0 0}
+.intro h1{font-size:clamp(36px,5vw,54px);margin:0}.cols .ticks+p{margin:14px 0 0}
 .course{margin-top:clamp(36px,5vw,60px)}
 .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 clamp(32px,4vw,48px)}
 .nums div{border:1px solid var(--line);border-radius:18px;padding:16px 20px}.nums dt{font-size:15px;color:var(--soft)}.nums dd{margin:2px 0 0;font:600 24px/1.2 Jost,sans-serif}
@@ -356,34 +356,6 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="depth" id="depth"></div>
   </div></section>
 
-  <section class="band" id="owd"><div class="wrap withbook">
-    <div class="intro"><h2>Kurs Open Water Diver</h2>
-      <p>To podstawowy kurs nurkowania z certyfikatem SSI, który honorują centra nurkowe na całym świecie. Zaczynasz od zera: najpierw ćwiczysz na basenie, potem schodzisz z instruktorem pod wodę w Zatoce Gdańskiej lub Jeziorze Białym.</p>
-      <p>Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień. Instruktor nie musi Wam już towarzyszyć.</p>
-      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
-      <a class="ph" href="#album-owd">Zobacz zdjęcia z kursu</a></div>
-    <aside class="book" aria-labelledby="bh"><form id="book">
-      <h3 id="bh">Zarezerwuj kurs</h3>
-      <div class="opts" role="radiogroup" aria-labelledby="bh">
-        <label><input type="radio" name="kurs" value="2600" data-n="Kurs w grupie" checked><span><b>Kurs w grupie</b><small>Do 4 osób na instruktora</small></span><strong>2600 zł</strong></label>
-        <label><input type="radio" name="kurs" value="2300" data-n="Kurs rodzinny"><span><b>Kurs rodzinny</b><small>Uczycie się razem z bliskimi</small></span><strong>2300 zł</strong></label>
-        <label><input type="radio" name="kurs" value="3600" data-n="Kurs indywidualny"><span><b>Kurs indywidualny</b><small>Instruktor tylko dla Ciebie</small></span><strong>3600 zł</strong></label>
-      </div>
-      <label>Termin rozpoczęcia<select id="bdate"><option data-do="2027-01-14">14.01.2027, czwartek</option><option>Inny, do ustalenia</option></select></label>
-      <p class="sum"><span>Cena kursu</span><output id="bprice">2600 zł</output></p>
-      <button class="btn" type="button" id="bgo" data-join="Open Water Diver">Zapisz się na kurs</button>
-      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
-    </form></aside>
-    <div class="course">
-    <dl class="nums"><div class="now" data-do="2027-01-14"><dt>Najbliższy start</dt><dd>14.01.2027</dd></div><div><dt>Wiek</dt><dd>od 10 lat</dd></div><div><dt>Basen</dt><dd>6 zajęć</dd></div><div><dt>Wody otwarte</dt><dd>4 nurkowania</dd></div><div><dt>Głębokość</dt><dd>do 18 m</dd></div><div><dt>Czas szkolenia wg SSI</dt><dd>16–32 godz.</dd></div></dl>
-    <div class="cols">
-      <div><h3>Jak przebiega kurs</h3><ol><li><b>Teoria.</b> Uczysz się w aplikacji MySSI, we własnym tempie.</li><li><b>Basen.</b> Na jednego instruktora przypadają najwyżej 4 osoby. Ruchome dno pozwala dopasować głębokość do zajęć, maksymalnie do 4,5 m.</li><li><b>Wody otwarte.</b> Powtarzasz ćwiczenia w morzu lub jeziorze.</li><li><b>Egzamin.</b> Zdajesz test z teorii i dostajesz certyfikat w telefonie.</li></ol></div>
-      <div><h3>Czego się nauczysz</h3><ul class="ticks"><li>Składać i sprawdzać sprzęt z partnerem</li><li>Zanurzać się i wynurzać w bezpiecznym tempie</li><li>Usuwać wodę z maski i odzyskiwać automat</li><li>Utrzymywać pływalność, czyli swobodnie unosić się w wodzie</li><li>Dzielić się powietrzem, gdy partnerowi go zabraknie</li><li>Robić przystanek bezpieczeństwa i używać bojki</li></ul></div>
-      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Kompletny sprzęt nurkowy na czas kursu</li><li>Materiały do nauki w aplikacji MySSI</li><li>Wejścia na basen</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić</li></ul></div>
-      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 10 lat</li><li>Badań lekarskich</li><li>Podstaw pływania</li></ul><p>Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.</p></div>
-    </div>
-    </div>
-  </div></section>
 
   <section class="band pale" id="serwis"><div class="wrap split">
     <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2021/09/2020.06.17_AMW_OWD_00001.jpeg" alt="Sprzęt nurkowy Ticady przygotowany przy basenie">
@@ -514,6 +486,38 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
   </div></section>
 </main>
 
+<!-- ============ KURS OWD ============ -->
+<main data-view="owd" hidden>
+  <section class="band"><div class="wrap withbook">
+    <div class="intro"><a class="ph" href="#kursy">← Wszystkie kursy</a><h1>Kurs Open Water Diver</h1>
+      <p>To podstawowy kurs nurkowania z certyfikatem SSI, który honorują centra nurkowe na całym świecie. Zaczynasz od zera: najpierw ćwiczysz na basenie, potem schodzisz z instruktorem pod wodę w Zatoce Gdańskiej lub Jeziorze Białym.</p>
+      <p>Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień. Instruktor nie musi Wam już towarzyszyć.</p>
+      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
+      <a class="ph" href="#album-owd">Zobacz zdjęcia z kursu</a></div>
+    <aside class="book" aria-labelledby="bh"><form id="book">
+      <h3 id="bh">Zarezerwuj kurs</h3>
+      <div class="opts" role="radiogroup" aria-labelledby="bh">
+        <label><input type="radio" name="kurs" value="2600" data-n="Kurs w grupie" checked><span><b>Kurs w grupie</b><small>Do 4 osób na instruktora</small></span><strong>2600 zł</strong></label>
+        <label><input type="radio" name="kurs" value="2300" data-n="Kurs rodzinny"><span><b>Kurs rodzinny</b><small>Uczycie się razem z bliskimi</small></span><strong>2300 zł</strong></label>
+        <label><input type="radio" name="kurs" value="3600" data-n="Kurs indywidualny"><span><b>Kurs indywidualny</b><small>Instruktor tylko dla Ciebie</small></span><strong>3600 zł</strong></label>
+      </div>
+      <label>Termin rozpoczęcia<select id="bdate"><option data-do="2027-01-14">14.01.2027, czwartek</option><option>Inny, do ustalenia</option></select></label>
+      <p class="sum"><span>Cena kursu</span><output id="bprice">2600 zł</output></p>
+      <button class="btn" type="button" id="bgo" data-join="Open Water Diver">Zapisz się na kurs</button>
+      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
+    </form></aside>
+    <div class="course">
+    <dl class="nums"><div class="now" data-do="2027-01-14"><dt>Najbliższy start</dt><dd>14.01.2027</dd></div><div><dt>Wiek</dt><dd>od 10 lat</dd></div><div><dt>Basen</dt><dd>6 zajęć</dd></div><div><dt>Wody otwarte</dt><dd>4 nurkowania</dd></div><div><dt>Głębokość</dt><dd>do 18 m</dd></div><div><dt>Czas szkolenia wg SSI</dt><dd>16–32 godz.</dd></div></dl>
+    <div class="cols">
+      <div><h3>Jak przebiega kurs</h3><ol><li><b>Teoria.</b> Uczysz się w aplikacji MySSI, we własnym tempie.</li><li><b>Basen.</b> Na jednego instruktora przypadają najwyżej 4 osoby. Ruchome dno pozwala dopasować głębokość do zajęć, maksymalnie do 4,5 m.</li><li><b>Wody otwarte.</b> Powtarzasz ćwiczenia w morzu lub jeziorze.</li><li><b>Egzamin.</b> Zdajesz test z teorii i dostajesz certyfikat w telefonie.</li></ol></div>
+      <div><h3>Czego się nauczysz</h3><ul class="ticks"><li>Składać i sprawdzać sprzęt z partnerem</li><li>Zanurzać się i wynurzać w bezpiecznym tempie</li><li>Usuwać wodę z maski i odzyskiwać automat</li><li>Utrzymywać pływalność, czyli swobodnie unosić się w wodzie</li><li>Dzielić się powietrzem, gdy partnerowi go zabraknie</li><li>Robić przystanek bezpieczeństwa i używać bojki</li></ul></div>
+      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Kompletny sprzęt nurkowy na czas kursu</li><li>Materiały do nauki w aplikacji MySSI</li><li>Wejścia na basen</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić</li></ul></div>
+      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 10 lat</li><li>Badań lekarskich</li><li>Podstaw pływania</li></ul><p>Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.</p></div>
+    </div>
+    </div>
+  </div></section>
+</main>
+
 <!-- ============ GALERIA ============ -->
 <main data-view="galeria" hidden>
   <section class="band" id="albumy"><div class="wrap">
@@ -610,7 +614,7 @@ const A=[
 ];
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
-const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${n=='Open Water Diver'?`<span class="links"><a class="ph" href="#owd">Opis szkolenia</a>${zdj(n)}</span>`:zdj(n)}<div class="foot"><strong>${p}</strong><button class="btn dark" data-join="${n}">Zapytaj</button></div></div></article>`;
+const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${n=='Open Water Diver'?'':zdj(n)}<div class="foot"><strong>${p}</strong>${n=='Open Water Diver'?'<a class="btn dark" href="#owd" aria-label="Więcej o kursie Open Water Diver">Więcej</a>':`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
 
@@ -713,7 +717,7 @@ const go=()=>{
  const el=document.getElementById(id),to=v.find(x=>x.dataset.view==(al?'galeria':id))||(el&&el.closest('[data-view]'))||now;
  if(to.dataset.view=='galeria')album(al);if($('#box').open)$('#box').close();
  v.forEach(x=>x.hidden=x!=to);
- $$('#nav a').forEach(a=>a.hash=='#'+to.dataset.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $$('#nav a').forEach(a=>a.hash=='#'+(to.dataset.view=='owd'?'nurkowanie':to.dataset.view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
  if(el)el.scrollIntoView();else scrollTo({top:0,behavior:'instant'});
 };
