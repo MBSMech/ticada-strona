@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticada – makieta strony</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Jost:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#08243f;--deep:#0b3a61;--water:#0f6f9f;--pale:#e3f2f7;--sun:#ffe03a;--ink:#0c2236;--soft:#48606f;--line:#cbdde5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6vw,68px);font-weight:600}
+h2{font-size:clamp(30px,4vw,46px);font-weight:600}
+h3{font-size:24px;font-weight:600}
+p{margin:0;max-width:62ch}
+img{display:block;width:100%;object-fit:cover}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--water);outline-offset:3px}
+.wrap{max-width:1240px;margin:auto}
+.band{padding:clamp(52px,7vw,96px) max(5vw,18px)}
+.pale{background:var(--pale)}
+.navy{background:var(--navy);color:#fff}
+.head{display:grid;gap:12px;margin-bottom:34px}
+.head p{color:var(--soft)}.navy .head p{color:#c3d8e4}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 26px;border-radius:99px;border:2px solid transparent;font-weight:700;text-decoration:none;background:var(--sun);color:var(--navy);transition:background .15s}
+.btn:hover{background:#fff08a}
+.btn.dark{background:var(--navy);color:#fff}.btn.dark:hover{background:var(--water)}
+.btn.line{background:transparent;color:inherit;border-color:currentColor}.btn.line:hover{background:#ffffff26}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* nagłówek */
+.note{background:var(--sun);color:var(--navy);text-align:center;font-size:14px;padding:6px 16px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
+header .wrap{display:flex;align-items:center;gap:28px;height:72px}
+header img{width:128px;object-fit:contain}
+nav{display:flex;gap:4px;margin-left:auto}
+nav a{padding:10px 13px;border-radius:99px;text-decoration:none;font-weight:600;font-size:16px;white-space:nowrap}
+nav a:hover,nav a[aria-current]{background:var(--pale)}
+header .btn{min-height:44px;padding:6px 22px;font-size:16px;white-space:nowrap}
+@media(max-width:1160px){header .wrap{gap:16px}nav a{padding:10px 9px}}
+#burger{display:none;margin-left:auto;width:46px;height:46px;border:0;border-radius:50%;background:var(--pale);padding:0}
+#burger svg{display:block;margin:auto}
+
+/* hero */
+.hero{position:relative;isolation:isolate;color:#fff;background:var(--navy);display:flex;align-items:flex-end;min-height:min(78vh,720px);padding:120px max(5vw,18px) 72px}
+.hero>img{position:absolute;inset:0;height:100%;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08243fe0,#08243f8c 48%,#08243f14),linear-gradient(0deg,#08243fb8,#08243f00 55%)}
+.hero .wrap{width:100%;display:grid;gap:20px}
+.hero h1{max-width:13ch}
+.hero p{font-size:20px;max-width:46ch}
+.hero.home{padding-bottom:170px}
+.hero{overflow:clip}.hero.shift>img{width:130%;max-width:none}
+.facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:6px 0 0}
+.facts li{padding:7px 16px;border-radius:99px;background:#08243fb5;border:1px solid #ffffff4d;font-weight:600;font-size:15px}
+
+/* dwa wejścia */
+.doors{padding:0 max(5vw,18px);margin-top:-110px;position:relative;z-index:2}
+.doors .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.door{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;padding:32px;border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;gap:8px;box-shadow:0 14px 34px #08243f38}
+.door img{position:absolute;inset:0;height:100%;z-index:-2;transition:transform .5s}
+.door:hover img{transform:scale(1.04)}
+.door::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08243fef 8%,#08243f80 45%,#08243f00 80%)}
+.door b{font:600 clamp(34px,4.4vw,52px)/1 Jost,sans-serif}
+.door i{font-style:normal;margin-top:10px;font-weight:700;color:var(--sun)}
+
+/* karty */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:20px}
+.three{grid-template-columns:repeat(3,1fr)}
+.card{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.card>img{aspect-ratio:3/2}
+.card>div{display:flex;flex-direction:column;gap:10px;padding:22px;flex:1}
+.card p{color:var(--soft);font-size:16px}
+.card small{font-size:15px;font-weight:600;color:var(--water)}
+.foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.foot strong{font:600 24px/1.1 Jost,sans-serif}
+.foot .btn{min-height:44px;padding:6px 18px;font-size:15px}
+
+/* filtr + grafik */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{min-height:46px;padding:8px 20px;border-radius:99px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:600}
+.tabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.week{display:grid;border-radius:20px;overflow:hidden}
+.slot{display:grid;grid-template-columns:80px 1fr auto 88px;gap:18px;align-items:center;background:#fff;padding:14px 22px}
+.slot time{font:600 24px/1 Jost,sans-serif}
+.tag{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:var(--pale);color:var(--deep)}
+.tag.n{background:var(--deep);color:#fff}
+.link{border:0;background:none;color:var(--deep);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
+.mini{font-size:15px;color:var(--soft);margin-top:18px}
+
+.weeknav{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.weeknav strong{font:600 24px/1.1 Jost,sans-serif}
+.weeknav button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;padding:0}
+.weeknav button:disabled{opacity:.35;cursor:default}
+.day{display:grid;grid-template-columns:230px 1fr;background:var(--card,#fff)}
+.day+.day{border-top:2px solid var(--line)}
+.date{padding:18px 22px}.date b{display:block;font:600 24px/1.15 Jost,sans-serif}
+.date span{font-size:17px;color:var(--soft)}.date em{display:block;font-style:normal;font-size:14px;margin-top:6px}
+
+/* ścieżka */
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.path li{position:relative;padding:36px 20px 0 0;display:grid;gap:6px;align-content:start}
+.path li::before{content:"";position:absolute;top:9px;left:0;right:0;height:3px;background:#3c7ba0}
+.path li:last-child::before{right:60%}
+.path li::after{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--sun)}
+.path b{font:600 23px/1.15 Jost,sans-serif}.path span{color:#c3d8e4;font-size:16px}
+
+/* słup głębokości */
+.depth{position:relative;height:560px;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#7cc9dd,#1f86b0 24%,#0b4d7c 58%,#06203a);color:#fff}
+.depth .m{position:absolute;left:0;right:0;border-top:1px dashed #ffffff59;padding:4px 0 0 18px;font-size:14px;font-weight:600}
+.depth .d{position:absolute;top:0;width:15%;border-radius:0 0 16px 16px;background:#ffffff2e;border:1px solid #ffffff6b;border-top:0;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;font-size:15px;line-height:1.25}
+.depth .d b{font:600 25px/1.1 Jost,sans-serif;color:var(--sun)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.split img{border-radius:26px;aspect-ratio:4/3}
+.split>div{display:grid;gap:18px;justify-items:start}
+.ticks{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.ticks li{padding-left:32px;position:relative}
+.ticks li::before{content:"";position:absolute;left:3px;top:6px;width:14px;height:7px;border:solid var(--water);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.navy .ticks li::before{border-color:var(--sun)}
+
+/* dobór grupy */
+.pick{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;overflow:hidden;background:var(--navy);color:#fff}
+.pick .q{padding:clamp(24px,4vw,46px);display:grid;gap:12px;align-content:center}
+.pick .q button{text-align:left;min-height:54px;padding:10px 20px;border-radius:14px;border:1px solid #ffffff59;background:transparent;color:#fff;font-weight:600}
+.pick .q button:hover{background:#ffffff1c}
+.pick .q button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+.pick .a{background:var(--water);padding:clamp(24px,4vw,46px);display:grid;gap:14px;align-content:center;justify-items:start}
+.pick .a strong{font:600 clamp(28px,3.4vw,40px)/1.08 Jost,sans-serif}
+
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
+.team img{aspect-ratio:1;border-radius:20px;margin-bottom:12px}
+.team b{display:block;font:600 21px/1.2 Jost,sans-serif}.team span{color:#c3d8e4;font-size:16px}
+.pics{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:12px}
+.pics img{height:100%;border-radius:16px}
+
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:19px}
+details p{padding-bottom:20px;color:var(--soft)}
+table{width:100%;border-collapse:collapse}
+td{padding:13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:last-child{text-align:right;font-weight:700;padding-left:16px}
+
+footer{background:#051a2e;color:#fff;padding:clamp(48px,6vw,80px) max(5vw,18px) 40px}
+footer .wrap{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px}
+footer h2{font-size:34px;margin-bottom:18px}footer h3{font-size:20px;margin-bottom:10px}
+footer a{display:block;padding:6px 0;color:#c3d8e4;text-decoration:none}footer a:hover{color:#fff}
+footer p{color:#c3d8e4}footer .btn{display:inline-flex;color:var(--navy);padding:10px 26px}footer .btn:hover{color:var(--navy)}
+#bar{display:none}
+
+dialog{border:0;border-radius:26px;padding:0;width:min(520px,calc(100vw - 28px));color:var(--ink)}
+dialog::backdrop{background:#051a2ecc}
+dialog form{display:grid;gap:14px;padding:30px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #8aa5b3;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+#ok{background:var(--pale);padding:14px 18px;border-radius:12px}
+[hidden]{display:none!important}
+
+.hero.trip{min-height:560px;padding-block:90px 72px}.trip h2{font-size:clamp(36px,5vw,58px)}
+.hero>img[src*="Egipt"]{object-position:82% 50%}
+.back{justify-self:start;font-weight:700;padding:8px 0}
+.split.top{align-items:start}.split.top>div{align-content:start}
+.split .facts li{color:#fff}
+.term{display:grid;gap:8px;justify-items:start;width:100%;padding:24px;border-radius:20px;background:var(--navy);color:#fff}
+.term b{font:600 23px/1.2 Jost,sans-serif}.term .btn{margin-top:8px}
+.more{width:100%}.more .ticks{padding-bottom:20px}
+.plan{list-style:none;margin:0;padding:0 0 14px}.plan li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0}
+
+.foot .btn{text-align:center}.term span:first-child{font:600 26px/1.1 Jost,sans-serif;color:var(--sun)}
+.norms{margin-top:clamp(40px,5vw,64px)}.norms>h3{font-size:clamp(24px,3vw,32px);margin:0 0 22px}.norms p{color:#c3d8e4;margin:0}.norms .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:20px}.norms .two>div{border:1px solid #ffffff33;border-radius:20px;padding:24px}.norms h4{font:600 22px/1.2 Jost,sans-serif;margin:0 0 4px}.norms .unit{font-size:26px;color:var(--sun)}.norms .src{margin-bottom:16px}.norms .two+.unit{margin-top:36px}.norms ul{list-style:none;margin:14px 0 0;padding:0}.norms li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid #ffffff26}.norms li b{color:var(--sun);white-space:nowrap;flex:none}
+@media(max-width:720px){.norms .two{grid-template-columns:1fr}.norms .two>div{padding:20px}}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.split .trio img{border-radius:14px;aspect-ratio:3/2}
+.th{font-size:30px;margin:44px 0 18px}
+.trm{display:grid;grid-template-columns:1.2fr 1fr 1.3fr auto;gap:18px;align-items:center;padding:16px 22px;background:var(--card,#fff)}
+.trm+.trm{border-top:2px solid var(--line)}
+.trm b{font:600 22px/1.15 Jost,sans-serif}.trm small{display:block;font-size:15px;color:var(--soft)}.trm .btn{min-width:170px;min-height:46px;padding:6px 18px;font-size:16px}
+
+/* galeria */
+#albumy h1{font-size:clamp(40px,6vw,64px);margin:0}
+.ph{display:inline-block;padding:6px 0;color:inherit;font-weight:600;text-underline-offset:4px}
+a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
+.count{position:absolute;top:14px;left:14px;padding:5px 13px;border-radius:99px;background:#04121fd9;color:#fff;font-weight:600;font-size:15px}
+#ahead{margin-top:14px}#ahead h1{font-size:clamp(34px,5vw,54px);margin:0}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,250px),1fr));gap:12px}
+.shots button{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;cursor:zoom-in}
+.shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.pics a{display:block;height:100%}.pics a:first-child{grid-row:span 2}
+#box{position:fixed;inset:0;margin:0;width:100%;height:100%;overflow:hidden;max-width:none;max-height:none;border-radius:0;background:#020b14;color:#fff}
+#box[open]{display:grid;grid-template-rows:1fr auto;place-items:center}
+#box img{width:100%;height:100%;min-height:0;object-fit:contain;border-radius:0}
+#box p{margin:0;padding:14px 20px 20px;text-align:center}
+#box button{position:absolute;width:52px;height:52px;border:0;border-radius:50%;background:#08243fd9;color:#fff;font-size:32px;line-height:1;cursor:pointer}
+#box button:hover{background:var(--water)}
+#bprev{left:16px;top:calc(50% - 40px)}#bnext{right:16px;top:calc(50% - 40px)}#bclose{right:16px;top:16px}
+@media(max-width:1100px){
+ nav{display:none;position:absolute;left:0;right:0;top:72px;background:#fff;flex-direction:column;padding:12px 18px 20px;border-bottom:1px solid var(--line)}
+ nav.open{display:flex}nav a{padding:13px}
+ #burger{display:block}header .wrap>.btn{display:none}
+ .team{grid-template-columns:repeat(3,1fr)}footer .wrap{grid-template-columns:1fr 1fr}
+ .three{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+}
+@media(max-width:720px){
+ .trm{grid-template-columns:1fr 1fr;gap:10px 14px;padding:18px}.trm .btn{grid-column:1/-1;justify-self:start}.trm>:nth-child(3){grid-column:1/-1}
+ body{padding-bottom:72px}
+ .doors .wrap,.split,.pick{grid-template-columns:1fr}
+ .door{min-height:270px;padding:24px}
+ .hero{min-height:560px;padding-bottom:44px}.hero p{font-size:18px}
+ .slot{grid-template-columns:auto 1fr auto;gap:4px 12px;padding:16px 18px}
+ .weeknav strong{font-size:19px;flex:1;text-align:center}.day{grid-template-columns:1fr}.date{padding:18px 18px 2px}.slot span.link{display:none}
+ .slot .nm{grid-column:1/-1;grid-row:2}.slot .tag{justify-self:end}.slot .link{grid-column:1/-1;justify-self:start}
+ .slot time{font-size:20px}
+ .path{grid-template-columns:1fr}.path li{padding:0 0 26px 38px}
+ .path li::before{top:4px;bottom:-4px;left:9px;right:auto;width:3px;height:auto}.path li:last-child::before{display:none}
+ .depth{height:auto;display:grid;gap:8px;padding:18px}.depth .m{display:none}
+ .depth .d{position:static;width:auto;height:auto!important;border-radius:12px;border:1px solid #ffffff6b;flex-direction:row;justify-content:space-between;align-items:center;gap:12px}
+ .depth .d b{order:2;white-space:nowrap;flex:none}
+ .team{grid-template-columns:1fr 1fr}
+ .pics{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.pics a:first-child{grid-column:1/-1;grid-row:auto}
+ footer .wrap{grid-template-columns:1fr}
+ #bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:19;left:0;right:0;bottom:0;padding:10px 14px;background:#fff;border-top:1px solid var(--line)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="note">Makieta do oceny układu. Ceny i terminy pochodzą z ticada.pl i ofert wypraw.</div>
+<header><div class="wrap">
+  <a href="#start" aria-label="Ticada, strona główna"><img src="https://ticada.pl/wp-content/uploads/2020/02/cropped-TICADA-BLK.png" alt="Ticada"></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" stroke="#08243f" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h18M2 8h18M2 14h18"/></svg></button>
+  <nav id="nav">
+    <a href="#nurkowanie">Nurkowanie</a><a href="#wyprawy">Wyprawy</a><a href="#plywanie">Pływanie</a><a href="#terminy">Terminy</a><a href="#cennik">Cennik</a><a href="#galeria">Galeria</a><a href="#onas">O nas</a><a href="#kontakt">Kontakt</a>
+  </nav>
+  <button class="btn" data-join="">Zapisz się</button>
+</div></header>
+
+<!-- ============ STRONA GŁÓWNA ============ -->
+<main data-view="start">
+  <section class="hero home shift">
+    <img src="https://ticada.pl/wp-content/uploads/2020/03/Wrakowe-12.jpg" alt="Nurek z Ticady przy wraku">
+    <div class="wrap">
+      <h1>Nurkowanie i pływanie w Gdyni</h1>
+      <p>Od 2006 roku uczymy dorosłych i dzieci czuć się w wodzie pewnie: od pierwszego oddechu pod powierzchnią po Dive Mastera.</p>
+      <div class="row"><a class="btn" href="#nurkowanie">Chcę nurkować</a><a class="btn line" href="#plywanie">Chcę pływać</a></div>
+    </div>
+  </section>
+
+  <div class="doors"><div class="wrap">
+    <a class="door" href="#nurkowanie"><img src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-2-1.jpg" alt=""><b>Nurkowanie</b><span>Pierwsza lekcja, kursy, specjalizacje, zajęcia dla dzieci i wyprawy</span><i>Zobacz kursy</i></a>
+    <a class="door" href="#plywanie"><img src="https://ticada.pl/wp-content/uploads/2022/04/20220330-_DSC3183-scaled.jpg" alt=""><b>Pływanie</b><span>Grupy dla dorosłych, aquafitness, selekcja i sekcja ratownictwa dla dzieci i młodzieży</span><i>Znajdź swoją grupę</i></a>
+  </div></div>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Od czego najczęściej zaczynacie</h2></div>
+    <div class="cards three" id="popular"></div>
+  </div></section>
+
+  <section class="band pale" id="terminy"><div class="wrap">
+    <div class="head"><h2>Tydzień w Ticadzie</h2><p>Zajęcia na pływalni Akademickiego Centrum Sportowego AMW w Gdyni.</p></div>
+    <div class="tabs" id="filter"><button data-f="" aria-pressed="true">Wszystkie</button><button data-f="n" aria-pressed="false">Nurkowanie</button><button data-f="p" aria-pressed="false">Pływanie</button></div>
+    <div class="weeknav"><button id="prev" aria-label="Poprzedni tydzień">←</button><strong id="range" aria-live="polite"></strong><button id="next" aria-label="Następny tydzień">→</button></div>
+    <div class="week" id="week"></div>
+    <p class="mini">Sekcja nurkowa dzieci i młodzieży spotyka się raz w miesiącu w sobotę o 13:45, datę podajemy osobno. Najbliższy start kursu Open Water Diver i termin pierwszej lekcji ustalamy telefonicznie.</p>
+  </div></section>
+
+  <section class="band navy"><div class="wrap">
+    <div class="head"><h2>Od pierwszej lekcji do Dive Mastera</h2><p>Każdy stopień otwiera następny. Możesz zatrzymać się na dowolnym.</p></div>
+    <ol class="path">
+      <li><b>Pierwsza lekcja</b><span>55 minut w basenie, 350 zł</span></li>
+      <li><b>Open Water Diver</b><span>Nurkujesz do 18 m, od 2600 zł</span></li>
+      <li><b>Advanced OWD</b><span>Nowe rodzaje nurkowań, 1000 zł</span></li>
+      <li><b>Rescue Diver</b><span>Uczysz się pomagać innym, 1300 zł</span></li>
+      <li><b>Dive Master</b><span>Pracujesz z instruktorem, od 2200 zł</span></li>
+    </ol>
+  </div></section>
+
+  <section class="hero trip">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Egipt-Safari-2019_00300.jpeg" alt="Delfiny sfotografowane na wyprawie do Egiptu">
+    <div class="wrap">
+      <h2>Wyprawy nurkowe</h2>
+      <p>Masz już certyfikat? Jedź z nami na safari: kilka nurkowań dziennie na rafach i wrakach Egiptu, Malediwów i Indonezji.</p>
+      <ul class="facts"><li>Egipt: luty, marzec i maj</li><li>Raja Ampat: styczeń</li><li>Malediwy: kilka terminów</li></ul>
+      <div class="row"><a class="btn" href="#wyprawy">Zobacz wyprawy</a></div>
+    </div>
+  </section>
+
+  <section class="band"><div class="wrap split">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2021/09/2020.06.17_AMW_OWD_00019.jpeg" alt="Zajęcia nurkowe na basenie AMW">
+    <div><h2>Głębokość dopasowana do zajęć</h2>
+      <p>Szkolimy na basenie nurkowym, w którym dno się podnosi i opuszcza. Zaczynasz tam, gdzie możesz stanąć, a kończysz na 4,5 metra.</p>
+      <ul class="ticks"><li>Kompletny sprzęt na czas kursu Open Water Diver</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Nurkowania w Zatoce Gdańskiej i Jeziorze Białym</li></ul>
+      <button class="btn dark" data-join="Pierwsza lekcja nurkowania">Umów pierwszą lekcję</button></div>
+  </div></section>
+
+  <section class="band navy" id="onas"><div class="wrap">
+    <div class="head"><h2>Ludzie, z którymi wejdziesz do wody</h2><p>Instruktorzy, ratownicy i trenerzy. Wśród nich weteran Jednostki Specjalnej Formoza.</p></div>
+    <div class="team" id="team"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <div class="head"><h2>Z naszych zajęć</h2></div>
+    <div class="pics" id="pics"></div><p style="margin-top:22px"><a class="btn dark" href="#galeria">Zobacz galerię</a></p>
+  </div></section>
+</main>
+
+<!-- ============ NURKOWANIE ============ -->
+<main data-view="nurkowanie" hidden>
+  <section class="hero shift">
+    <img src="https://ticada.pl/wp-content/uploads/2020/03/Wrakowe-1.jpg" alt="Nurek we wnętrzu wraku" loading="lazy">
+    <div class="wrap">
+      <h1>Nurkowanie</h1>
+      <p>Pierwszy raz pod wodą? Zacznij od jednej lekcji na basenie. Masz już certyfikat? Wybierz następny stopień lub specjalizację.</p>
+      <div class="row"><button class="btn" data-join="Pierwsza lekcja nurkowania">Umów pierwszą lekcję</button><a class="btn line" href="#kursy">Zobacz wszystkie kursy</a></div>
+      <ul class="facts"><li>Certyfikaty SSI</li><li>Basen z ruchomym dnem do 4,5 m</li><li>Małe grupy</li><li>Od 8 lat</li><li>Pierwsza lekcja 350 zł</li><li>Certyfikat Open Water do 18 m</li></ul>
+    </div>
+  </section>
+
+  <section class="band" id="kursy"><div class="wrap">
+    <div class="head"><h2>Wybierz kurs</h2></div>
+    <div class="tabs" id="kinds"></div>
+    <div class="cards" id="courses"></div>
+    <p class="mini">Przy specjalizacjach opłata certyfikacyjna i wypożyczenie sprzętu mogą być płatne osobno.</p>
+  </div></section>
+
+  <section class="band navy"><div class="wrap split">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Egipt-Safari-2019_00300.jpeg" alt="Delfiny sfotografowane na wyprawie do Egiptu">
+    <div><h2>Wyprawy nurkowe</h2>
+      <p>W 2027 roku płyniemy do Egiptu, Indonezji i na Malediwy. Są wyjazdy już od stopnia OWD i osobne safari dla nurków technicznych.</p>
+      <a class="btn" href="#wyprawy">Zobacz wyprawy</a></div>
+  </div></section>
+
+  <section class="band pale"><div class="wrap">
+    <div class="head"><h2>Jak głęboko zejdziesz</h2><p>Limity głębokości po kolejnych szkoleniach.</p></div>
+    <div class="depth" id="depth"></div>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <div><h2>Kurs Open Water Diver krok po kroku</h2>
+      <ul class="ticks"><li>Teoria w aplikacji MySSI, we własnym tempie</li><li>6 zajęć na basenie</li><li>4 nurkowania w wodach otwartych</li><li>Egzamin teoretyczny i międzynarodowy certyfikat</li></ul>
+      <p>Potrzebujesz ukończonych 10 lat, badań lekarskich i podstaw pływania.</p>
+      <button class="btn dark" data-join="Open Water Diver">Zapytaj o termin</button></div>
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
+  </div></section>
+
+  <section class="band pale" id="serwis"><div class="wrap split">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2021/09/2020.06.17_AMW_OWD_00001.jpeg" alt="Sprzęt nurkowy Ticady przygotowany przy basenie">
+    <div><h2>Serwis sprzętu nurkowego</h2>
+      <p>Masz sprzęt do przeglądu albo naprawy? Zadzwoń albo zostaw numer, a oddzwonimy i ustalimy termin oraz koszt.</p>
+      <ul class="facts"><li>Zakres i cennik: do uzupełnienia</li></ul>
+      <div class="row"><button class="btn" data-join="Serwis sprzętu nurkowego">Zapytaj o serwis</button><a class="btn line" href="tel:+48509412001">509 412 001</a></div></div>
+  </div></section>
+
+  <section class="band" id="sprzedaz"><div class="wrap split top">
+    <div><h2>Sprzedaż sprzętu nurkowego</h2>
+      <p>Kupujesz pierwszy zestaw albo wymieniasz jego część? Powiedz nam, gdzie i jak nurkujesz, a pomożemy dobrać sprzęt.</p>
+      <h3>Składane płetwy Exotech</h3>
+      <p>Ticada jest ich centrum testowym.</p>
+      <ul class="ticks"><li>Po złożeniu mają 4,5 cm szerokości i mieszczą się w bagażu podręcznym</li><li>Para waży 1,6 kg</li><li>Zatrzask chroni przed złożeniem podczas pływania</li><li>Elastyczna błona mniej obciąża stawy i ścięgna</li></ul>
+      <button class="btn" data-join="Zakup sprzętu nurkowego">Zapytaj o sprzęt</button></div>
+    <div><img loading="lazy" src="https://ticada.pl/wp-content/uploads/2022/01/2022_FOLDINGFINS_00073-scaled.jpg" alt="Składane płetwy Exotech na pomoście"><div class="trio"><img loading="lazy" src="https://ticada.pl/wp-content/uploads/2022/01/tempImage3Q5pnQ-scaled.jpg" alt="Płetwa po złożeniu"><img loading="lazy" src="https://ticada.pl/wp-content/uploads/2022/01/2022_FOLDINGFINS_00031-scaled.jpeg" alt="Płetwy, maska i fajka na plaży"><img loading="lazy" src="https://ticada.pl/wp-content/uploads/2022/01/tempImagezrKJQN-scaled.jpg" alt="Płetwy w pudełku"></div></div>
+  </div></section>
+
+  <section class="band"><div class="wrap split" style="align-items:start">
+    <h2>Zanim się zapiszesz</h2>
+    <div style="display:block">
+      <details open><summary>Czy muszę dobrze pływać?</summary><p>Do kursu Open Water Diver wystarczą podstawowe umiejętności. Jeśli ich brakuje, zacznij od naszej grupy początkującej.</p></details>
+      <details><summary>Od ilu lat można nurkować?</summary><p>Bubblemaker i Seal Team są od 8 lat, Junior Open Water Diver od 10 lat.</p></details>
+      <details><summary>Czy potrzebuję własnego sprzętu?</summary><p>Nie. Na pierwszej lekcji i kursie Open Water Diver kompletny sprzęt jest w cenie.</p></details>
+      <details><summary>Gdzie odbywają się zajęcia?</summary><p>Basen: Akademickie Centrum Sportowe AMW, ul. Grudzińskiego 1, Gdynia. Wody otwarte: Zatoka Gdańska i Jezioro Białe koło Kartuz.</p></details>
+    </div>
+  </div></section>
+</main>
+
+<!-- ============ WYPRAWY ============ -->
+<main data-view="wyprawy" hidden>
+  <section class="hero">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Egipt-Safari-2019_00300.jpeg" alt="Delfiny sfotografowane na wyprawie do Egiptu">
+    <div class="wrap">
+      <h1>Wyprawy nurkowe</h1>
+      <p>Mieszkasz na łodzi i nurkujesz kilka razy dziennie w miejscach, do których nie dopływają jednodniowe wycieczki.</p>
+      <div class="row"><a class="btn" href="#lista">Zobacz terminy</a></div>
+    </div>
+  </section>
+
+  <section class="band" id="lista"><div class="wrap">
+    <div class="head"><h2>Wyprawy 2027</h2></div>
+    <div class="cards three" id="tripcards"></div>
+  </div></section>
+
+  <div id="trips"></div>
+
+  <section class="band pale" id="malediwy"><div class="wrap">
+    <div class="split top">
+    <div><img loading="lazy" src="https://nautica.pl/wp-content/uploads/2026/01/Malediwy-7.jpg" alt="Manta i nurek na Malediwach">
+      <div class="trio"><img loading="lazy" src="https://nautica.pl/wp-content/uploads/2026/01/DSC0168-scaled-1.jpg" alt="Łódź safari o zachodzie słońca"><img loading="lazy" src="https://nautica.pl/wp-content/uploads/2026/01/duzosharkowprez-scaled-1.jpg" alt="Rekiny w błękitnej wodzie"><img loading="lazy" src="https://nautica.pl/wp-content/uploads/2026/01/DSC1055-1.jpg" alt="Ławica lucjanów"></div>
+      <p class="mini" style="margin:0">Zdjęcia: Nautica Safari</p></div>
+    <div><h2>Malediwy: trasa centralna</h2>
+      <ul class="facts"><li>9 dni z podróżą</li><li>16–17 nurkowań</li><li>AOWD i 40 nurkowań</li></ul>
+      <p>Rejs z Male przez atole South Male, Vaavu, Ari i North Male. Dużo nurkowań w prądzie, który przyciąga manty, rekiny i wielkie ławice. Na łodzi jest polski przewodnik, a nitrox masz w cenie.</p>
+      <div class="more">
+        <details open><summary>Plan wyprawy</summary><ol class="plan"><li><b>Dzień 1</b>Wylot z Polski</li><li><b>Dzień 2</b>Przylot do Male i zaokrętowanie</li><li><b>Dzień 3</b>South Male i Vaavu, 3 nurkowania</li><li><b>Dzień 4</b>Vaavu i południowe Ari, 3 nurkowania</li><li><b>Dzień 5</b>Południowe Ari, 3 nurkowania, przy dobrej pogodzie kolacja na wyspie</li><li><b>Dzień 6</b>Południowe i północne Ari, 3 nurkowania</li><li><b>Dzień 7</b>Północne Ari, 3 nurkowania</li><li><b>Dzień 8</b>Powrót na North Male, 1 nurkowanie, popołudnie w marinie</li><li><b>Dzień 9</b>Powrót do Polski</li></ol><p>Program może się zmienić ze względu na pogodę.</p></details>
+        <details><summary>Co jest w cenie</summary><ul class="ticks"><li>Transfery między lotniskiem a łodzią</li><li>7 nocy w kajucie dwuosobowej z łazienką i klimatyzacją</li><li>Pełne wyżywienie, woda, kawa i herbata</li><li>Butle 11–12 l, balast i pasy, nitrox</li><li>Ubezpieczenie, także nurkowe</li></ul></details>
+        <details><summary>Za co płacisz osobno</summary><ul class="ticks"><li>Przelot</li><li>Green Tax: 84 USD za rejs</li><li>Opłata paliwowa: 105 EUR</li><li>Napiwek dla załogi: 105 USD</li><li>Sprzęt nurkowy, Wi-Fi, napoje gazowane i alkohol</li></ul></details>
+        <details><summary>Zasady pod wodą</summary><ul class="ticks"><li>Każdy ma komputer, bojkę i hak rafowy</li><li>Do 30 m i do 60 minut, bez dekompresji</li><li>Zawsze z partnerem</li><li>Bez rękawiczek</li></ul></details>
+      </div></div>
+    </div>
+    <h3 class="th">Terminy i ceny</h3>
+    <div class="week" id="terms"></div>
+    <p class="mini">Cena za osobę w kajucie na dolnym pokładzie, dopłata do górnej 100 USD. Terminy dotyczą rejsu: wylot z Polski jest zwykle dzień wcześniej, a powrót dzień później. Stan miejsc według nautica.pl z 27.12.2026.</p>
+  </div></section>
+
+  <section class="band navy"><div class="wrap split top">
+    <h2>Przed wyjazdem</h2>
+    <div><ul class="ticks"><li>Paszport ważny co najmniej 6 miesięcy od daty powrotu</li><li>Certyfikat nurkowy i logbook</li><li>Brakuje Ci stopnia? AOWD zrobisz u nas przed wyprawą</li></ul>
+      <p>Safari w Egipcie i na Malediwach organizuje Nautica Safari, wpis do rejestru organizatorów turystyki nr Z/7/2012. Ticada jest agentem Nautica Safari. Wyprawę na Raja Ampat organizuje Activtour.</p>
+      <a class="btn" href="#kursy">Zobacz kursy</a></div>
+  </div></section>
+</main>
+
+<!-- ============ PŁYWANIE ============ -->
+<main data-view="plywanie" hidden>
+  <section class="hero">
+    <img src="https://ticada.pl/wp-content/uploads/2022/04/20220330-_DSC3194-scaled.jpg" alt="Pływaczka pod powierzchnią wody" loading="lazy">
+    <div class="wrap">
+      <h1>Pływanie</h1>
+      <p>Dorosłych uczymy od zera, poprawiamy ich technikę i przygotowujemy do testów. Dla dzieci i młodzieży prowadzimy sekcję ratownictwa wodnego.</p>
+      <div class="row"><a class="btn" href="#dobor">Znajdź swoją grupę</a><button class="btn line" data-join="Pływanie">Zapisz się</button></div>
+      <ul class="facts"><li>Nauka pływania 60 zł za zajęcia</li><li>Pływalnia AMW w Gdyni</li><li>Sauna co drugi poniedziałek</li></ul>
+    </div>
+  </section>
+
+  <section class="band" id="dobor"><div class="wrap">
+    <div class="head"><h2>Która grupa jest dla Ciebie?</h2></div>
+    <div class="pick"><div class="q" id="quiz"></div><div class="a" id="answer" aria-live="polite"></div></div>
+  </div></section>
+
+  <section class="band pale" id="grupy"><div class="wrap">
+    <div class="head"><h2>Grupy i godziny</h2></div>
+    <div class="cards three" id="groups"></div>
+  </div></section>
+
+  <section class="band navy" id="selekcja"><div class="wrap split">
+    <div><h2>Selekcja zaczyna się na basenie</h2>
+      <p>Wojska specjalne, straż pożarna, policja: test pływacki potrafi zdecydować o wyniku. Na osobnych zajęciach przygotujesz się do niego spokojnie i z planem.</p>
+      <ul class="ticks"><li>Zajęcia przygotowujące do testów pływackich</li><li>W kadrze weteran Formozy i trener zawodników pięcioboju morskiego</li></ul>
+      <button class="btn" data-join="Przygotowanie do selekcji">Zapytaj o przygotowanie</button></div>
+    <img loading="lazy" src="zdjecia/selekcja-basen.jpg" alt="Grupa ćwiczy w ubraniach utrzymywanie się na wodzie">
+  </div>
+  <div class="wrap norms">
+    <h3>Przykładowe zaliczenia z pływania</h3>
+    <h4 class="unit" id="formoza">JW Formoza</h4>
+    <p class="src">Trzeba zaliczyć wszystkie zadania ze swojej listy.</p>
+    <div class="two">
+      <div><h4>Selekcja podstawowa</h4><p>Kandydaci do pozostałych komórek jednostki</p><ul><li><span>Pływanie pod wodą</span><b>15 m</b></li><li><span>Styl dowolny, 200 m</span><b>4 min</b></li></ul></div>
+      <div><h4>Selekcja rozszerzona</h4><p>Kandydaci do grup szturmowych</p><ul><li><span>Pływanie pod wodą</span><b>25 m</b></li><li><span>Styl dowolny, 400 m</span><b>8 min 30 s</b></li><li><span>Zachowanie w wodzie po skoku ze związanymi rękami i nogami</span><b>min. 1 minuta</b></li><li><span>Utrzymanie się w wodzie z atrapą karabinka nad powierzchnią</span><b>min. 1 minuta</b></li><li><span>Skok do wody z wysokości do 8 m</span><b>wykonanie</b></li><li><span>Wejście z wody po drabince speleo</span><b>wykonanie</b></li></ul></div>
+    </div>
+    <h4 class="unit" id="grom">JW GROM</h4>
+    <p class="src">Wartości orientacyjne, to nie są oficjalne normy jednostki.</p>
+    <div class="two">
+      <div><h4>Poziom podstawowy</h4><p>Każdy kandydat do zespołu bojowego</p><ul><li><span>Kraul lub żabka bez zatrzymywania</span><b>25–50 m</b></li><li><span>Pływanie w mundurze i butach</span><b>25–50 m</b></li><li><span>Pływanie pod wodą na bezdechu</span><b>15–25 m</b></li><li><span>Utrzymanie się na wodzie bez dotykania dna i ścian</span><b>2–5 min</b></li><li><span>Skok do wody na nogi</span><b>z 3–5 m</b></li></ul></div>
+      <div><h4>Poziom specjalistyczny</h4><p>Zespoły wodne i płetwonurkowie bojowi</p><ul><li><span>Dystans na czas, 400–500 m</span><b>poniżej 8–10 min</b></li><li><span>Długi dystans w piance i płetwach</span><b>1000–2000 m</b></li><li><span>Pływanie pod wodą, często z nawrotem</span><b>25–50 m</b></li><li><span>Wstrzymanie oddechu w bezruchu</span><b>1,5–2 min</b></li><li><span>Wyłowienie ciężkiego przedmiotu z dna</span><b>z 3–5 m</b></li><li><span>Holowanie partnera</span><b>25–50 m</b></li></ul></div>
+    </div>
+    <p>Nie ćwicz tych zadań sam, zwłaszcza bezdechu. Trenuj pod okiem instruktora. Przed zgłoszeniem sprawdź aktualne wymagania w jednostce.</p>
+  </div></section>
+
+  <section class="band"><div class="wrap split">
+    <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2021/09/DSC0168-scaled.jpg" alt="Trener obserwuje zajęcia na basenie">
+    <div><h2>Zasady są proste</h2>
+      <ul class="ticks"><li>Płacisz z góry za miesiąc, do 5. dnia miesiąca</li><li>Opuszczone zajęcia w miarę możliwości odrobisz z inną grupą w tym samym miesiącu</li><li>Deski, makarony i bojki zapewniamy</li><li>Latem pływamy na wodach otwartych w Mechelinkach</li></ul>
+      <button class="btn dark" data-join="Pływanie">Zapisz się</button></div>
+  </div></section>
+</main>
+
+<!-- ============ GALERIA ============ -->
+<main data-view="galeria" hidden>
+  <section class="band" id="albumy"><div class="wrap">
+    <div class="head"><h1>Galeria</h1><p>Zdjęcia z naszych kursów, zajęć i wypraw. Wybierz temat, aby zawęzić listę.</p></div>
+    <div class="tabs" id="gtabs" role="group" aria-label="Filtruj albumy"></div>
+    <div class="cards three" id="glist"></div>
+  </div></section>
+  <section class="band" id="album" hidden><div class="wrap">
+    <a class="ph" href="#galeria">← Wszystkie albumy</a>
+    <div class="head" id="ahead"></div>
+    <div class="shots" id="shots"></div>
+  </div></section>
+</main>
+
+<!-- ============ CENNIK ============ -->
+<main data-view="cennik" hidden>
+  <section class="band"><div class="wrap"><div class="head"><h1>Cennik</h1><p>Wszystkie ceny w jednym miejscu.</p></div>
+    <div class="split" style="align-items:start"><div style="display:block"><h2>Nurkowanie</h2><table id="priceN"></table></div><div style="display:block"><h2>Pływanie</h2><table id="priceP"></table></div></div>
+  </div></section>
+</main>
+
+<footer id="kontakt"><div class="wrap">
+  <div><h2>Masz pytanie? Zadzwoń.</h2><a class="btn" href="tel:+48509412001">509 412 001</a></div>
+  <div><h3>Nurkowanie</h3><a href="#nurkowanie">Kursy i specjalizacje</a><a href="#nurkowanie">Kursy dla dzieci</a><a href="#wyprawy">Wyprawy</a><a href="#serwis">Serwis sprzętu</a><a href="#sprzedaz">Sprzedaż sprzętu</a></div>
+  <div><h3>Pływanie</h3><a href="#plywanie">Grupy dla dorosłych</a><a href="#plywanie">Aquafitness</a><a href="#plywanie">Sekcja ratownictwa wodnego</a><a href="#selekcja">Przygotowanie do selekcji</a><a href="#cennik">Cennik</a></div>
+  <div><h3>Zajęcia na basenie</h3><p>Akademickie Centrum Sportowe AMW<br>ul. Grudzińskiego 1, 81-103 Gdynia</p><br><h3>Biuro</h3><p>ul. Stanisława Lema 20A, Suchy Dwór</p></div>
+</div></footer>
+<div id="bar"><a class="btn dark" href="tel:+48509412001">Zadzwoń</a><button class="btn" data-join="">Zapisz się</button></div>
+
+<dialog id="box" aria-label="Podgląd zdjęcia"><img id="bimg" alt=""><p id="bcap"></p>
+  <button id="bprev" aria-label="Poprzednie zdjęcie">‹</button><button id="bnext" aria-label="Następne zdjęcie">›</button><button id="bclose" aria-label="Zamknij">×</button></dialog>
+
+<dialog id="join" aria-labelledby="jt"><form id="form">
+  <h2 id="jt" style="font-size:32px">Zapisz się</h2>
+  <label>Co Cię interesuje?<select id="what"></select></label>
+  <label>Imię i nazwisko<input id="who" autocomplete="off" required></label>
+  <label>Telefon<input id="tel" type="tel" autocomplete="off" required></label>
+  <p id="ok" hidden>Tak wyglądałoby potwierdzenie. To makieta, więc nic nie zostało wysłane.</p>
+  <div class="row"><button class="btn dark">Wyślij zgłoszenie</button><button class="btn line" type="button" id="close">Zamknij</button></div>
+</form></dialog>
+
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],U='https://ticada.pl/wp-content/uploads/';
+// k: start | dalej | spec | dzieci | klub
+const C=[
+ ['start','Pierwsza lekcja nurkowania','55 min w wodzie, basen','Pierwsze oddechy pod wodą pod opieką instruktora. Sprzęt i wejście na basen w cenie.','350 zł','2020/03/Kurs-AOWD-3-1.jpg'],
+ ['start','Open Water Diver','Od 10 lat, do 18 m','Podstawowy kurs. Po nim nurkujesz z partnerem na całym świecie.','od 2600 zł','2020/03/Kurs-AOWD-7-1.jpg'],
+ ['dalej','Advanced OWD','Od 15 lat, po OWD','Próbujesz różnych rodzajów nurkowań i nabierasz pewności.','1000 zł','2020/03/Kurs-AOWD-10.jpg'],
+ ['dalej','Rescue Diver','Od 15 lat','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/Kurs-AOWD-17.jpg'],
+ ['dalej','Dive Master','Od 18 lat, 40 nurkowań na start','Pierwszy stopień zawodowy: przewodnik i pomocnik instruktora.','od 2200 zł','2020/03/Wrakowe-8.jpg'],
+ ['spec','Nurkowanie wrakowe','Od 15 lat, 4 nurkowania','Bezpieczna technika na wrakach zatoki.','1000 zł','2020/03/Wrakowe-2.jpg'],
+ ['spec','Suche skafandry','Specjalizacja SSI','Ciepło i komfort w zimnych wodach przez cały rok.','850 zł','2020/03/Podlodowe-10.jpg'],
+ ['spec','Nawigacja podwodna','Po OWD, 3 nurkowania','Kompas, punkty odniesienia i szacowanie odległości.','600 zł','2020/03/Kurs-AOWD-13.jpg'],
+ ['spec','Deep Diver','Od 15 lat, do 40 m','Cztery nurkowania na głębokości od 20 do 40 m.','600 zł','2020/03/Wrakowe-12.jpg'],
+ ['spec','Nurkowanie podlodowe','Od 18 lat, 3 nurkowania','Planowanie i zabezpieczanie nurkowań pod lodem.','500 zł','2020/03/Podlodowe-20.jpg'],
+ ['dzieci','Bubblemaker','Od 8 lat, około 2 godzin','Pierwsze nurkowanie w formie zabawy na basenie.','od 450 zł','2020/03/bubblemaker-2.jpg'],
+ ['dzieci','Seal Team','Od 8 lat, 5 zajęć','Pływalność, poszukiwania i fotografowanie pod wodą.','od 700 zł','2020/03/bubblemaker-4.jpg'],
+ ['dzieci','Junior Open Water Diver','Od 10 lat','Podstawowy kurs nurkowania dla dzieci z certyfikatem.','1700 zł','2020/03/bubblemaker-6.jpg'],
+ ['dzieci','Sekcja dzieci i młodzieży','Raz w miesiącu, sobota 13:45','Dla młodych nurków z uprawnieniami od Seal Team.','od 40 zł','2020/03/bubblemaker-8.jpg'],
+ ['klub','Zajęcia kondycyjne ABC','Środa 19:45','Maska, fajka i płetwy: kondycja, technika i gry wodne.','80 zł','2020/02/plywanie-2.jpg'],
+ ['klub','Zajęcia ze sprzętem nurkowym','Czwartek 19:30','Pływalność, bojka i ćwiczenia dla certyfikowanych nurków.','150 zł','2020/03/Kurs-AOWD-5-1.jpg']];
+const G=[
+ ['Grupa początkująca','Wtorek 18:00','Oswajasz się z wodą, uczysz się oddychać i pływać żabką oraz na grzbiecie.','60 zł','2022/04/20220330-_DSC3133-scaled.jpg'],
+ ['Grupa średnio zaawansowana','Poniedziałek i środa 19:00','Znasz jeden lub dwa style. Uczysz się pozostałych i poprawiasz technikę.','60 zł','2021/09/DSC0051-scaled.jpg'],
+ ['Grupa zaawansowana','Poniedziałek 19:00','Pływasz co najmniej trzema stylami. Technika, kondycja, bezdech i sprzęt ABC.','60 zł','zdjecia/grupa-zaawansowana.jpg'],
+ ['Przygotowanie do selekcji','Termin do ustalenia','Trening pod testy pływackie do wojska, policji i straży pożarnej.','Do ustalenia','zdjecia/selekcja.jpg'],
+ ['Aquafitness','Środa 20:00','Ćwiczenia w wodzie dla dorosłych.','Do ustalenia','zdjecia/aquafit.jpg'],
+ ['Sekcja ratownictwa wodnego','Wtorek 18:00','Zajęcia z ratownictwa wodnego dla dzieci i młodzieży.','60 zł','zdjecia/sekcja-ratownictwa.jpg']];
+// [dzień 0=pn, godzina, nazwa, dział, co wpisać w formularzu (puste = bez zapisów), co drugi tydzień, tylko tego dnia]
+const W=[[0,'19:00','Grupa średnio zaawansowana i zaawansowana','p','Pływanie'],[0,'20:00','Sauna','p','',true],[1,'18:00',G[5][0]+', dzieci i młodzież','p',G[5][0]],[2,'19:00','Zajęcia pływackie','p','Pływanie'],[2,'20:00',G[4][0],'p',G[4][0]],[3,'20:00','Nurkowa rekreacja','n','Nurkowa rekreacja'],[4,'19:00','Szkolenie OWD AMW','n','',false,'08.01.2027'],[5,'18:00','Szkolenie OWD AMW','n','',false,'09.01.2027'],[6,'17:00','Szkolenie OWD AMW','n','',false,'10.01.2027']];
+const DAYS=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
+const HOL={'29.03.2027':'Poniedziałek Wielkanocny','03.05.2027':'Święto Konstytucji','27.05.2027':'Boże Ciało'};
+const FIRST=new Date(2027,0,4); // pierwszy tydzień grafiku, z sauną
+// Galeria: id, tytuł, kiedy/gdzie, tematy, powiązane kursy i zajęcia, dokąd prowadzi, zdjęcia (pierwsze = okładka)
+const N=(p,l,e='.jpg')=>l.map(x=>p+x+e),M='2020/03/';
+const A=[
+ {id:'egipt',t:'Safari nurkowe w Egipcie',s:'2019',k:['Wyprawy'],r:['kair','tech','centralne'],h:'#wyprawy',p:N(M+'Egipt-Safari-2019_',['00301','00018','00024','00029','00050','00061','00298','00300','00013','00079','00133','00175','00255','00297','00268','00284'],'.jpeg')},
+ {id:'malediwy',t:'Malediwy pod wodą',s:'Ocean Indyjski',k:['Wyprawy'],r:['malediwy'],h:'#malediwy',p:[...N('2022/01/',['PB192237','manta2-1','zolw-4','DSC5251','DSC4052','manti2-1']),...N('2020/04/Malediwy-Pod-Woda-',['0080','0074','0069','0020'])]},
+ {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
+ {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#kursy',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
+ {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#kursy',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
+ {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#kursy',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
+ {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#kursy',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
+ {id:'torpedownia',t:'Nurkowanie przy Torpedowni',s:'Zatoka Gdańska',k:['Wyprawy'],r:[],h:'#nurkowanie',p:N(M+'Torpedownia-',[11,1,2,3,4,5,7,9,13,15,17,19,21,23,29,31])},
+ {id:'bubblemaker',t:'Bubblemaker',s:'Od 8 lat',k:['Kursy nurkowe','Dzieci i młodzież'],r:['Bubblemaker'],h:'#kursy',p:N(M+'bubblemaker-',[4,1,2,3,5,6,7,8])},
+ {id:'seal',t:'Seal Team',s:'Od 8 lat',k:['Kursy nurkowe','Dzieci i młodzież'],r:['Seal Team'],h:'#kursy',p:N(M+'SealTeam-',[3,1,4,5,6,8,9,10,11,12])},
+ {id:'junior',t:'Junior Open Water Diver',s:'Od 10 lat',k:['Kursy nurkowe','Dzieci i młodzież'],r:['Junior Open Water Diver'],h:'#kursy',p:N(M+'Junior-OWD-',[1,2,3,4,5,6,7,8,9,10,11],'.jpeg')},
+ {id:'ratownictwo',t:'Ratownictwo wodne',s:'Dzieci i młodzież',k:['Ratownictwo','Zajęcia na basenie','Dzieci i młodzież'],r:['Sekcja ratownictwa wodnego'],h:'#grupy',p:['zdjecia/sekcja-ratownictwa.jpg',...N(M+'Ratownictwo_',[10,1,2,4,5,6,7,8,11,12,13,14,15])]},
+ {id:'plywanie',t:'Treningi pływackie',s:'Grupy dla dorosłych',k:['Zajęcia na basenie'],r:['Grupa początkująca','Grupa średnio zaawansowana','Grupa zaawansowana'],h:'#grupy',p:['2020/02/plywanie-1.jpeg','zdjecia/grupa-zaawansowana.jpg',...N('2022/04/20220330-_DSC',['3194','3133','3145','3160','3167','3183','3211','3224','3231','3232','3234'],'-scaled.jpg'),...N('2021/09/DSC0',['051','168'],'-scaled.jpg')]},
+ {id:'selekcja',t:'Przygotowanie do selekcji',s:'Trening na basenie',k:['Zajęcia na basenie'],r:['Przygotowanie do selekcji'],h:'#selekcja',p:['zdjecia/selekcja.jpg','zdjecia/selekcja-basen.jpg']},
+ {id:'aquafitness',t:'Aquafitness',s:'Zajęcia dla dorosłych',k:['Zajęcia na basenie'],r:['Aquafitness'],h:'#grupy',p:['zdjecia/aquafit.jpg']},
+ {id:'rugby',t:'Podwodne rugby',s:'Basen',k:['Zajęcia na basenie'],r:[],h:'#plywanie',p:N(M+'Podwodne-Rugby-',[8,7,9,10,11,12,13],'.jpeg')}
+];
+const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
+const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
+const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${zdj(n)}<div class="foot"><strong>${p}</strong><button class="btn dark" data-join="${n}">Zapytaj</button></div></div></article>`;
+$('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
+$('#groups').innerHTML=G.map(g=>card(...g)).join('');
+
+const K=[['start','Zaczynam'],['dalej','Mam certyfikat'],['spec','Specjalizacje'],['dzieci','Dla dzieci'],['klub','Zajęcia stałe']];
+const kind=k=>{$('#kinds').innerHTML=K.map(([a,b])=>`<button data-k="${a}" aria-pressed="${a==k}">${b}</button>`).join('');$('#courses').innerHTML=C.filter(c=>c[0]==k||k=='start'&&/^(Bubble|Junior)/.test(c[1])).map(c=>card(...c.slice(1))).join('')};
+kind('start');
+$('#kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind(k);$(`[data-k=${k}]`).focus()}};
+
+const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),fmt=d=>[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+d.getFullYear();
+const now=new Date(),first=Math.max(0,Math.floor(Math.round((new Date(now.getFullYear(),now.getMonth(),now.getDate())-FIRST)/864e5)/7));
+let wk=first,flt='';
+const week=()=>{
+ const mon=plus(FIRST,wk*7),list=W.filter(w=>(!flt||w[3]==flt)&&(!w[5]||wk%2==0)&&(!w[6]||w[6]==fmt(plus(mon,w[0]))));
+ $('#range').textContent=fmt(mon)+' – '+fmt(plus(mon,6));$('#prev').disabled=wk<=first;
+ $('#week').innerHTML=DAYS.map((d,i)=>{const L=list.filter(w=>w[0]==i),dt=fmt(plus(mon,i));return L.length?`<div class="day"><div class="date"><b>${d}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${t=='n'?'Nurkowanie':'Pływanie'}</span>${j?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''}).join('')};
+week();
+$('#prev').onclick=()=>{wk--;week()};$('#next').onclick=()=>{wk++;week()};
+$('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#filter button').forEach(x=>x.setAttribute('aria-pressed',x==b));flt=b.dataset.f;week()};
+
+const D=[['Pierwsza lekcja, Bubblemaker, Seal Team','4,5 m',4.5],['Open Water Diver','18 m',18],['Advanced OWD','30 m',30],['Deep Diver','40 m',40]];
+$('#depth').innerHTML=[10,20,30,40].map(m=>`<span class="m" style="top:${m*2.3}%">${m} m</span>`).join('')+D.map(([n,l,m],i)=>`<div class="d" style="left:${12+i*22}%;height:${Math.max(m*2.3,24)}%"><span>${n}</span><b>${l}</b></div>`).join('');
+
+const Q=['Nie pływam lub dopiero zaczynam','Pływam jednym lub dwoma stylami','Pływam co najmniej trzema stylami','Szykuję się do testu do służb','Chcę poćwiczyć w wodzie','Szukam zajęć dla dziecka'];
+const quiz=i=>{$('#quiz').innerHTML=Q.map((q,j)=>`<button data-q="${j}" aria-pressed="${i==j}">${q}</button>`).join('');const g=G[i];$('#answer').innerHTML=`<strong>${g[0]}</strong><b>${g[1]}</b><p>${g[2]}</p><button class="btn" data-join="${g[0]}">Zapisz się</button>`};
+quiz(0);
+$('#quiz').onclick=e=>{const q=e.target.dataset.q;if(q){quiz(+q);$(`[data-q="${q}"]`).focus()}};
+
+$('#team').innerHTML=[['Sebastian Borek','Instruktor, weteran Formozy','2020/03/Sebastian.jpg'],['Monika Borek','Instruktor ratownictwa, Divemaster','2020/08/IMG_5382-scaled.jpeg'],['Aleksander Borek','Instruktor nurkowania','2020/03/Aleksander.jpg'],['Bartek Chyży','Instruktor nurkowania PADI i SSI','2020/04/bartek.jpg'],['Marek Biernacki','Trener pływania','2020/03/IMG_1352-1-scaled.jpeg'],['Maciej Kuźnicki','Instruktor nurkowania','2026/06/Maciek-2-1.jpg'],['Piotr Woźniak','Instruktor motorowodny','2020/04/Piotr-Foto-scaled.jpg']].map(([n,r,i])=>`<div><img loading="lazy" src="${U+i}" alt="${n}"><b>${n}</b><span>${r}</span></div>`).join('');
+$('#pics').innerHTML=[['podlodowe','2020/03/Podlodowe-20.jpg'],['plywanie','2020/02/plywanie-1.jpeg'],['bubblemaker','2020/03/bubblemaker-4.jpg'],['egipt','2020/03/Egipt-Safari-2019_00301.jpeg'],['ratownictwo','zdjecia/sekcja-ratownictwa.jpg']].map(([a,i])=>`<a href="#album-${a}"><img loading="lazy" src="${src(i)}" alt="Album: ${A.find(x=>x.id==a).t}"></a>`).join('');
+$('#priceN').innerHTML=C.map(c=>`<tr><td>${c[1]}</td><td>${c[4]}</td></tr>`).join('');
+$('#priceP').innerHTML=G.map(g=>`<tr><td>${g[0]}</td><td>${g[3]=='Do ustalenia'?'do ustalenia':g[3]+' / zajęcia'}</td></tr>`).join('');
+
+// Wyprawy z ofert PDF (kolejność według daty)
+const EG='Wiza 30 USD|Opłata środowiskowa i parkowa 80 EUR (może się zmienić)|Opłata portowa 50 EUR|Napiwki: 80 EUR dla załogi i 20 EUR dla przewodników|Wylot z Gdańska, Poznania lub Wrocławia: dopłata 150 zł|Nitrox i wypożyczenie sprzętu';
+const X=[
+{id:'raja',n:'Raja Ampat i Misool',k:'Indonezja',d:'24.01–05.02.2027',end:'2027-02-05',f:['13 dni z podróżą','Do 25 nurkowań','Zalecane AOWD i 50 nurkowań'],c:'3850 EUR + 8500 zł',cs:'przeloty w cenie',
+ o:'Safari w sercu Trójkąta Koralowego, na drewnianej łodzi dla 16 osób. Manty, rekiny wobbegong, koniki pigmejskie i rafy, na których żyje ponad 1200 gatunków ryb.',
+ p:[['Dni 1 i 2','Lot z Warszawy do Dżakarty i nocny przelot do Sorong'],['Dzień 3','Zaokrętowanie i nurkowanie sprawdzające'],['Dni 4–7','Misool: Daram, Fiabacet, Wayilbatan i Farondi'],['Dzień 8','Penemu'],['Dzień 9','Yangeffo'],['Dni 10 i 11','Cieśnina Dampiera'],['Dni 12 i 13','Powrót do Warszawy']],
+ w:'Przeloty Warszawa – Dżakarta i Dżakarta – Sorong|9 nocy na łodzi Ilike, kabina 2-osobowa z łazienką|3–4 nurkowania dziennie, butle i balast|Pełne wyżywienie i napoje bezalkoholowe|Lokalni przewodnicy mówiący po angielsku|Ubezpieczenie obejmujące nurkowanie',
+ x:'Wiza około 35 USD|Parki, opłaty administracyjne i portowe: 30 EUR dziennie|Park Morski: 80 EUR|Napiwki dla załogi: sugerowane 150–200 USD|Dopłata za wyższą kabinę: od 590 do 1250 zł|Nitrox 54 EUR i wypożyczenie sprzętu',org:'Activtour'},
+{id:'kair',n:'Safari i Kair',k:'Egipt',d:'06.02–13.02.2027',end:'2027-02-13',f:['8 dni','14–15 nurkowań','Od OWD / P1'],c:'1050 EUR + 2400 zł',cs:'druga kwota to przelot',
+ o:'Cztery dni nurkowania na wrakach i rafach północy, a potem dwa dni w Kairze: piramidy, Sfinks, Wielkie Muzeum Egipskie i dzielnica koptyjska.',
+ p:[['Dzień 1','Przylot i zaokrętowanie'],['Dzień 2','Okolice Hurghady, 2–3 nurkowania'],['Dzień 3','Ras Mohammed i Thistlegorm, 4 nurkowania'],['Dzień 4','Thistlegorm i wraki Abu Nuhas, 4 nurkowania'],['Dzień 5','Small Giftun i pobliskie rafy, 4 nurkowania'],['Dzień 6','Przejazd do Kairu, dzielnica koptyjska, nocleg'],['Dzień 7','Piramidy w Gizie, muzeum, powrót do Hurghady'],['Dzień 8','Powrót do Polski']],
+ w:'6 nocy na łodzi Safy Mar i 1 w hotelu w Kairze|Pełne wyżywienie na łodzi, śniadania w części lądowej|Polski przewodnik nurkowy, butle i balast|Zwiedzanie z przewodnikiem mówiącym po polsku i bilety wstępu|Transfery w Egipcie|Ubezpieczenie obejmujące nurkowanie',x:EG,org:'Nautica Safari'},
+{id:'tech',n:'Safari techniczne: wraki i rafy północy',k:'Egipt',d:'06.03–13.03.2027',end:'2027-03-13',f:['8 dni','Głębokości 30–120 m','Od Advanced Nitrox'],c:'1280 EUR + 2500 zł',cs:'druga kwota to przelot',
+ o:'Wyjazd tylko dla nurków z uprawnieniami dekompresyjnymi. Głębokie wraki i ściany, do których zwykłe safari rzadko zaglądają: Rosalie Moller, Numidia, Gulf Fleet 31 i Thomas Canyon.',
+ p:[['Dzień 1','Przylot i zaokrętowanie'],['Dzień 2','Abu Nuhas, 2 nurkowania'],['Dzień 3','Thomas Canyon, Shark i Yolanda Reef, nocne na Thistlegormie'],['Dzień 4','Thistlegorm i Rosalie Moller'],['Dzień 5','Gulf Fleet 31 i Hebat Allah'],['Dzień 6','Brothers Islands i wrak Numidia'],['Dzień 7','Safaga: Salem Express i Al Kahfain, 2 nurkowania'],['Dzień 8','Powrót do Polski']],
+ w:'7 noclegów, pełne wyżywienie, kawa, herbata i napoje gazowane|2 nurkowania dziennie oraz 1–2 nocne|Polski przewodnik nurkowy|Butle 11,1 l, balast i mieszanie gazów|Transfer z lotniska przy zakupie przelotu',
+ x:'Własne ubezpieczenie do nurkowań technicznych, np. DAN (obowiązkowe)|Wiza 30 USD|Opłata środowiskowa i parkowa 80 EUR (może się zmienić)|Opłata portowa 50 EUR|Napiwki: 80 EUR dla załogi i 20 EUR dla przewodników|Pakiet tlenowy 30 EUR, hel 0,10 EUR za litr, twin 75 EUR|Wylot z Gdańska, Poznania lub Wrocławia: dopłata 150 zł',org:'Nautica Safari'},
+{id:'centralne',n:'Safari centralne',k:'Egipt',d:'22.05–29.05.2027',end:'2027-05-29',f:['8 dni','3–4 nurkowania dziennie','Od OWD / P1'],c:'1520 EUR + 2700 zł',cs:'druga kwota to przelot',
+ o:'Najbardziej różnorodna trasa, dobra także na pierwsze safari. Labirynty Fury Shoal, ogrody koralowe Wadi Gimal, szansa na rekiny przy Elphinstone i Daedalusie oraz wrak Salem Express.',
+ p:[['Dzień 1','Przylot i zaokrętowanie'],['Dzień 2','Shaab Marsa, nurkowanie sprawdzające'],['Dzień 3','Snorkeling z delfinami i Fury Shoal'],['Dzień 4','Daedalus Reef, 3 nurkowania'],['Dzień 5','Wadi Gimal, 3–4 nurkowania'],['Dzień 6','Elphinstone i Abu Dabab'],['Dzień 7','Safaga: Salem Express i Panorama'],['Dzień 8','Powrót do Polski']],
+ w:'7 noclegów, pełne wyżywienie, kawa, herbata i napoje gazowane|Polski przewodnik nurkowy|Butle 11,1 l i balast|Transfer z lotniska przy zakupie przelotu|Ubezpieczenie obejmujące nurkowanie',x:EG,org:'Nautica Safari'}
+].filter(t=>new Date(t.end+'T23:59')>now);
+const li=t=>`<ul class="ticks">${t.split('|').map(x=>`<li>${x}</li>`).join('')}</ul>`;
+$('#tripcards').innerHTML=X.map(t=>`<article class="card"><img loading="lazy" src="wyprawy/${t.id}-1.jpg" alt=""><div><small>${t.k}, ${t.d}</small><h3>${t.n}</h3><p>${t.f.slice(1).join(', ').replace(', Od',', od').replace(', Zal',', zal')}</p><div class="foot"><strong>${t.c}</strong><a class="btn dark" href="#${t.id}">Szczegóły</a></div></div></article>`).join('')+`<article class="card"><img loading="lazy" src="https://nautica.pl/wp-content/uploads/2026/01/Malediwy-7.jpg" alt=""><div><small>Malediwy, kilka terminów</small><h3>Trasa centralna</h3><p>16–17 nurkowań, AOWD i 40 nurkowań</p><div class="foot"><strong>2590 USD + przelot</strong><a class="btn dark" href="#malediwy">Szczegóły</a></div></div></article>`;
+$('#trips').innerHTML=X.map((t,i)=>`<section class="band ${i%2?'':'pale'}" id="${t.id}"><div class="wrap split top"><div><img loading="lazy" src="wyprawy/${t.id}-1.jpg" alt="${t.n}"><div class="trio">${[2,3,4].map(n=>`<img loading="lazy" src="wyprawy/${t.id}-${n}.jpg" alt="">`).join('')}</div>
+<div class="term"><span>${t.d}</span><b>${t.c}</b><span>Cena za osobę, ${t.cs}. Organizator: ${t.org}.</span><button class="btn" data-join="${t.n}">Zapytaj o miejsce</button></div></div>
+<div><h2>${t.n}</h2><ul class="facts">${t.f.map(x=>`<li>${x}</li>`).join('')}</ul><p>${t.o}</p>${zdj(t.id,'Zdjęcia z Egiptu 2019')}<div class="more"><details open><summary>Plan wyprawy</summary><ol class="plan">${t.p.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol><p>Program może się zmienić ze względu na pogodę.</p></details><details><summary>Co jest w cenie</summary>${li(t.w)}</details><details><summary>Za co płacisz osobno</summary>${li(t.x)}</details></div></div></div></section>`).join('');
+$('#malediwy').classList.toggle('pale',X.length%2==0);
+
+// Malediwy: [termin, łódź, cena, przelot, są miejsca, data zakończenia]
+const T=[['31.01–07.02.2027','MV Seascape','2590 USD','4,5–6 tys. zł',0,'2027-02-07'],['13.02–20.02.2027','Ocean Sapphire','2100 USD','ok. 6 tys. zł',0,'2027-02-20'],['04.04–11.04.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-04-11'],['28.11–05.12.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-12-05'],['05.12–12.12.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-12-12']];
+$('#terms').innerHTML=T.filter(t=>new Date(t[5]+'T23:59')>now).map(([d,l,c,p,m])=>`<div class="trm"><b>${d}</b><span>${l}<small>łódź safari</small></span><span><b>${c}</b><small>+ przelot ${p}</small></span><button class="btn${m?'':' line'}" data-join="Malediwy ${d}">${m?'Zapytaj o miejsce':'Lista rezerwowa'}</button></div>`).join('');
+
+// zapisy
+$('#what').innerHTML=['Jeszcze nie wiem','Pływanie',...X.map(t=>t.n),'Wyprawa: Malediwy',...T.map(t=>'Malediwy '+t[0]),'Nurkowa rekreacja',...C.map(c=>c[1]),...G.map(g=>g[0]),'Serwis sprzętu nurkowego','Zakup sprzętu nurkowego'].map(n=>`<option>${n}</option>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;$('#what').value=b.dataset.join||'Jeszcze nie wiem';$('#jt').textContent=/^(Serwis|Zakup)/.test(b.dataset.join)?'Zapytaj o sprzęt':'Zapisz się';$('#ok').hidden=true;$('#join').showModal()});
+$('#close').onclick=()=>$('#join').close();
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').hidden=false};
+
+// galeria: lista, album, podgląd
+$('#malediwy .more').insertAdjacentHTML('beforebegin',zdj('malediwy'));
+let gk='Wszystkie',cur=null,bi=0;
+const glist=()=>{
+ $('#gtabs').innerHTML=['Wszystkie','Kursy nurkowe','Zajęcia na basenie','Wyprawy','Dzieci i młodzież','Ratownictwo'].map(k=>`<button data-g="${k}" aria-pressed="${k==gk}">${k}</button>`).join('');
+ $('#glist').innerHTML=A.filter(a=>gk=='Wszystkie'||a.k.includes(gk)).map(a=>`<a class="card" href="#album-${a.id}"><img loading="lazy" src="${src(a.p[0])}" alt=""><span class="count">${ile(a.p.length)}</span><div><h3>${a.t}</h3><small>${a.s}</small><p>${a.k.join(', ')}</p></div></a>`).join('')};
+glist();
+$('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
+const album=a=>{
+ $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
+ $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
+document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
+const show=i=>{const n=cur.p.length;bi=(i+n)%n;$('#bimg').src=src(cur.p[bi]);$('#bimg').alt=`${cur.t}, zdjęcie ${bi+1}`;$('#bcap').textContent=`${cur.t}, ${bi+1} z ${n}`;$('#bprev').hidden=$('#bnext').hidden=n<2};
+$('#shots').onclick=e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);$('#box').showModal()}};
+$('#bprev').onclick=()=>show(bi-1);$('#bnext').onclick=()=>show(bi+1);$('#bclose').onclick=()=>$('#box').close();
+$('#box').onkeydown=e=>{if(e.key=='ArrowLeft')show(bi-1);if(e.key=='ArrowRight')show(bi+1)};
+let tx=0;$('#box').ontouchstart=e=>tx=e.touches[0].clientX;$('#box').ontouchend=e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(bi+(d<0?1:-1))};
+
+// nawigacja: #widok, #sekcja albo #album-nazwa
+const go=()=>{
+ const id=location.hash.slice(1)||'start',v=$$('[data-view]'),now=v.find(x=>!x.hidden),al=A.find(a=>'album-'+a.id==id);
+ const el=document.getElementById(id),to=v.find(x=>x.dataset.view==(al?'galeria':id))||(el&&el.closest('[data-view]'))||now;
+ if(to.dataset.view=='galeria')album(al);if($('#box').open)$('#box').close();
+ v.forEach(x=>x.hidden=x!=to);
+ $$('#nav a').forEach(a=>a.hash=='#'+to.dataset.view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ $('#nav').classList.remove('open');$('#burger').setAttribute('aria-expanded','false');
+ if(el)el.scrollIntoView();else scrollTo({top:0,behavior:'instant'});
+};
+addEventListener('hashchange',go);go();
+$('#burger').onclick=()=>$('#burger').setAttribute('aria-expanded',$('#nav').classList.toggle('open'));
+}</script>
+</body>
+</html>

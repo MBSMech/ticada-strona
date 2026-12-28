@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"makieta","runtimeExecutable":"/usr/bin/ruby","runtimeArgs":["-run","-e","httpd",".","-p","8347","-b","127.0.0.1"],"port":8347}]}
