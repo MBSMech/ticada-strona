@@ -174,6 +174,14 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .foot .btn{text-align:center}.term span:first-child{font:600 26px/1.1 Jost,sans-serif;color:var(--sun)}
 .norms{margin-top:clamp(40px,5vw,64px)}.norms>h3{font-size:clamp(24px,3vw,32px);margin:0 0 22px}.norms p{color:#c3d8e4;margin:0}.norms .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:20px}.norms .two>div{border:1px solid #ffffff33;border-radius:20px;padding:24px}.norms h4{font:600 22px/1.2 Jost,sans-serif;margin:0 0 4px}.norms .unit{font-size:26px;color:var(--sun)}.norms .src{margin-bottom:16px}.norms .two+.unit{margin-top:36px}.norms ul{list-style:none;margin:14px 0 0;padding:0}.norms li{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-top:1px solid #ffffff26}.norms li b{color:var(--sun);white-space:nowrap;flex:none}
 @media(max-width:720px){.norms .two{grid-template-columns:1fr}.norms .two>div{padding:20px}}
+/* opis kursu */
+.links{display:grid;justify-items:start}.cols .ticks+p{margin:14px 0 0}
+.course{margin-top:clamp(36px,5vw,60px)}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:0 0 clamp(32px,4vw,48px)}
+.nums div{border:1px solid var(--line);border-radius:18px;padding:16px 20px}.nums dt{font-size:15px;color:var(--soft)}.nums dd{margin:2px 0 0;font:600 24px/1.2 Jost,sans-serif}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,48px) clamp(32px,6vw,80px)}.cols h3{font-size:26px;margin:0 0 12px}.cols ol{margin:0;padding-left:1.3em}.cols ol li{margin:0 0 10px;padding-left:4px}
+.price{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;margin-top:clamp(32px,4vw,48px);padding-top:28px;border-top:1px solid var(--line)}.price p{margin:0}.price span{display:block;font-size:15px;color:var(--soft)}.price b{font:600 30px/1.2 Jost,sans-serif}.price .btn{margin-left:auto}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.nums{grid-template-columns:1fr 1fr}.nums div:last-child{grid-column:1/-1}.price .btn{margin-left:0;width:100%}}
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}.split .trio img{border-radius:14px;aspect-ratio:3/2}
 .th{font-size:30px;margin:44px 0 18px}
 .trm{display:grid;grid-template-columns:1.2fr 1fr 1.3fr auto;gap:18px;align-items:center;padding:16px 22px;background:var(--card,#fff)}
@@ -338,12 +346,22 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
     <div class="depth" id="depth"></div>
   </div></section>
 
-  <section class="band"><div class="wrap split">
-    <div><h2>Kurs Open Water Diver krok po kroku</h2>
-      <ul class="ticks"><li>Teoria w aplikacji MySSI, we własnym tempie</li><li>6 zajęć na basenie</li><li>4 nurkowania w wodach otwartych</li><li>Egzamin teoretyczny i międzynarodowy certyfikat</li></ul>
-      <p>Potrzebujesz ukończonych 10 lat, badań lekarskich i podstaw pływania.</p>
-      <button class="btn dark" data-join="Open Water Diver">Zapytaj o termin</button></div>
+  <section class="band" id="owd"><div class="wrap split">
+    <div><h2>Kurs Open Water Diver</h2>
+      <p>To podstawowy kurs nurkowania z certyfikatem SSI, który honorują centra nurkowe na całym świecie. Zaczynasz od zera: najpierw ćwiczysz na basenie, potem schodzisz z instruktorem pod wodę w Zatoce Gdańskiej lub Jeziorze Białym.</p>
+      <p>Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień. Instruktor nie musi Wam już towarzyszyć.</p>
+      <div class="row"><button class="btn" data-join="Open Water Diver">Zapytaj o termin</button><a class="btn line" href="#album-owd">Zobacz zdjęcia</a></div></div>
     <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-5-1.jpg" alt="Ćwiczenia pod wodą z instruktorem">
+  </div>
+  <div class="wrap course">
+    <dl class="nums"><div><dt>Wiek</dt><dd>od 10 lat</dd></div><div><dt>Basen</dt><dd>6 zajęć</dd></div><div><dt>Wody otwarte</dt><dd>4 nurkowania</dd></div><div><dt>Głębokość</dt><dd>do 18 m</dd></div><div><dt>Czas szkolenia wg SSI</dt><dd>16–32 godz.</dd></div></dl>
+    <div class="cols">
+      <div><h3>Jak przebiega kurs</h3><ol><li><b>Teoria.</b> Uczysz się w aplikacji MySSI, we własnym tempie.</li><li><b>Basen.</b> Ćwiczysz w małej grupie. Ruchome dno pozwala dopasować głębokość do zajęć, maksymalnie do 4,5 m.</li><li><b>Wody otwarte.</b> Powtarzasz ćwiczenia w morzu lub jeziorze.</li><li><b>Egzamin.</b> Zdajesz test z teorii i dostajesz certyfikat w telefonie.</li></ol></div>
+      <div><h3>Czego się nauczysz</h3><ul class="ticks"><li>Składać i sprawdzać sprzęt z partnerem</li><li>Zanurzać się i wynurzać w bezpiecznym tempie</li><li>Usuwać wodę z maski i odzyskiwać automat</li><li>Utrzymywać pływalność, czyli swobodnie unosić się w wodzie</li><li>Dzielić się powietrzem, gdy partnerowi go zabraknie</li><li>Robić przystanek bezpieczeństwa i używać bojki</li></ul></div>
+      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Kompletny sprzęt nurkowy na czas kursu</li><li>Materiały do nauki w aplikacji MySSI</li><li>Wejścia na basen</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić</li></ul></div>
+      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 10 lat</li><li>Badań lekarskich</li><li>Podstaw pływania</li></ul><p>Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.</p></div>
+    </div>
+    <div class="price"><p><span>Kurs w grupie</span><b>2600 zł</b></p><p><span>Kurs indywidualny</span><b>3600 zł</b></p><button class="btn" data-join="Open Water Diver">Zapisz się na kurs</button></div>
   </div></section>
 
   <section class="band pale" id="serwis"><div class="wrap split">
@@ -554,7 +572,7 @@ const A=[
  {id:'egipt',t:'Safari nurkowe w Egipcie',s:'2019',k:['Wyprawy'],r:['kair','tech','centralne'],h:'#wyprawy',p:N(M+'Egipt-Safari-2019_',['00301','00018','00024','00029','00050','00061','00298','00300','00013','00079','00133','00175','00255','00297','00268','00284'],'.jpeg')},
  {id:'malediwy',t:'Malediwy pod wodą',s:'Ocean Indyjski',k:['Wyprawy'],r:['malediwy'],h:'#malediwy',p:[...N('2022/01/',['PB192237','manta2-1','zolw-4','DSC5251','DSC4052','manti2-1']),...N('2020/04/Malediwy-Pod-Woda-',['0080','0074','0069','0020'])]},
  {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
- {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#kursy',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
+ {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#owd',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
  {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#kursy',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
  {id:'wrakowe',t:'Nurkowanie wrakowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie wrakowe'],h:'#kursy',p:[...N(M+'Wrakowe-',[12,1,2,3,4,5,6,7,8,9,10]),M+'Wrakowe-11.jpeg']},
  {id:'podlodowe',t:'Nurkowanie podlodowe',s:'Specjalizacja',k:['Kursy nurkowe'],r:['Nurkowanie podlodowe'],h:'#kursy',p:N(M+'Podlodowe-',[17,7,8,9,10,11,12,13,15,18,19,20,21,23,24,25,28,29,30])},
@@ -570,7 +588,7 @@ const A=[
 ];
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
-const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${zdj(n)}<div class="foot"><strong>${p}</strong><button class="btn dark" data-join="${n}">Zapytaj</button></div></div></article>`;
+const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${n=='Open Water Diver'?`<span class="links"><a class="ph" href="#owd">Opis szkolenia</a>${zdj(n)}</span>`:zdj(n)}<div class="foot"><strong>${p}</strong><button class="btn dark" data-join="${n}">Zapytaj</button></div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
 
@@ -652,7 +670,7 @@ glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
- const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
  $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
