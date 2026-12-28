@@ -204,6 +204,9 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:underline;text-underline-offset:4px}
 .count{position:absolute;top:14px;left:14px;padding:5px 13px;border-radius:99px;background:#04121fd9;color:#fff;font-weight:600;font-size:15px}
 #ahead{margin-top:14px}#ahead h1{font-size:clamp(34px,5vw,54px);margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.tags a{display:inline-flex;align-items:center;min-height:44px;padding:4px 16px;border-radius:99px;border:1px solid #3d6480;color:var(--sky);font-weight:600;text-decoration:none}
+.tags a:hover{background:#ffffff1c}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,250px),1fr));gap:12px}
 .shots button{padding:0;border:0;background:none;border-radius:16px;overflow:hidden;cursor:zoom-in}
 .shots img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -850,6 +853,7 @@ const FIRST=new Date(2027,0,4); // pierwszy tydzień grafiku, z sauną
 // Galeria: id, tytuł, kiedy/gdzie, tematy, powiązane kursy i zajęcia, dokąd prowadzi, zdjęcia (pierwsze = okładka)
 const N=(p,l,e='.jpg')=>l.map(x=>p+x+e),M='2020/03/';
 const A=[
+ {id:'owd-2026-12',t:'Kurs OWD, grudzień 2026',s:'Zajęcia na basenie',k:['Kursy nurkowe','Zajęcia na basenie'],g:['#basen','#owd','#nurkowanie','#kurs'],r:[],h:'#owd',p:N('zdjecia/owd-2026-12/',[1,2,3,4,5,6,7,8,9,10,11,12,13])},
  {id:'egipt',t:'Safari nurkowe w Egipcie',s:'2019',k:['Wyprawy'],r:['kair','tech','centralne'],h:'#wyprawy',p:N(M+'Egipt-Safari-2019_',['00301','00018','00024','00029','00050','00061','00298','00300','00013','00079','00133','00175','00255','00297','00268','00284'],'.jpeg')},
  {id:'malediwy-2026',t:'Malediwy 2026',s:'Safari nurkowe',k:['Wyprawy'],r:['malediwy'],h:'#malediwy',p:N('zdjecia/malediwy-2026/',[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20])},
  {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
@@ -999,17 +1003,19 @@ $('#form').onsubmit=e=>{e.preventDefault();$('#ok').hidden=false};
 $('#malediwy .more').insertAdjacentHTML('beforebegin',zdj('malediwy'));
 let gk='Wszystkie',cur=null,bi=0;
 const glist=()=>{
- $('#gtabs').innerHTML=['Wszystkie','Kursy nurkowe','Zajęcia na basenie','Wyprawy','Dzieci i młodzież','Ratownictwo'].map(k=>`<button data-g="${k}" aria-pressed="${k==gk}">${k}</button>`).join('');
- $('#glist').innerHTML=A.filter(a=>gk=='Wszystkie'||a.k.includes(gk)).map(a=>`<a class="card" href="#album-${a.id}"><img loading="lazy" src="${src(a.p[0])}" alt=""><span class="count">${ile(a.p.length)}</span><div><h3>${a.t}</h3><small>${a.s}</small><p>${a.k.join(', ')}</p></div></a>`).join('')};
+ $('#gtabs').innerHTML=['Wszystkie','Kursy nurkowe','Zajęcia na basenie','Wyprawy','Dzieci i młodzież','Ratownictwo',...(gk[0]=='#'?[gk]:[])].map(k=>`<button data-g="${k}" aria-pressed="${k==gk}">${k}</button>`).join('');
+ $('#glist').innerHTML=A.filter(a=>gk=='Wszystkie'||a.k.includes(gk)||(a.g||[]).includes(gk)).map(a=>`<a class="card" href="#album-${a.id}"><img loading="lazy" src="${src(a.p[0])}" alt=""><span class="count">${ile(a.p.length)}</span><div><h3>${a.t}</h3><small>${a.s}</small><p>${(a.g||[a.k.join(', ')]).join(' ')}</p></div></a>`).join('')};
 glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
  const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#pierwsza-lekcja':'Zobacz lekcję','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h]||(a.h.startsWith('#zajecia')?'Zobacz zajęcia':'Zobacz kurs');
- $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
+ $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p>${a.g?`<div class="tags">${a.g.map(g=>`<a href="#galeria" data-tag="${g}">${g}</a>`).join('')}</div>`:''}<div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
 const show=i=>{const n=cur.p.length;bi=(i+n)%n;$('#bimg').src=src(cur.p[bi]);$('#bimg').alt=`${cur.t}, zdjęcie ${bi+1}`;$('#bcap').textContent=`${cur.t}, ${bi+1} z ${n}`;$('#bprev').hidden=$('#bnext').hidden=n<2};
+// hasztag w albumie: pokazuje w galerii albumy z tym samym hasztagiem
+$('#ahead').onclick=e=>{const g=e.target.dataset.tag;if(g){gk=g;glist()}};
 $('#shots').onclick=e=>{const b=e.target.closest('[data-i]');if(b){show(+b.dataset.i);$('#box').showModal()}};
 $('#bprev').onclick=()=>show(bi-1);$('#bnext').onclick=()=>show(bi+1);$('#bclose').onclick=()=>$('#box').close();
 $('#box').onkeydown=e=>{if(e.key=='ArrowLeft')show(bi-1);if(e.key=='ArrowRight')show(bi+1)};
