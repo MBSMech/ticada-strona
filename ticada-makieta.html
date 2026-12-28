@@ -486,6 +486,34 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
   </div></section>
 </main>
 
+<!-- ============ PIERWSZA LEKCJA / TRY SCUBA ============ -->
+<main data-view="pierwsza-lekcja" data-nav="nurkowanie" hidden>
+  <section class="band"><div class="wrap withbook">
+    <div class="intro"><a class="ph" href="#kursy" data-kind="start">← Wszystkie kursy</a><h1>Pierwsza lekcja nurkowania</h1>
+      <p>Sprawdź, jak to jest oddychać pod wodą. Na programie SSI Try Scuba spędzasz 55 minut w basenie, a instruktor jest cały czas przy Tobie. Nie potrzebujesz doświadczenia w nurkowaniu ani własnego sprzętu.</p>
+      <p>Na koniec dostajesz kartę uznaniową SSI Try Scuba. To pamiątka z pierwszego nurkowania, a nie uprawnienia do samodzielnych zejść pod wodę.</p>
+      <img loading="lazy" src="https://ticada.pl/wp-content/uploads/2020/03/Kurs-AOWD-3-1.jpg" alt="Pierwsze oddechy pod wodą na basenie">
+      <a class="ph" href="#album-pierwsza-lekcja">Zobacz zdjęcia z basenu</a></div>
+    <aside class="book" aria-labelledby="th"><div class="in">
+      <h3 id="th">Umów lekcję</h3>
+      <ul class="ticks"><li>55 minut w wodzie z instruktorem</li><li>Sprzęt i wejście na basen w cenie</li><li>Termin ustalamy indywidualnie</li></ul>
+      <p class="sum"><span>Cena lekcji</span><strong>350 zł</strong></p>
+      <button class="btn" type="button" data-join="Pierwsza lekcja nurkowania">Umów pierwszą lekcję</button>
+      <p class="ask">Masz pytanie? <a href="tel:+48509412001">509 412 001</a></p>
+    </div></aside>
+    <div class="course">
+    <dl class="nums"><div><dt>Wiek</dt><dd>od 8 lat</dd></div><div><dt>W wodzie</dt><dd>55 minut</dd></div><div><dt>Głębokość</dt><dd>do 4,5 m</dd></div></dl>
+    <div class="cols">
+      <div><h3>Jak wygląda lekcja</h3><ol><li><b>Wprowadzenie.</b> Instruktor tłumaczy, jak działa sprzęt i jak porozumiewać się pod wodą.</li><li><b>Płytka woda.</b> Zakładasz sprzęt i oswajasz się z oddychaniem przez automat.</li><li><b>Nurkowanie.</b> Gdy czujesz się pewnie, płyniecie głębiej. Ruchome dno pozwala dobrać głębokość do Ciebie.</li></ol></div>
+      <div><h3>Co jest w cenie</h3><ul class="ticks"><li>Wejście na basen</li><li>Kompletny sprzęt nurkowy</li><li>Wprowadzenie teoretyczne</li><li>55 minut zajęć w wodzie</li><li>Opieka instruktora</li><li>Pamiątkowe zdjęcia lub film spod wody</li></ul></div>
+      <div><h3>Czego potrzebujesz</h3><ul class="ticks"><li>Ukończonych 8 lat</li><li>Umiejętności pływania</li></ul></div>
+      <div><h3>Gdzie się spotykamy</h3><p style="margin:0">Akademickie Centrum Sportowe AMW<br>ul. Grudzińskiego 1, 81-103 Gdynia</p></div>
+    </div>
+    <p style="margin:32px 0 0">Spodobało Ci się? Następny krok to <a href="#owd">kurs Open Water Diver</a>.</p>
+    </div>
+  </div></section>
+</main>
+
 <!-- ============ KURS OWD ============ -->
 <main data-view="owd" data-nav="nurkowanie" hidden>
   <section class="band"><div class="wrap withbook">
@@ -619,7 +647,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],U='https://ticada.pl/wp-content/uploads/';
 // k: start | dalej | spec | dzieci | klub
 const C=[
- ['start','Pierwsza lekcja nurkowania','55 min w wodzie, basen','Pierwsze oddechy pod wodą pod opieką instruktora. Sprzęt i wejście na basen w cenie.','350 zł','2020/03/Kurs-AOWD-3-1.jpg'],
+ ['start','Pierwsza lekcja nurkowania','SSI Try Scuba, od 8 lat','55 minut na basenie pod opieką instruktora. Sprzęt i wejście na basen w cenie.','350 zł','2020/03/Kurs-AOWD-3-1.jpg'],
  ['start','Open Water Diver','Od 10 lat, do 18 m','Podstawowy kurs, do 4 osób na instruktora. Po nim nurkujesz z partnerem na całym świecie.','od 2300 zł','2020/03/Kurs-AOWD-7-1.jpg'],
  ['dalej','Advanced OWD','Od 15 lat, po OWD','Próbujesz różnych rodzajów nurkowań i nabierasz pewności.','1000 zł','2020/03/Kurs-AOWD-10.jpg'],
  ['dalej','Rescue Diver','Od 15 lat, po AOWD','Uczysz się zapobiegać wypadkom i reagować, gdy się zdarzą.','1300 zł','2020/03/DSC_0872.jpg'],
@@ -653,6 +681,7 @@ const A=[
  {id:'egipt',t:'Safari nurkowe w Egipcie',s:'2019',k:['Wyprawy'],r:['kair','tech','centralne'],h:'#wyprawy',p:N(M+'Egipt-Safari-2019_',['00301','00018','00024','00029','00050','00061','00298','00300','00013','00079','00133','00175','00255','00297','00268','00284'],'.jpeg')},
  {id:'malediwy',t:'Malediwy pod wodą',s:'Ocean Indyjski',k:['Wyprawy'],r:['malediwy'],h:'#malediwy',p:[...N('2022/01/',['PB192237','manta2-1','zolw-4','DSC5251','DSC4052','manti2-1']),...N('2020/04/Malediwy-Pod-Woda-',['0080','0074','0069','0020'])]},
  {id:'gozo',t:'Nurkowanie na Gozo',s:'2018',k:['Wyprawy'],r:[],h:'#wyprawy',p:N(M+'2018.0',['7.04_GOZO_P7040932','7.02_GOZO_P7020553','6.29_GOZO_P6290013','6.30_GOZO_P6300178','6.30_GOZO_P6300206','6.30_GOZO_P6300222','7.01_GOZO_P7010270','7.01_GOZO_P7010354','7.01_GOZO_P7010416','7.02_GOZO_P7020500','7.02_GOZO_P7020575','7.02_GOZO_P7020585','7.03_GOZO_P7030792','7.04_GOZO_P7040888','7.04_GOZO_P7040958','7.04_GOZO_P7040965'])},
+ {id:'pierwsza-lekcja',t:'Pierwsza lekcja nurkowania',s:'SSI Try Scuba',k:['Kursy nurkowe'],r:['Pierwsza lekcja nurkowania'],h:'#pierwsza-lekcja',p:N(M+'Kurs-AOWD-',['3-1','2-1','4-1','5-1','6-1','7-1','8-1'])},
  {id:'owd',t:'Kurs Open Water Diver',s:'2020',k:['Kursy nurkowe'],r:['Open Water Diver'],h:'#owd',p:['2020/03/2020.06.29_AMW_OWD_NACZK_00077-scaled.jpg','2021/09/2020.06.17_AMW_OWD_00019.jpeg','2021/09/2020.06.17_AMW_OWD_00004.jpeg','2021/09/2020.06.17_AMW_OWD_00001.jpeg','2020/03/2020.06.29_AMW_OWD_NACZK_00148-scaled.jpg','2020/03/2020.06.29_AMW_OWD_NACZK_00159-scaled.jpg']},
  {id:'aowd',t:'Kurs Advanced OWD',s:'Basen i wody otwarte',k:['Kursy nurkowe'],r:['Advanced OWD'],h:'#aowd',p:[...N(M+'Kurs-AOWD-',['17','4-1','1','2-1','3-1','5-1','6-1','7-1','8-1','9','10','11','13','21','22']),...N(M+'Kurs-AOWD-',['19','20'],'.jpeg')]},
  {id:'rescue',t:'Kurs Rescue Diver',s:'Ćwiczenia ratownicze',k:['Kursy nurkowe','Ratownictwo'],r:['Rescue Diver'],h:'#rescue',p:N(M+'DSC_',['0872','0867','0868','0869','0870','0871','0873','0874','0875','0879','0882','0889','0890'])},
@@ -670,7 +699,7 @@ const A=[
 ];
 const src=i=>(i.startsWith('zdjecia/')?'':U)+i,ile=n=>n+' '+(n==1?'zdjęcie':n%10>1&&n%10<5&&(n%100<10||n%100>20)?'zdjęcia':'zdjęć');
 const zdj=(n,l='Zobacz zdjęcia')=>{const a=A.find(a=>a.r.includes(n));return a?`<a class="ph" href="#album-${a.id}">${l} (${a.p.length})</a>`:''};
-const PAGE={'Open Water Diver':'owd','Advanced OWD':'aowd','Rescue Diver':'rescue'}; // kursy z własną stroną
+const PAGE={'Pierwsza lekcja nurkowania':'pierwsza-lekcja','Open Water Diver':'owd','Advanced OWD':'aowd','Rescue Diver':'rescue'}; // kursy z własną stroną
 const card=(n,m,t,p,i)=>`<article class="card"><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt=""><div><h3>${n}</h3><small>${m}</small><p>${t}</p>${PAGE[n]?'':zdj(n)}<div class="foot"><strong>${p}</strong>${PAGE[n]?`<a class="btn dark" href="#${PAGE[n]}" aria-label="Więcej o kursie ${n}">Więcej</a>`:`<button class="btn dark" data-join="${n}">Zapytaj</button>`}</div></div></article>`;
 $('#popular').innerHTML=card(...C[0].slice(1))+card(...C[1].slice(1))+card(...G[0]);
 $('#groups').innerHTML=G.map(g=>card(...g)).join('');
@@ -758,7 +787,7 @@ glist();
 $('#gtabs').onclick=e=>{const g=e.target.dataset.g;if(g){gk=g;glist();$(`[data-g="${g}"]`).focus()}};
 const album=a=>{
  $('#albumy').hidden=!!a;$('#album').hidden=!a;cur=a;if(!a)return;
- const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
+ const c=C.find(c=>a.r.includes(c[1])),j=a.r.find(n=>[...$('#what').options].some(o=>o.value==n)),to={'#kursy':'Zobacz kurs','#owd':'Zobacz kurs','#pierwsza-lekcja':'Zobacz lekcję','#aowd':'Zobacz kurs','#rescue':'Zobacz kurs','#grupy':'Zobacz zajęcia','#selekcja':'Zobacz przygotowanie','#malediwy':'Zobacz wyprawę','#wyprawy':'Zobacz wyprawy','#nurkowanie':'Zobacz nurkowanie','#plywanie':'Zobacz pływanie'}[a.h];
  $('#ahead').innerHTML=`<h1>${a.t}</h1><p>${a.s}, ${ile(a.p.length)}</p><div class="row"><a class="btn" href="${a.h}"${c?` data-kind="${c[0]}"`:''}>${to}</a>${j&&a.h!='#wyprawy'?`<button class="btn line" data-join="${a.r.length>1?'Pływanie':j}">Zapytaj o miejsce</button>`:''}</div>`;
  $('#shots').innerHTML=a.p.map((p,i)=>`<button data-i="${i}" aria-label="Powiększ zdjęcie ${i+1}"><img loading="lazy" src="${src(p)}" alt="${a.t}, zdjęcie ${i+1}"></button>`).join('')};
 document.addEventListener('click',e=>{const k=e.target.closest('[data-kind]');if(k)kind(k.dataset.kind)});
