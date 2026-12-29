@@ -1,0 +1,16 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Zdj from '../../components/Zdj.astro';
+import { l, albumy, zdjecia, ileZdjec } from '../../pomoc';
+const A = await albumy();
+const T = ['Wszystkie', 'Kursy nurkowe', 'Zajęcia na basenie', 'Wyprawy', 'Dzieci i młodzież', 'Ratownictwo'];
+---
+<Uklad tytul="Galeria | Ticada" opis="Zdjęcia z kursów nurkowania, zajęć na basenie i wypraw Ticady." dzial="galeria">
+<section class="band" id="albumy"><div class="wrap">
+  <div class="head"><h1>Galeria</h1><p>Zdjęcia z naszych kursów, zajęć i wypraw. Wybierz temat, aby zawęzić listę.</p></div>
+  <div class="tabs" id="gtabs" role="group" aria-label="Filtruj albumy">{T.map((t, i) => <button data-g={t} aria-pressed={i ? 'false' : 'true'}>{t}</button>)}</div>
+  <div class="cards three" id="glist">{A.map(({ id, data: a }) => { const z = zdjecia(id); return (
+    <a class="card" href={l(`/galeria/${id}/`)} data-t={[...a.kategorie, ...a.hasztagi].join('|')}><Zdj src={z[0]} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /><span class="count">{ileZdjec(z.length)}</span><div><h3>{a.tytul}</h3><small>{a.opis}</small><p>{a.hasztagi.join(' ')}</p></div></a>); })}</div>
+</div></section>
+</Uklad>
+<script>import '../../scripts/galeria.js';</script>

@@ -1,0 +1,77 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Karta from '../../components/Karta.astro';
+import { GRUPY_KURSOW } from '../../site';
+import { l, kursy } from '../../pomoc';
+const K = await kursy();
+const grupy = (k: any) => [k.grupa, k.takzeNaStart && 'start'].filter(Boolean).join(' ');
+const D = [['SSI Try Scuba, Scuba Explorer', '4,5 m', 4.5], ['Open Water Diver', '18 m', 18], ['Advanced OWD', '30 m', 30], ['Deep Diver', '40 m', 40]] as const;
+import Zdj from '../../components/Zdj.astro';
+import wrakowe02 from '../../assets/galeria/wrakowe/02.jpg';
+import egipt08 from '../../assets/galeria/egipt/08.jpg';
+import pierwszaLekcja07 from '../../assets/galeria/pierwsza-lekcja/07.jpg';
+import pletwy1 from '../../assets/strony/pletwy-1.jpg';
+import pletwy2 from '../../assets/strony/pletwy-2.jpg';
+import pletwy3 from '../../assets/strony/pletwy-3.jpg';
+import pletwy4 from '../../assets/strony/pletwy-4.jpg';
+---
+<Uklad tytul="Kursy nurkowania w Gdyni | Ticada" opis="Pierwsza lekcja nurkowania, kursy SSI od Open Water Diver do Dive Mastera, specjalizacje i zajęcia dla dzieci w Gdyni." dzial="nurkowanie" zdjecie={wrakowe02}>
+<section class="hero shift">
+  <Zdj src={wrakowe02} alt="Nurek we wnętrzu wraku" />
+  <div class="wrap">
+    <h1>Nurkowanie</h1>
+    <p>Pierwszy raz pod wodą? Zacznij od jednej lekcji na basenie. Masz już certyfikat? Wybierz następny stopień lub specjalizację.</p>
+    <div class="row"><button class="btn" data-join="SSI Try Scuba: pierwsza lekcja nurkowania">Umów pierwszą lekcję</button><a class="btn line" href={l('/nurkowanie/#kursy')}>Zobacz wszystkie kursy</a></div>
+    <ul class="facts"><li>Certyfikaty SSI</li><li>Basen z ruchomym dnem do 4,5 m</li><li>Małe grupy</li><li>Dzieci od 6 lat</li><li><a href={l('/nurkowanie/pierwsza-lekcja/')}>Pierwsza lekcja 350 zł</a></li><li>Certyfikat Open Water do 18 m</li></ul>
+  </div>
+</section>
+
+<section class="band" id="kursy"><div class="wrap">
+  <div class="head"><h2>Wybierz kurs</h2></div>
+  <div class="tabs" id="kinds">{Object.entries(GRUPY_KURSOW).map(([k, n]) => <button data-k={k} aria-pressed={k === 'start' ? 'true' : 'false'}>{n}</button>)}</div>
+  <div class="cards" id="courses">{K.map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} data-k={grupy(k.data)} hidden={!grupy(k.data).includes('start')} />)}</div>
+  <p class="mini">Do ceny specjalizacji doliczamy opłatę certyfikacyjną 250 zł. Pełną kwotę znajdziesz po kliknięciu „Więcej”.</p>
+</div></section>
+
+<section class="band navy"><div class="wrap split">
+  <Zdj src={egipt08} alt="Delfiny sfotografowane na wyprawie do Egiptu" />
+  <div><h2>Wyprawy nurkowe</h2>
+    <p>W 2027 roku płyniemy do Egiptu, Indonezji i na Malediwy. Są wyjazdy już od stopnia OWD i osobne safari dla nurków technicznych.</p>
+    <a class="btn" href={l('/wyprawy/')}>Zobacz wyprawy</a></div>
+</div></section>
+
+<section class="band pale"><div class="wrap">
+  <div class="head"><h2>Jak głęboko zejdziesz</h2><p>Limity głębokości po kolejnych szkoleniach.</p></div>
+  <div class="depth">{[10, 20, 30, 40].map((m) => <span class="m" style={`top:${m * 2.3}%`}>{m} m</span>)}{D.map(([n, t, m], i) => <div class="d" style={`left:${12 + i * 22}%;height:${Math.max(m * 2.3, 24)}%`}><span>{n}</span><b>{t}</b></div>)}</div>
+</div></section>
+
+
+<section class="band pale" id="serwis"><div class="wrap split">
+  <Zdj src={pierwszaLekcja07} alt="Sprzęt nurkowy Ticady przygotowany przy basenie" />
+  <div><h2>Serwis sprzętu nurkowego</h2>
+    <p>Masz sprzęt do przeglądu albo naprawy? Zadzwoń albo zostaw numer, a oddzwonimy i ustalimy termin oraz koszt.</p>
+    <ul class="facts"><li>Zakres i cennik: do uzupełnienia</li></ul>
+    <div class="row"><button class="btn" data-join="Serwis sprzętu nurkowego">Zapytaj o serwis</button><a class="btn line" href="tel:+48509412001">509 412 001</a></div></div>
+</div></section>
+
+<section class="band" id="sprzedaz"><div class="wrap split top">
+  <div><h2>Sprzedaż sprzętu nurkowego</h2>
+    <p>Kupujesz pierwszy zestaw albo wymieniasz jego część? Powiedz nam, gdzie i jak nurkujesz, a pomożemy dobrać sprzęt.</p>
+    <h3>Składane płetwy Exotech</h3>
+    <p>Ticada jest ich centrum testowym.</p>
+    <ul class="ticks"><li>Po złożeniu mają 4,5 cm szerokości i mieszczą się w bagażu podręcznym</li><li>Para waży 1,6 kg</li><li>Zatrzask chroni przed złożeniem podczas pływania</li><li>Elastyczna błona mniej obciąża stawy i ścięgna</li></ul>
+    <button class="btn" data-join="Zakup sprzętu nurkowego">Zapytaj o sprzęt</button></div>
+  <div><Zdj src={pletwy1} alt="Składane płetwy Exotech na pomoście" /><div class="trio"><Zdj src={pletwy2} alt="Płetwa po złożeniu" /><Zdj src={pletwy3} alt="Płetwy, maska i fajka na plaży" /><Zdj src={pletwy4} alt="Płetwy w pudełku" /></div></div>
+</div></section>
+
+<section class="band"><div class="wrap split" style="align-items:start">
+  <h2>Zanim się zapiszesz</h2>
+  <div style="display:block">
+    <details open><summary>Czy muszę dobrze pływać?</summary><p>Nie musisz pływać bardzo dobrze, do kursu Open Water Diver wystarczą podstawowe umiejętności. Jeśli jeszcze nie pływasz, najpierw naucz się podstaw, bo nasze grupy są dla osób, które już pływają. Pływasz, ale niepewnie? Technikę poprawisz w grupie początkującej.</p></details>
+    <details><summary>Od ilu lat można nurkować?</summary><p>Ze sprzętem od 8 lat: na zajęciach Scuba Explorer albo lekcji SSI Try Scuba. Kurs Open Water Diver jest od 10 lat. Młodsze dzieci, od 6 lat, zapraszamy na Snorkel Explorer.</p></details>
+    <details><summary>Czy potrzebuję własnego sprzętu?</summary><p>Nie. Na pierwszej lekcji i kursie Open Water Diver kompletny sprzęt jest w cenie.</p></details>
+    <details><summary>Gdzie odbywają się zajęcia?</summary><p>Basen: Akademickie Centrum Sportowe AMW, ul. Grudzińskiego 1, Gdynia. Wody otwarte: Zatoka Gdańska i Jezioro Białe koło Kartuz.</p></details>
+  </div>
+</div></section>
+</Uklad>
+<script>import '../../scripts/zakladki.js';</script>

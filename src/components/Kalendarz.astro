@@ -1,0 +1,34 @@
+---
+// Kalendarz: zajęcia z src/content/kalendarz/, wyprawy z src/content/wyprawy/
+import { getCollection } from 'astro:content';
+import { KONIEC_GRAFIKU, PO_GRAFIKU, SWIETA } from '../site';
+import { l, iso, zakres, wyprawy } from '../pomoc';
+const TYP = { nurkowanie: 'n', plywanie: 'p', aquafitness: 'a', ratownictwo: 'r', sauna: 's' } as const;
+// „gr. P/Ś/Z” nie dzieli się na dwie linie
+const razem = (s?: string) => s?.replace(/gr\. (?=\S)/, 'gr.\u00a0').replace(/\//g, '/\u2060');
+const zajecia = (await getCollection('kalendarz'))
+  .map(({ data: d }) => ({
+    od: iso(d.dzien), godz: d.godzina, tytul: razem(d.tytul), krotko: razem(d.krotko), typ: TYP[d.dzial], zapis: d.zapis ?? '',
+    co: d.powtarzanie?.coIleTygodni, do: d.powtarzanie && iso(d.powtarzanie.do), wazna: d.waznaData, link: d.link && l(d.link),
+  }))
+  .sort((a, b) => (a.godz || '99').localeCompare(b.godz || '99') || a.od.localeCompare(b.od));
+const terminy = (await wyprawy()).flatMap(({ id, data: w }) => {
+  const h = l(`/wyprawy/${id}/`);
+  const jeden = (a: Date, b: Date, n: string, j: string) => ({ a: iso(a), b: iso(b), t: zakres(a, b).slice(0, 11), n, h, j });
+  return w.terminy.length ? w.terminy.map((t: any) => jeden(t.od, t.do, `${w.kraj}, ${t.lodz}`, `${w.kraj} ${zakres(t.od, t.do)}`)) : w.od && w.do ? [jeden(w.od, w.do, w.tytul, w.tytul)] : [];
+});
+const dane = JSON.stringify({ zajecia, wyprawy: terminy, swieta: SWIETA, koniec: KONIEC_GRAFIKU, po: PO_GRAFIKU }).replace(/</g, '\\u003c');
+const { h1 = false } = Astro.props;
+const N = h1 ? 'h1' : 'h2';
+---
+<section class="band pale" id="terminy"><div class="wrap">
+  <div class="head"><N id="calh">Tydzień w Ticadzie</N><p>Zajęcia na pływalni Akademickiego Centrum Sportowego AMW w Gdyni.</p></div>
+  <div class="tabs" id="filter"><button data-f="" aria-pressed="true">Wszystkie</button><button data-f="w" aria-pressed="false"><i class="dot w"></i>Wyprawy</button><button data-f="n" aria-pressed="false"><i class="dot n"></i>Nurkowanie</button><button data-f="p" aria-pressed="false"><i class="dot p"></i>Pływanie</button><button data-f="a" aria-pressed="false"><i class="dot a"></i>Aquafitness</button><button data-f="r" aria-pressed="false"><i class="dot r"></i>Ratownictwo</button><button data-f="s" aria-pressed="false"><i class="dot s"></i>Sauna</button></div>
+  <div class="calbar"><div class="weeknav"><button id="prev" aria-label="Wcześniej">←</button><strong id="range" aria-live="polite"></strong><button id="next" aria-label="Później">→</button></div>
+    <div class="views" id="views" role="group" aria-label="Widok kalendarza"><button data-v="t" aria-pressed="true">Tydzień</button><button data-v="m" aria-pressed="false">Miesiąc</button><button data-v="r" aria-pressed="false">Rok</button></div></div>
+  <div id="cal"></div>
+  <dl class="legend" aria-label="Legenda"><div><dt>gr.</dt><dd>grupa</dd></div><div><dt>P</dt><dd>początkująca</dd></div><div><dt>Ś</dt><dd>średnio zaawansowana</dd></div><div><dt>Z</dt><dd>zaawansowana</dd></div><div><dt>rat.</dt><dd>sekcja ratownictwa</dd></div></dl>
+  <p class="mini"><a href={l('/nurkowanie/sekcja-dzieci/')}>Sekcja nurkowa dzieci i młodzieży</a> spotyka się raz w miesiącu w sobotę o 13:45, datę podajemy osobno. <span data-do="2027-01-14">Najbliższy <a href={l('/nurkowanie/open-water-diver/')}>kurs Open Water Diver</a> rusza w czwartek 14.01.2027.</span> Termin pierwszej lekcji ustalamy telefonicznie.</p>
+</div></section>
+<script type="application/json" id="kaldane" set:html={dane} />
+<script>import '../scripts/kalendarz.js';</script>

@@ -1,0 +1,34 @@
+---
+// Strona z pełnym opisem i panelem zapisów: kursy oraz zajęcia, które mają pole `zapisy`.
+import Zdj from './Zdj.astro';
+import AlbumLink from './AlbumLink.astro';
+import { TEL, TELEFON } from '../site';
+import { l, czesci, iso } from '../pomoc';
+const { wpis, wstecz, wsteczTekst } = Astro.props;
+const d = wpis.data, z = d.zapisy, c = czesci(wpis.rendered?.html);
+const panel = z.opcje.length > 0;
+const Tag = panel ? 'form' : 'div';
+const dzien = (x?: Date) => (x ? iso(x) : undefined);
+---
+<section class="band"><div class="wrap withbook">
+  <div class="intro"><a class="ph" href={l(wstecz)}>← {wsteczTekst}</a><h1>{d.naglowek ?? d.tytul}</h1>
+    <Fragment set:html={c.wstep} />
+    {d.zdjecie && <Zdj src={d.zdjecie} alt={d.zdjecieAlt} eager sizes="(max-width: 1000px) 100vw, 820px" />}
+    {d.album && d.albumTekst && <AlbumLink album={d.album} tekst={d.albumTekst} licz={false} />}</div>
+  <aside class="book" aria-labelledby="zapisy"><Tag class="in" data-t={z.termin}>
+    <h3 id="zapisy">{z.tytul}</h3>
+    {z.punkty.length > 0 && <ul class="ticks">{z.punkty.map((p: string) => <li>{p}</li>)}</ul>}
+    {panel && <div class="opts" role="radiogroup" aria-labelledby="zapisy">{z.opcje.map((o: any, i: number) =>
+      <label><input type="radio" name="opcja" value={o.cena} data-n={o.pelnaNazwa ?? o.nazwa} checked={i === 0} /><span><b>{o.nazwa}</b><small>{o.opis}</small></span><strong>{o.cena} zł</strong></label>)}</div>}
+    {z.terminy.length > 0 && <label>Termin rozpoczęcia<select>{z.terminy.map((t: any) => <option data-do={dzien(t.doDnia)}>{t.nazwa}</option>)}</select></label>}
+    {z.wiersze.map((w: any) => <p class="line"><span>{w.nazwa}</span><b>{w.kwota}</b></p>)}
+    <p class="sum"><span>{z.suma}</span>{panel ? <output>{z.opcje[0].cena} zł</output> : /^\d|^Zapytaj/.test(z.kwota!) ? <strong>{z.kwota}</strong> : <b>{z.kwota}</b>}</p>
+    <button class="btn" type="button" data-join={d.tytul}>{z.przycisk}</button>
+    <p class="ask">{z.pytanie} <a href={TEL}>{TELEFON}</a></p>
+  </Tag></aside>
+  <div class="course">
+    <dl class="nums">{d.fakty.map((f: any) => <div class:list={{ now: f.doDnia }} data-do={dzien(f.doDnia)}><dt>{f.nazwa}</dt><dd>{f.wartosc}</dd></div>)}</dl>
+    <div class="cols">{c.czesci.map((h: string) => <div set:html={h} />)}</div>
+    {c.koniec && <div class="ending" set:html={c.koniec} />}
+  </div>
+</div></section>

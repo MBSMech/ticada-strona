@@ -1,0 +1,54 @@
+---
+import '@fontsource/figtree/400.css';
+import '@fontsource/figtree/500.css';
+import '@fontsource/figtree/600.css';
+import '@fontsource/figtree/700.css';
+import '@fontsource-variable/jost';
+import '../styles/global.css';
+import logo from '../assets/logo.png';
+import { Image, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Zapisy from '../components/Zapisy.astro';
+import { MENU, TEL, TELEFON, BASEN, BIURO } from '../site';
+import { l } from '../pomoc';
+interface Props { tytul: string; opis: string; dzial?: string; zdjecie?: ImageMetadata }
+const { tytul, opis, dzial, zdjecie } = Astro.props;
+const og = zdjecie && (await getImage({ src: zdjecie, width: Math.min(1200, zdjecie.width), format: 'jpg' })).src;
+const pelny = (p: string) => new URL(p, Astro.site).href;
+---
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{tytul}</title>
+<meta name="description" content={opis} />
+{import.meta.env.PUBLIC_NOINDEX === 'true' && <meta name="robots" content="noindex,nofollow" />}
+<link rel="canonical" href={pelny(Astro.url.pathname)} />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="pl_PL" />
+<meta property="og:title" content={tytul} />
+<meta property="og:description" content={opis} />
+<meta property="og:url" content={pelny(Astro.url.pathname)} />
+{og && <meta property="og:image" content={pelny(og)} />}
+</head>
+<body>
+<div class="note">Makieta do oceny układu. Ceny i terminy pochodzą z ticada.pl i ofert wypraw.</div>
+<header><div class="wrap">
+  <a href={l('/')} aria-label="Ticada, strona główna"><Image src={logo} alt="Ticada" width={256} loading="eager" /></a>
+  <button id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" stroke="#f0f7fa" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h18M2 8h18M2 14h18"></path></svg></button>
+  <nav id="nav">{MENU.map(([n, h]) => <a href={l(h)} aria-current={dzial && h === `/${dzial}/` ? 'page' : undefined}>{n}</a>)}</nav>
+  <button class="btn" data-join="">Zapisz się</button>
+</div></header>
+<main><slot /></main>
+<footer id="kontakt"><div class="wrap">
+  <div><h2>Masz pytanie? Zadzwoń.</h2><a class="btn" href={TEL}>{TELEFON}</a></div>
+  <div><h3>Nurkowanie</h3><a href={l('/nurkowanie/')}>Kursy i specjalizacje</a><a href={l('/nurkowanie/?kursy=dzieci#kursy')}>Kursy dla dzieci</a><a href={l('/wyprawy/')}>Wyprawy</a><a href={l('/nurkowanie/#serwis')}>Serwis sprzętu</a><a href={l('/nurkowanie/#sprzedaz')}>Sprzedaż sprzętu</a></div>
+  <div><h3>Pływanie</h3><a href={l('/plywanie/')}>Grupy dla dorosłych</a><a href={l('/plywanie/aquafitness/')}>Aquafitness</a><a href={l('/plywanie/#grupy')}>Sekcja ratownictwa wodnego</a><a href={l('/plywanie/#selekcja')}>Przygotowanie do selekcji</a><a href={l('/cennik/')}>Cennik</a></div>
+  <div><h3>Zajęcia na basenie</h3><p>{BASEN[0]}<br />{BASEN[1]}</p><br /><h3>Biuro</h3><p>{BIURO}</p></div>
+</div></footer>
+<div id="bar"><a class="btn dark" href={TEL}>Zadzwoń</a><button class="btn" data-join="">Zapisz się</button></div>
+<Zapisy />
+<script>import '../scripts/wspolne.js';</script>
+</body>
+</html>

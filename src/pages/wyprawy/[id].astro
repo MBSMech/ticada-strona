@@ -1,0 +1,33 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Zdj from '../../components/Zdj.astro';
+import AlbumLink from '../../components/AlbumLink.astro';
+import PrzedWyjazdem from '../../components/PrzedWyjazdem.astro';
+import { l, linki, wyprawy, iso, zakres } from '../../pomoc';
+export const getStaticPaths = async () => (await wyprawy()).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const w = wpis.data;
+const [duze, ...male] = w.zdjecia;
+const listy = [['Co jest w cenie', w.wCenie], ['Za co płacisz osobno', w.osobno], ['Zasady pod wodą', w.zasady]] as const;
+const kiedy = w.od && w.do ? zakres(w.od, w.do) : '';
+---
+<Uklad tytul={`${w.tytul}${w.tytul.startsWith(w.kraj) ? '' : ', ' + w.kraj}${kiedy && ', ' + kiedy} | Ticada`} opis={wpis.body!.trim().slice(0, 300)} dzial="wyprawy" zdjecie={typeof duze === 'string' ? undefined : duze}>
+<section class="band pale"><div class="wrap">
+  <a class="ph" href={l('/wyprawy/')} style="margin-bottom:18px">← Wszystkie wyprawy</a>
+  <div class="split top">
+    <div><Zdj src={duze} alt={w.zdjeciaAlt[0] ?? w.tytul} eager /><div class="trio">{male.map((z, i) => <Zdj src={z} alt={w.zdjeciaAlt[i + 1] ?? ''} widths={[320, 640]} sizes="(max-width: 720px) 33vw, 200px" />)}</div>
+      {w.zdjeciaZrodlo && <p class="mini" style="margin:0">Zdjęcia: {w.zdjeciaZrodlo}</p>}
+      {w.cena && <div class="term"><span>{kiedy}</span><b>{w.cena}</b><span>Cena za osobę, {w.cenaOpis}. Organizator: {w.organizator}.</span><button class="btn" data-join={w.tytul} data-do={w.do && iso(w.do)}>Zapytaj o miejsce</button></div>}</div>
+    <div><h1 class="big">{w.tytul}</h1><ul class="facts">{w.fakty.map((f) => <li>{f}</li>)}</ul><Fragment set:html={linki(wpis.rendered?.html ?? '')} />
+      {w.album && <AlbumLink album={w.album} tekst={w.albumTekst} />}
+      <div class="more">
+        <details open><summary>Plan wyprawy</summary><ol class="plan">{w.plan.map((p) => <li><b>{p.dzien}</b>{p.opis}</li>)}</ol><p>Program może się zmienić ze względu na pogodę.</p></details>
+        {listy.filter(([, x]) => x.length).map(([n, x]) => <details><summary>{n}</summary><ul class="ticks">{x.map((p) => <li>{p}</li>)}</ul></details>)}
+      </div></div>
+  </div>
+  {w.terminy.length > 0 && <h2 class="th">Terminy i ceny</h2><div class="week">{w.terminy.map((t) =>
+    <div class="trm" data-do={iso(t.do)}><b>{zakres(t.od, t.do)}</b><span>{t.lodz}<small>łódź safari</small></span><span><b>{t.cena}</b><small>+ przelot {t.przelot}</small></span><button class:list={['btn', { line: !t.wolne }]} data-join={`${w.kraj} ${zakres(t.od, t.do)}`}>{t.wolne ? 'Zapytaj o miejsce' : 'Lista rezerwowa'}</button></div>)}</div>}
+  {w.uwaga && <p class="mini">{w.uwaga}</p>}
+</div></section>
+<PrzedWyjazdem />
+</Uklad>

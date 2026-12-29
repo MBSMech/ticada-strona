@@ -1,0 +1,28 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import PrzedWyjazdem from '../../components/PrzedWyjazdem.astro';
+import { l, wyprawy, iso, zakres } from '../../pomoc';
+const W = await wyprawy();
+const mala = (s: string) => s.replace(/^(Od|Zalecane)/, (x) => x.toLowerCase());
+const karta = (w: any) => w.naKarcie ?? { tytul: w.tytul, kiedy: zakres(w.od, w.do), opis: w.fakty.slice(1).map((f: string, i: number) => (i ? mala(f) : f)).join(', '), cena: w.cena };
+import Zdj from '../../components/Zdj.astro';
+import egipt08 from '../../assets/galeria/egipt/08.jpg';
+---
+<Uklad tytul="Wyprawy nurkowe 2027 | Ticada" opis="Safari nurkowe w Egipcie, na Malediwach i Raja Ampat w 2027 roku. Terminy, plan i ceny." dzial="wyprawy" zdjecie={egipt08}>
+<section class="hero egipt">
+  <Zdj src={egipt08} alt="Delfiny sfotografowane na wyprawie do Egiptu" />
+  <div class="wrap">
+    <h1>Wyprawy nurkowe</h1>
+    <p>Mieszkasz na łodzi i nurkujesz kilka razy dziennie w miejscach, do których nie dopływają jednodniowe wycieczki.</p>
+    <div class="row"><a class="btn" href={l('/wyprawy/#lista')}>Zobacz terminy</a></div>
+  </div>
+</section>
+
+<section class="band" id="lista"><div class="wrap">
+  <div class="head"><h2>Wyprawy 2027</h2></div>
+  <div class="cards three">{W.map(({ id, data: w }) => { const k = karta(w); return (
+      <article class="card" data-do={w.do && iso(w.do)}><Zdj src={w.zdjecia[0]} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /><div><small>{w.kraj}, {k.kiedy}</small><h3>{k.tytul}</h3><p>{k.opis}</p><div class="foot"><strong>{k.cena}</strong><a class="btn dark" href={l(`/wyprawy/${id}/`)} aria-label={`Szczegóły: ${w.tytul}`}>Szczegóły</a></div></div></article>); })}</div>
+</div></section>
+
+<PrzedWyjazdem />
+</Uklad>

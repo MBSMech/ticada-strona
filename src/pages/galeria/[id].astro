@@ -1,0 +1,22 @@
+---
+import { getImage } from 'astro:assets';
+import Uklad from '../../layouts/Uklad.astro';
+import Zdj from '../../components/Zdj.astro';
+import { l, albumy, zdjecia, ileZdjec } from '../../pomoc';
+export const getStaticPaths = async () => (await albumy()).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const a = wpis.data, z = zdjecia(wpis.id);
+const duze = await Promise.all(z.map((src) => getImage({ src, width: src.width, quality: 78 })));
+---
+<Uklad tytul={`${a.tytul} | Galeria Ticada`} opis={`${a.tytul}, ${a.opis}: ${ileZdjec(z.length)}.`} dzial="galeria" zdjecie={z[0]}>
+<section class="band" id="album"><div class="wrap">
+  <a class="ph" href={l('/galeria/')}>← Wszystkie albumy</a>
+  <div class="head" id="ahead"><h1>{a.tytul}</h1><p>{a.opis}, {ileZdjec(z.length)}</p>
+    <div class="tags">{a.hasztagi.map((h) => <a href={l(`/galeria/?temat=${encodeURIComponent(h)}`)}>{h}</a>)}</div>
+    <div class="row"><a class="btn" href={l(a.link)}>{a.linkTekst}</a>{a.zapis && <button class="btn line" data-join={a.zapis}>Zapytaj o miejsce</button>}</div></div>
+  <div class="shots" id="shots">{z.map((src, i) => <button data-duze={duze[i].src} aria-label={`Powiększ zdjęcie ${i + 1}`}><Zdj src={src} alt={`${a.tytul}, zdjęcie ${i + 1}`} widths={[320, 640]} sizes="(max-width: 720px) 46vw, 290px" /></button>)}</div>
+</div></section>
+<dialog id="box" aria-label="Podgląd zdjęcia" data-tytul={a.tytul}><img id="bimg" alt="" /><p id="bcap"></p>
+  <button id="bprev" aria-label="Poprzednie zdjęcie">‹</button><button id="bnext" aria-label="Następne zdjęcie">›</button><button id="bclose" aria-label="Zamknij">×</button></dialog>
+</Uklad>
+<script>import '../../scripts/album.js';</script>

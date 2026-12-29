@@ -1,0 +1,20 @@
+---
+import { l, kadra } from '../pomoc';
+const ludzie = await kadra();
+const { h1 = false } = Astro.props;
+const N = h1 ? 'h1' : 'h2';
+import Zdj from '../components/Zdj.astro';
+import kadraJezioro from '../assets/strony/kadra-jezioro.jpg';
+---
+<section class="band navy" id="onas"><div class="wrap">
+  <div class="split" style="margin-bottom:clamp(48px,7vw,88px)">
+    <div><N class="big">Nurkowaliśmy na długo przed Ticadą</N>
+      <p>Ticada działa od 2006 roku, ale nurkowanie stało się ważną częścią naszego życia dużo wcześniej. Firma wyrosła z pasji i do dziś dzielimy się nią z każdym, kto wchodzi z nami do wody.</p>
+      <p>Przez lata poszerzaliśmy ofertę. Dziś przejdziesz z nami szkolenia na wszystkie stopnie nurkowe, pojedziesz na wyprawę i ponurkujesz rekreacyjnie. Sprzęt możesz u nas wypożyczyć, kupić i oddać do serwisu.</p>
+      <p>Ticada to nie tylko nurkowanie. Równie ważne są dla nas doskonalenie pływania oraz aquafitness.</p>
+      <div class="row"><a class="btn" href={l('/nurkowanie/')}>Nurkowanie</a><a class="btn line" href={l('/plywanie/')}>Pływanie</a></div></div>
+    <Zdj src={kadraJezioro} alt="Czterech nurków w suchych skafandrach stoi w jeziorze" style="object-position:32% 50%" />
+  </div>
+  <div class="head"><h2>Ludzie, z którymi wejdziesz do wody</h2><p>W naszej kadrze nie ma przypadkowych osób. To doświadczeni i dobrze wyszkoleni instruktorzy, ratownicy i trenerzy, a wśród nich weteran Jednostki Specjalnej Formoza. Twoje bezpieczeństwo na szkoleniach i wyprawach jest dla nich najważniejsze.</p></div>
+  <div class="team">{ludzie.map(({ data: o }) => <div><Zdj src={o.zdjecie} alt={o.imie} widths={[400, 700]} sizes="(max-width: 720px) 50vw, 300px" /><b>{o.imie}</b><span>{o.rola}</span></div>)}</div>
+</div></section>

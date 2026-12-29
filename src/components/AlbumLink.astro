@@ -1,0 +1,5 @@
+---
+import { l, zdjecia } from '../pomoc';
+const { album, tekst = 'Zobacz zdjęcia', licz = true } = Astro.props;
+---
+<a class="ph" href={l(`/galeria/${album}/`)}>{tekst}{licz && ` (${zdjecia(album).length})`}</a>

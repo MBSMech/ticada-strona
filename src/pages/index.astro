@@ -1,0 +1,83 @@
+---
+import Uklad from '../layouts/Uklad.astro';
+import Karta from '../components/Karta.astro';
+import Kalendarz from '../components/Kalendarz.astro';
+import ONas from '../components/ONas.astro';
+import { l, kursy, grupy, albumy, zdjecia } from '../pomoc';
+import stare from '../dane/stare-adresy.json';
+const K = await kursy(), G = await grupy(), A = await albumy();
+const lekcja = K.find((k) => k.id === 'pierwsza-lekcja')!, owd = K.find((k) => k.id === 'open-water-diver')!, pocz = G.find((g) => g.id === 'poczatkujaca')!;
+// Zdjęcia na dole: [album, numer zdjęcia]
+const wybrane = ([['podlodowe', 12], ['plywanie', 1], ['bubblemaker', 1], ['egipt', 1], ['ratownictwo', 1]] as const)
+  .map(([id, nr]) => ({ id, zdj: zdjecia(id)[nr - 1], tytul: A.find((a) => a.id === id)!.data.tytul }));
+const adresy = JSON.stringify(Object.fromEntries(Object.entries(stare).map(([k, v]) => [k, l(v)])));
+import Zdj from '../components/Zdj.astro';
+import startNurek from '../assets/strony/start-nurek.jpg';
+import aowd04 from '../assets/galeria/aowd/04.jpg';
+import plywanie09 from '../assets/galeria/plywanie/09.jpg';
+import egipt08 from '../assets/galeria/egipt/08.jpg';
+import pierwszaLekcja02 from '../assets/galeria/pierwsza-lekcja/02.jpg';
+---
+<Uklad tytul="Ticada: nurkowanie i pływanie w Gdyni" opis="Kursy nurkowania SSI, wyprawy, grupy pływackie dla dorosłych, aquafitness i zajęcia dla dzieci na basenie AMW w Gdyni." zdjecie={startNurek}>
+<section class="hero home">
+  <Zdj src={startNurek} alt="Nurek unosi się w błękitnej wodzie i patrzy w obiektyw" eager sizes="100vw" />
+  <div class="wrap">
+    <h1>Nurkowanie i pływanie w Gdyni</h1>
+    <p>Od 2006 roku uczymy dorosłych i dzieci czuć się w wodzie pewnie: od pierwszego oddechu pod powierzchnią po Dive Mastera.</p>
+    <div class="row"><a class="btn" href={l('/nurkowanie/')}>Chcę nurkować</a><a class="btn line" href={l('/plywanie/')}>Chcę pływać</a></div>
+  </div>
+</section>
+
+<div class="doors"><div class="wrap">
+  <a class="door" href={l('/nurkowanie/')}><Zdj src={aowd04} alt="" /><b>Nurkowanie</b><span>Pierwsza lekcja, kursy, specjalizacje, zajęcia dla dzieci i wyprawy</span><i>Zobacz kursy</i></a>
+  <a class="door" href={l('/plywanie/')}><Zdj src={plywanie09} alt="" /><b>Pływanie</b><span>Grupy dla dorosłych, aquafitness, selekcja i sekcja ratownictwa dla dzieci i młodzieży</span><i>Znajdź swoją grupę</i></a>
+</div></div>
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>Od czego najczęściej zaczynacie</h2></div>
+  <div class="cards three">{[lekcja, owd].map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} />)}<Karta {...pocz.data} krotko={pocz.data.kiedy} /></div>
+</div></section>
+
+<Kalendarz />
+
+<section class="band navy"><div class="wrap">
+  <div class="head"><h2>Od pierwszej lekcji do Dive Mastera</h2><p>Każdy stopień otwiera następny. Możesz zatrzymać się na dowolnym.</p></div>
+  <ol class="path">
+    <li><b><a href={l('/nurkowanie/pierwsza-lekcja/')}>SSI Try Scuba</a></b><span>Pierwsza lekcja, 55 minut w basenie, 350 zł</span></li>
+    <li><b><a href={l('/nurkowanie/open-water-diver/')}>Open Water Diver</a></b><span>Nurkujesz do 18 m, od 2300 zł</span></li>
+    <li><b><a href={l('/nurkowanie/advanced-owd/')}>Advanced OWD</a></b><span>Nowe rodzaje nurkowań, 1000 zł</span></li>
+    <li><b><a href={l('/nurkowanie/rescue-diver/')}>Rescue Diver</a></b><span>Uczysz się pomagać innym, 1300 zł</span></li>
+    <li><b><a href={l('/nurkowanie/dive-master/')}>Dive Master</a></b><span>Pracujesz z instruktorem, od 2200 zł</span></li>
+  </ol>
+</div></section>
+
+<section class="hero trip">
+  <Zdj src={egipt08} alt="Delfiny sfotografowane na wyprawie do Egiptu" />
+  <div class="wrap">
+    <h2>Wyprawy nurkowe</h2>
+    <p>Masz już certyfikat? Jedź z nami na safari: kilka nurkowań dziennie na rafach i wrakach Egiptu, Malediwów i Indonezji.</p>
+    <ul class="facts"><li>Egipt: luty, marzec i maj</li><li>Raja Ampat: styczeń</li><li>Malediwy: kilka terminów</li></ul>
+    <div class="row"><a class="btn" href={l('/wyprawy/')}>Zobacz wyprawy</a></div>
+  </div>
+</section>
+
+<section class="band"><div class="wrap split">
+  <Zdj src={pierwszaLekcja02} alt="Zajęcia nurkowe na basenie AMW" />
+  <div><h2>Głębokość dopasowana do zajęć</h2>
+    <p>Szkolimy na basenie nurkowym, w którym dno się podnosi i opuszcza. Zaczynasz tam, gdzie możesz stanąć, a kończysz na 4,5 metra.</p>
+    <ul class="ticks"><li>Kompletny sprzęt na czas kursu Open Water Diver</li><li>Pamiątkowe zdjęcia, także podwodne</li><li>Nurkowania w Zatoce Gdańskiej i Jeziorze Białym</li></ul>
+    <button class="btn dark" data-join="SSI Try Scuba: pierwsza lekcja nurkowania">Umów pierwszą lekcję</button><a class="ph" style="display:block;width:fit-content;margin-top:16px" href={l('/nurkowanie/pierwsza-lekcja/')}>Zobacz, jak wygląda lekcja</a></div>
+</div></section>
+
+<ONas />
+
+<section class="band"><div class="wrap">
+  <div class="head"><h2>Z naszych zajęć</h2></div>
+  <div class="pics">{wybrane.map((w) => <a href={l(`/galeria/${w.id}/`)}><Zdj src={w.zdj} alt={`Album: ${w.tytul}`} /></a>)}</div><p style="margin-top:22px"><a class="btn dark" href={l('/galeria/')}>Zobacz galerię</a></p>
+</div></section>
+</Uklad>
+<script is:inline define:vars={{ adresy }}>
+// stare linki z makiety, np. #owd, prowadzą do nowych podstron
+const cel = JSON.parse(adresy)[location.hash.slice(1)];
+if (cel) location.replace(cel);
+</script>

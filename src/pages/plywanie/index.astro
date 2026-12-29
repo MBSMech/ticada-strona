@@ -1,0 +1,65 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Karta from '../../components/Karta.astro';
+import { l, grupy } from '../../pomoc';
+const G = await grupy();
+const Q = G.filter((g) => g.data.pytanie);
+import Zdj from '../../components/Zdj.astro';
+import plywanie04 from '../../assets/galeria/plywanie/04.jpg';
+import selekcja02 from '../../assets/galeria/selekcja/02.jpg';
+import plywanie16 from '../../assets/galeria/plywanie/16.jpg';
+---
+<Uklad tytul="Pływanie, aquafitness i ratownictwo w Gdyni | Ticada" opis="Grupy pływackie dla dorosłych, aquafitness, przygotowanie do selekcji i sekcja ratownictwa wodnego dla dzieci na pływalni AMW w Gdyni." dzial="plywanie" zdjecie={plywanie04}>
+<section class="hero">
+  <Zdj src={plywanie04} alt="Pływaczka pod powierzchnią wody" />
+  <div class="wrap">
+    <h1>Pływanie</h1>
+    <p>Dorosłym pomagamy doskonalić pływanie i technikę, przygotowujemy też do testów. Dla dzieci i młodzieży prowadzimy sekcję ratownictwa wodnego.</p>
+    <div class="row"><a class="btn" href={l('/plywanie/#dobor')}>Znajdź swoją grupę</a><button class="btn line" data-join="Pływanie">Zapisz się</button></div>
+    <ul class="facts"><li>Zajęcia pływackie 60 zł</li><li>Pływalnia AMW w Gdyni</li><li>Sauna co drugi poniedziałek</li></ul>
+  </div>
+</section>
+
+<section class="band" id="dobor"><div class="wrap">
+  <div class="head"><h2>Która grupa jest dla Ciebie?</h2></div>
+  <div class="pick"><div class="q" id="quiz">{Q.map((g, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{g.data.pytanie}</button>)}</div><div class="a" id="answer" aria-live="polite">{Q.map((g, i) => <div hidden={i > 0}><strong>{g.data.tytul}</strong><b>{g.data.kiedy}</b><p>{g.data.opis}</p><div class="row"><button class="btn" data-join={g.data.tytul}>Zapisz się</button></div></div>)}</div></div>
+</div></section>
+
+<section class="band pale" id="grupy"><div class="wrap">
+  <div class="head"><h2>Grupy i godziny</h2></div>
+  <div class="cards three">{G.map((g) => <Karta {...g.data} krotko={g.data.kiedy} href={g.data.zapisy && `/plywanie/${g.id}/`} />)}</div>
+</div></section>
+
+<section class="band navy" id="selekcja"><div class="wrap split">
+  <div><h2>Selekcja zaczyna się na basenie</h2>
+    <p>Zajęcia dla osób, które chcą zdać egzamin sprawnościowy z pływania do jednostek specjalnych, między innymi JW Formoza, JW GROM, JW Komandosów z Lublińca, JW AGAT i JW NIL.</p>
+    <p>Zaczynamy od sprawdzenia, jak pływasz dziś i czego brakuje Ci do zaliczenia. Potem pracujemy nad techniką, szybkością i wytrzymałością, a z czasem dokładamy zadania podobne do egzaminacyjnych. Uczysz się też zachować spokój w wodzie, gdy jesteś zmęczony lub masz na sobie mundur.</p>
+    <ul class="ticks"><li>Pływanie na czas i na dłuższym dystansie</li><li>Pływanie pod wodą i ćwiczenia bezdechowe pod okiem instruktora</li><li>Pływanie w ubraniu i utrzymywanie się na wodzie</li><li>Skoki do wody i wydobywanie przedmiotów z dna</li><li>Przygotowanie także do testów w policji i straży pożarnej</li><li>W kadrze weteran Formozy i trener zawodników pięcioboju morskiego</li></ul>
+    <button class="btn" data-join="Przygotowanie do selekcji">Zapytaj o przygotowanie</button></div>
+  <Zdj src={selekcja02} alt="Grupa ćwiczy w ubraniach utrzymywanie się na wodzie" />
+</div>
+<div class="wrap norms">
+  <h3>Przykładowe zaliczenia z pływania</h3>
+  <h4 class="unit" id="formoza">JW Formoza</h4>
+  <p class="src">Trzeba zaliczyć wszystkie zadania ze swojej listy.</p>
+  <div class="two">
+    <div><h4>Selekcja podstawowa</h4><p>Kandydaci do pozostałych komórek jednostki</p><ul><li><span>Pływanie pod wodą</span><b>15 m</b></li><li><span>Styl dowolny, 200 m</span><b>4 min</b></li></ul></div>
+    <div><h4>Selekcja rozszerzona</h4><p>Kandydaci do grup szturmowych</p><ul><li><span>Pływanie pod wodą</span><b>25 m</b></li><li><span>Styl dowolny, 400 m</span><b>8 min 30 s</b></li><li><span>Zachowanie w wodzie po skoku ze związanymi rękami i nogami</span><b>min. 1 minuta</b></li><li><span>Utrzymanie się w wodzie z atrapą karabinka nad powierzchnią</span><b>min. 1 minuta</b></li><li><span>Skok do wody z wysokości do 8 m</span><b>wykonanie</b></li><li><span>Wejście z wody po drabince speleo</span><b>wykonanie</b></li></ul></div>
+  </div>
+  <h4 class="unit" id="grom">JW GROM</h4>
+  <p class="src">Wartości orientacyjne, to nie są oficjalne normy jednostki.</p>
+  <div class="two">
+    <div><h4>Poziom podstawowy</h4><p>Każdy kandydat do zespołu bojowego</p><ul><li><span>Kraul lub żabka bez zatrzymywania</span><b>25–50 m</b></li><li><span>Pływanie w mundurze i butach</span><b>25–50 m</b></li><li><span>Pływanie pod wodą na bezdechu</span><b>15–25 m</b></li><li><span>Utrzymanie się na wodzie bez dotykania dna i ścian</span><b>2–5 min</b></li><li><span>Skok do wody na nogi</span><b>z 3–5 m</b></li></ul></div>
+    <div><h4>Poziom specjalistyczny</h4><p>Zespoły wodne i płetwonurkowie bojowi</p><ul><li><span>Dystans na czas, 400–500 m</span><b>poniżej 8–10 min</b></li><li><span>Długi dystans w piance i płetwach</span><b>1000–2000 m</b></li><li><span>Pływanie pod wodą, często z nawrotem</span><b>25–50 m</b></li><li><span>Wstrzymanie oddechu w bezruchu</span><b>1,5–2 min</b></li><li><span>Wyłowienie ciężkiego przedmiotu z dna</span><b>z 3–5 m</b></li><li><span>Holowanie partnera</span><b>25–50 m</b></li></ul></div>
+  </div>
+  <p>Nie ćwicz tych zadań sam, zwłaszcza bezdechu. Trenuj pod okiem instruktora. Przed zgłoszeniem sprawdź aktualne wymagania w jednostce.</p>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <Zdj src={plywanie16} alt="Trener obserwuje zajęcia na basenie" />
+  <div><h2>Zasady są proste</h2>
+    <ul class="ticks"><li>Płacisz z góry za miesiąc, do 5. dnia miesiąca</li><li>Opuszczone zajęcia w miarę możliwości odrobisz z inną grupą w tym samym miesiącu</li><li>Deski, makarony i bojki zapewniamy</li><li>Latem pływamy na wodach otwartych w Mechelinkach</li></ul>
+    <button class="btn dark" data-join="Pływanie">Zapisz się</button></div>
+</div></section>
+</Uklad>
+<script>import '../../scripts/wybor-grupy.js';</script>

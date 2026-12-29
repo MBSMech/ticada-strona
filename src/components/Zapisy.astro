@@ -1,0 +1,23 @@
+---
+// Okno zapisów. Lista do wyboru składa się sama z kursów, grup, wypraw i kalendarza.
+import { getCollection } from 'astro:content';
+import { kursy, grupy, wyprawy, iso, zakres } from '../pomoc';
+const lista: { n: string; do?: string }[] = [{ n: 'Jeszcze nie wiem' }, { n: 'Pływanie' }];
+for (const { data: w } of await wyprawy()) {
+  if (w.terminy.length) {
+    lista.push({ n: `Wyprawa: ${w.kraj}` }, ...w.terminy.map((t: any) => ({ n: `${w.kraj} ${zakres(t.od, t.do)}`, do: iso(t.do) })));
+  } else lista.push({ n: w.tytul, do: w.do && iso(w.do) });
+}
+const stale = [...(await kursy()), ...(await grupy())].map((x) => x.data.tytul);
+const zKalendarza = (await getCollection('kalendarz')).map((x) => x.data.zapis).filter((x): x is string => !!x && x !== 'Pływanie' && !stale.includes(x));
+for (const n of [...new Set(zKalendarza), ...stale, 'Serwis sprzętu nurkowego', 'Zakup sprzętu nurkowego']) lista.push({ n });
+---
+<dialog id="join" aria-labelledby="jt"><form id="form">
+  <h2 id="jt" style="font-size:32px">Zapisz się</h2>
+  <label>Co Cię interesuje?<select id="what">{lista.map((o) => <option data-do={o.do}>{o.n}</option>)}</select></label>
+  <p id="sum" hidden></p>
+  <label>Imię i nazwisko<input id="who" autocomplete="off" required /></label>
+  <label>Telefon<input id="tel" type="tel" autocomplete="off" required /></label>
+  <p id="ok" hidden>Tak wyglądałoby potwierdzenie. To makieta, więc nic nie zostało wysłane.</p>
+  <div class="row"><button class="btn dark">Wyślij zgłoszenie</button><button class="btn line" type="button" id="close">Zamknij</button></div>
+</form></dialog>

@@ -1,0 +1,14 @@
+---
+// Karta kursu albo grupy. Z `href` prowadzi do strony z opisem, bez niego otwiera formularz.
+import Zdj from './Zdj.astro';
+import AlbumLink from './AlbumLink.astro';
+import { l } from '../pomoc';
+const { tytul, krotko, opis, cena, okladka, href, album, ...rest } = Astro.props;
+---
+<article class="card" {...rest}><Zdj src={okladka} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /><div>
+  <h3>{tytul}</h3><small>{krotko}</small><p>{opis}</p>
+  {!href && album && <AlbumLink album={album} />}
+  <div class="foot"><strong>{cena}</strong>{href
+    ? <a class="btn dark" href={l(href)} aria-label={`Więcej: ${tytul}`}>Więcej</a>
+    : <button class="btn dark" data-join={tytul}>Zapytaj</button>}</div>
+</div></article>

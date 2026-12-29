@@ -1,0 +1,12 @@
+---
+import Uklad from '../../layouts/Uklad.astro';
+import Strona from '../../components/Strona.astro';
+import { kursy } from '../../pomoc';
+export const getStaticPaths = async () => (await kursy()).filter((w) => w.data.zapisy).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
+const { wpis } = Astro.props;
+const d = wpis.data;
+const wstecz = { wstecz: `/nurkowanie/?kursy=${d.grupa}#kursy`, wsteczTekst: 'Wszystkie kursy' };
+---
+<Uklad tytul={`${d.naglowek ?? d.tytul} | Ticada`} opis={d.opis} dzial="nurkowanie" zdjecie={d.zdjecie ?? d.okladka}>
+<Strona wpis={wpis} {...wstecz} />
+</Uklad>

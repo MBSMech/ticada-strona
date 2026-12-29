@@ -1,0 +1,11 @@
+---
+// Zdjęcie: z src/assets (zmniejszane i zapisywane jako WebP) albo z podanego adresu https://
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src: ImageMetadata | string; alt?: string; widths?: number[]; sizes?: string; eager?: boolean; style?: string }
+const { src, alt = '', widths = [480, 960, 1600], sizes = '(max-width: 720px) 100vw, 50vw', eager = false, style } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+---
+{typeof src === 'string'
+  ? <img src={src} alt={alt} loading={loading} style={style} />
+  : <Image src={src} alt={alt} widths={widths.filter((w) => w < src.width).concat(Math.min(src.width, widths.at(-1)!))} sizes={sizes} loading={loading} style={style} fetchpriority={eager ? 'high' : undefined} />}

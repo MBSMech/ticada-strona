@@ -1,0 +1,11 @@
+---
+import Uklad from '../layouts/Uklad.astro';
+import { l, kursy, grupy } from '../pomoc';
+const K = await kursy(), G = await grupy();
+---
+<Uklad tytul="Cennik | Ticada" opis="Ceny kursów nurkowania, specjalizacji i zajęć na basenie w Ticadzie." dzial="cennik">
+<section class="band"><div class="wrap"><div class="head"><h1>Cennik</h1><p>Wszystkie ceny w jednym miejscu.</p></div>
+  <div class="split" style="align-items:start"><div style="display:block"><h2>Nurkowanie</h2><table>{K.map((k) => <tr><td><a href={l(`/nurkowanie/${k.id}/`)}>{k.data.tytul}</a></td><td>{k.data.cena}</td></tr>)}</table></div>
+  <div style="display:block"><h2>Pływanie</h2><table>{G.map((g) => <tr><td>{g.data.tytul}</td><td>{g.data.cena === 'Do ustalenia' ? 'do ustalenia' : `${g.data.cena} / zajęcia`}</td></tr>)}</table></div></div>
+</div></section>
+</Uklad>
