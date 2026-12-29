@@ -1038,7 +1038,7 @@ const D=[['SSI Try Scuba, Scuba Explorer','4,5 m',4.5],['Open Water Diver','18 m
 $('#depth').innerHTML=[10,20,30,40].map(m=>`<span class="m" style="top:${m*2.3}%">${m} m</span>`).join('')+D.map(([n,l,m],i)=>`<div class="d" style="left:${12+i*22}%;height:${Math.max(m*2.3,24)}%"><span>${n}</span><b>${l}</b></div>`).join('');
 
 // wybór grupy: [odpowiedź, numery grup z listy G]
-const Q=[['Pływam jednym lub dwoma stylami',[0,1]],['Pływam co najmniej trzema stylami',[2]],['Szykuję się do testu do służb',[3]],['Chcę poćwiczyć w wodzie',[4]],['Szukam zajęć dla dziecka',[5]]];
+const Q=[['Pływam jednym stylem',[0]],['Swobodnie pływam dwoma stylami',[1]],['Pływam co najmniej trzema stylami',[2]],['Szykuję się do testu do służb',[3]],['Chcę poćwiczyć w wodzie',[4]],['Szukam zajęć dla dziecka',[5]]];
 const quiz=i=>{$('#quiz').innerHTML=Q.map(([q],j)=>`<button data-q="${j}" aria-pressed="${i==j}">${q}</button>`).join('');const g=Q[i][1].map(n=>G[n]);
  $('#answer').innerHTML=(g.length>1?`<strong>Grupa początkująca i średnio zaawansowana</strong>${g.map(x=>`<p><b>${x[0].replace('Grupa ','').replace(/^./,c=>c.toUpperCase())}: ${x[1].toLowerCase()}</b><br>${x[2]}</p>`).join('')}`:`<strong>${g[0][0]}</strong><b>${g[0][1]}</b><p>${g[0][2]}</p>`)+`<div class="row">${g.map((x,n)=>`<button class="btn${n?' line':''}" data-join="${x[0]}">Zapisz się${g.length>1?': '+x[0].replace('Grupa ',''):''}</button>`).join('')}</div>`};
 quiz(0);
