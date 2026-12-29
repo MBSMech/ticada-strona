@@ -903,7 +903,7 @@ const G=[
  ['Aquafitness','Środa 20:00','Trening całego ciała w wodzie, który wzmacnia mięśnie i oszczędza stawy. Basen z ruchomym dnem tylko dla naszej grupy, dla osób w każdym wieku i o różnej sprawności.','Do ustalenia','zdjecia/aquafit.jpg'],
  ['Sekcja ratownictwa wodnego','Wtorek 18:00','Zajęcia z ratownictwa wodnego dla dzieci i młodzieży.','60 zł','zdjecia/sekcja-ratownictwa.jpg']];
 // [dzień 0=pn, godzina, nazwa, dział, co wpisać w formularzu (puste = bez zapisów), co drugi tydzień, tylko tego dnia]
-const W=[[0,'19:00','Grupa średnio zaawansowana i zaawansowana','p','Pływanie'],[0,'20:00','Sauna','s','',true],[1,'18:00',G[0][0],'p',G[0][0]],[1,'18:00',G[5][0]+', dzieci i młodzież','r',G[5][0]],[2,'19:00','Zajęcia pływackie','p','Pływanie'],[2,'20:00',G[4][0],'a',G[4][0]],[3,'20:00','Nurkowa rekreacja','n','Nurkowa rekreacja'],[3,'','Start kursu Open Water Diver, godzinę podamy','n','Open Water Diver',false,'14.01.2027'],[4,'19:00','Szkolenie OWD AMW','n','',false,'08.01.2027'],[5,'18:00','Szkolenie OWD AMW','n','',false,'09.01.2027'],[6,'17:00','Szkolenie OWD AMW','n','',false,'10.01.2027']];
+const W=[[0,'19:00','Grupa średnio zaawansowana i zaawansowana','p','Pływanie'],[0,'20:00','Sauna','s','',true],[1,'18:00',G[0][0],'p',G[0][0]],[1,'18:00',G[5][0]+', dzieci i młodzież','r',G[5][0]],[2,'19:00','Zajęcia pływackie','p','Pływanie'],[2,'20:00',G[4][0],'a',G[4][0]],[3,'20:00','Nurkowa rekreacja','n','Nurkowa rekreacja'],[3,'','Start kursu Open Water Diver, godzinę podamy','n','Open Water Diver',false,'14.01.2027'],[4,'19:00','Szkolenie OWD AMW','n','',false,'08.01.2027'],[4,'','SCUBA LADIES: zajęcia nurkowe dla kobiet i relaks w saunie, godzinę podamy','n','SCUBA LADIES',false,'15.01.2027','',''],[5,'18:00','Szkolenie OWD AMW','n','',false,'09.01.2027'],[6,'17:00','Szkolenie OWD AMW','n','',false,'10.01.2027']];
 const DAYS=['Poniedziałek','Wtorek','Środa','Czwartek','Piątek','Sobota','Niedziela'];
 const HOL={'29.03.2027':'Poniedziałek Wielkanocny','03.05.2027':'Święto Konstytucji','27.05.2027':'Boże Ciało','01.11.2027':'Wszystkich Świętych','11.11.2027':'Święto Niepodległości'};
 const FIRST=new Date(2027,0,4); // pierwszy tydzień grafiku, z sauną
@@ -1001,11 +1001,11 @@ const days=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Dat
 // ważne daty: jednorazowe zajęcia i wyprawy, które zaczynają się w okresie a–b
 const extra=(a,b,tt)=>{
  const L=[],pd=(x,y)=>{const[d,m]=x.split('.');return new Date(y,parseInt(m)-1,d)};
- if(!flt||flt=='n'){W.filter(w=>w[6]).forEach(w=>{const d=pd(w[6],w[6].slice(6)),o=L.find(l=>l.n==w[2]);if(d<day0)return;if(o)o.t+=', '+w[6].slice(0,5);else L.push({d,t:w[6].slice(0,5),n:w[2],h:'#owd'})});
+ if(!flt||flt=='n'){W.filter(w=>w[6]).forEach(w=>{const d=pd(w[6],w[6].slice(6)),o=L.find(l=>l.n==w[2]);if(d<day0)return;if(o)o.t+=', '+w[6].slice(0,5);else L.push({d,t:w[6].slice(0,5),n:w[2],h:w[8]??'#owd'})});
  }
  trip(a,b).forEach(t=>L.push({d:t.a<a?a:t.a,t:t.t,n:'Wyprawa: '+t.n,h:t.h}));
  const Z=L.filter(l=>l.d>=a&&l.d<=b).sort((x,y)=>x.d-y.d);
- return Z.length?`<div class="extra"><h3>${tt}</h3><ul>${Z.map(l=>`<li><b>${l.t}</b><a href="${l.h}">${l.n}</a></li>`).join('')}</ul></div>`:''};
+ return Z.length?`<div class="extra"><h3>${tt}</h3><ul>${Z.map(l=>`<li><b>${l.t}</b>${l.h?`<a href="${l.h}">${l.n}</a>`:`<span>${l.n}</span>`}</li>`).join('')}</ul></div>`:''};
 const none=t=>`<p class="none">${t}</p>`;
 const draw=()=>{
  const y=at.getFullYear(),m=at.getMonth(),mo=monday(at);let a,b,h;
@@ -1085,7 +1085,7 @@ const TR=[...X.map(t=>[t.d,t.end,t.n,'#'+t.id,t.n]),...T.map(t=>[t[0],t[5],'Male
 draw();
 
 // zapisy
-$('#what').innerHTML=['Jeszcze nie wiem','Pływanie',...X.map(t=>t.n),'Wyprawa: Malediwy',...T.map(t=>'Malediwy '+t[0]),'Nurkowa rekreacja',...C.map(c=>c[1]),...G.map(g=>g[0]),'Serwis sprzętu nurkowego','Zakup sprzętu nurkowego'].map(n=>`<option>${n}</option>`).join('');
+$('#what').innerHTML=['Jeszcze nie wiem','Pływanie',...X.map(t=>t.n),'Wyprawa: Malediwy',...T.map(t=>'Malediwy '+t[0]),'Nurkowa rekreacja','SCUBA LADIES',...C.map(c=>c[1]),...G.map(g=>g[0]),'Serwis sprzętu nurkowego','Zakup sprzętu nurkowego'].map(n=>`<option>${n}</option>`).join('');
 document.addEventListener('click',e=>{const b=e.target.closest('[data-join]');if(!b)return;$('#what').value=b.dataset.join||'Jeszcze nie wiem';$('#jt').textContent=/^(Serwis|Zakup)/.test(b.dataset.join)?'Zapytaj o sprzęt':'Zapisz się';$('#ok').hidden=true;const f=b.closest('.book form');$('#sum').hidden=!f;if(f)book(f);$('#join').showModal()});
 // panele z wyborem ceny: OWD i Dive Master
 const book=f=>{const o=f.querySelector(':checked[type=radio]'),d=f.querySelector('select')?.value||f.dataset.t||'Do ustalenia';f.querySelector('output').textContent=o.value+' zł';$('#sum').textContent=`${o.dataset.n}, ${o.value} zł. Termin: ${d[0].toLowerCase()+d.slice(1)}`};
