@@ -93,7 +93,7 @@ header .btn{min-height:44px;padding:6px 22px;font-size:16px;white-space:nowrap}
 .slot{display:grid;grid-template-columns:80px 1fr auto 88px;gap:18px;align-items:center;background:var(--card);padding:14px 22px}
 .slot time{font:600 24px/1 Jost,sans-serif}
 .tag{font-size:14px;font-weight:600;padding:4px 12px;border-radius:99px;background:#17607f;color:#fff}
-.tag{background:#ff8dbb;color:var(--navy)}.tag.n,.dot.n{background:var(--sky)}.dot.p{background:#ff8dbb}.tag.a,.dot.a{background:#6fe0ac}.tag.r,.dot.r{background:#ffa24d}.tag.s,.dot.s{background:#bba6ff}
+.tag{background:#ff8dbb;color:var(--navy)}.tag.n,.dot.n{background:var(--sky)}.tag.w,.dot.w{background:var(--sun)}.dot.p{background:#ff8dbb}.tag.a,.dot.a{background:#6fe0ac}.tag.r,.dot.r{background:#ffa24d}.tag.s,.dot.s{background:#bba6ff}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}#filter button{display:inline-flex;align-items:center;gap:9px}#filter [aria-pressed=true] .dot{box-shadow:0 0 0 2px var(--navy)}
 .calbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:16px}.calbar .weeknav{margin:0}
 .views{display:flex;border:1px solid #3d6480;border-radius:99px;padding:4px}.views button{min-height:44px;padding:6px 22px;border:0;border-radius:99px;background:transparent;color:var(--ink);font-weight:600}.views button[aria-pressed=true]{background:var(--sun);color:var(--navy)}
@@ -106,10 +106,10 @@ button.cell{background:var(--card);color:var(--ink);cursor:pointer}button.cell:h
 .year{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.ym{display:flex;flex-direction:column;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.ym:hover{border-color:var(--sky)}
 .ym>b{display:block;font:600 20px/1 Jost,sans-serif;margin-bottom:12px}.ym>span{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;text-align:center;font-size:13px;color:#7f9bac}
 .ym i{font-style:normal;height:26px;line-height:17px}.ym i.on{color:#fff;font-weight:700}.ym i u{display:flex;justify-content:center;gap:2px;text-decoration:none}.ym .dot{width:5px;height:5px}.ym i.past{opacity:.45}
-.extra{margin-top:28px}.extra h3{margin:0 0 12px}.extra ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.extra li{display:grid;grid-template-columns:170px 1fr;gap:4px 18px}.extra li b{font:600 18px/1.4 Jost,sans-serif}
+@media(min-width:761px){.slot.trp{grid-template-columns:150px 1fr auto 88px}}.slot.trp time{font-size:20px}.none .link{padding:0}.extra{margin-top:28px}.extra h3{margin:0 0 12px}.extra ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.extra li{display:grid;grid-template-columns:170px 1fr;gap:4px 18px}.extra li b{font:600 18px/1.4 Jost,sans-serif}
 @media(max-width:1000px){.year{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:720px){.year{grid-template-columns:1fr 1fr;gap:10px}.ym{padding:12px 8px}.ym>b{padding-left:4px;font-size:18px}.ym>span{font-size:12px}.calbar .weeknav,.views{width:100%}.views button{flex:1;padding:6px}
- .mon{gap:4px}.mon>b{padding:4px 0;text-align:center}.cell{min-height:56px;padding:8px 2px;align-items:center;border-radius:10px}.cell strong{font-size:17px}.cell div{display:flex;gap:3px}.cell span{font-size:0;gap:0}.cell span .dot{margin:0}.extra li{grid-template-columns:1fr}}
+ .mon{gap:4px}.mon>b{padding:4px 0;text-align:center}.cell{min-height:56px;padding:8px 2px;align-items:center;border-radius:10px}.cell strong{font-size:17px}.cell div{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}.cell span{font-size:0;gap:0}.cell span .dot{margin:0}.extra li{grid-template-columns:1fr}}
 .link{border:0;background:none;color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
 .mini{font-size:15px;color:var(--soft);margin-top:18px}
 
@@ -302,7 +302,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 
   <section class="band pale" id="terminy"><div class="wrap">
     <div class="head"><h2 id="calh">Tydzień w Ticadzie</h2><p>Zajęcia na pływalni Akademickiego Centrum Sportowego AMW w Gdyni.</p></div>
-    <div class="tabs" id="filter"><button data-f="" aria-pressed="true">Wszystkie</button><button data-f="n" aria-pressed="false"><i class="dot n"></i>Nurkowanie</button><button data-f="p" aria-pressed="false"><i class="dot p"></i>Pływanie</button><button data-f="a" aria-pressed="false"><i class="dot a"></i>Aquafitness</button><button data-f="r" aria-pressed="false"><i class="dot r"></i>Ratownictwo</button><button data-f="s" aria-pressed="false"><i class="dot s"></i>Sauna</button></div>
+    <div class="tabs" id="filter"><button data-f="" aria-pressed="true">Wszystkie</button><button data-f="w" aria-pressed="false"><i class="dot w"></i>Wyprawy</button><button data-f="n" aria-pressed="false"><i class="dot n"></i>Nurkowanie</button><button data-f="p" aria-pressed="false"><i class="dot p"></i>Pływanie</button><button data-f="a" aria-pressed="false"><i class="dot a"></i>Aquafitness</button><button data-f="r" aria-pressed="false"><i class="dot r"></i>Ratownictwo</button><button data-f="s" aria-pressed="false"><i class="dot s"></i>Sauna</button></div>
     <div class="calbar"><div class="weeknav"><button id="prev" aria-label="Wcześniej">←</button><strong id="range" aria-live="polite"></strong><button id="next" aria-label="Później">→</button></div>
       <div class="views" id="views" role="group" aria-label="Widok kalendarza"><button data-v="t" aria-pressed="true">Tydzień</button><button data-v="m" aria-pressed="false">Miesiąc</button><button data-v="r" aria-pressed="false">Rok</button></div></div>
     <div id="cal"></div>
@@ -988,28 +988,34 @@ $('#kinds').onclick=e=>{const k=e.target.dataset.k;if(k){kind(k);$(`[data-k=${k}
 
 const plus=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),fmt=d=>[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')+'.'+d.getFullYear();
 const now=new Date(),day0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),from=day0>FIRST?day0:FIRST,last=new Date(Math.max(now.getFullYear()+1,2027),11,31);
-const TN={n:'Nurkowanie',p:'Pływanie',a:'Aquafitness',r:'Ratownictwo',s:'Sauna'},MIES=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'],MD=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
+const TN={w:'Wyprawa',n:'Nurkowanie',p:'Pływanie',a:'Aquafitness',r:'Ratownictwo',s:'Sauna'},MIES=['Styczeń','Luty','Marzec','Kwiecień','Maj','Czerwiec','Lipiec','Sierpień','Wrzesień','Październik','Listopad','Grudzień'],MD=['stycznia','lutego','marca','kwietnia','maja','czerwca','lipca','sierpnia','września','października','listopada','grudnia'];
 let at=from,sel=null,view='t',flt=''; // at = dzień, wokół którego rysujemy kalendarz
 const monday=d=>plus(d,-((d.getDay()+6)%7)),same=(a,b)=>a&&b&&fmt(a)==fmt(b);
 // zajęcia danego dnia, z uwzględnieniem filtra
-const ev=d=>{const k=Math.round((d-FIRST)/864e5);return k<0?[]:W.filter(w=>w[0]==(d.getDay()+6)%7&&(!flt||w[3]==flt)&&(!w[5]||Math.floor(k/7)%2==0)&&(!w[6]||w[6]==fmt(d)))};
-const row=d=>{const L=ev(d),dt=fmt(d);return L.length?`<div class="day"><div class="date"><b>${DAYS[(d.getDay()+6)%7]}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${TN[t]}</span>${j&&d>=day0?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''};
+const trip=(a,b=a)=>flt&&flt!='w'?[]:TR.filter(t=>t.a<=b&&t.b>=a);
+const klub=d=>{const k=Math.round((d-FIRST)/864e5);return k<0?[]:W.filter(w=>w[0]==(d.getDay()+6)%7&&(!flt||w[3]==flt)&&(!w[5]||Math.floor(k/7)%2==0)&&(!w[6]||w[6]==fmt(d)))};
+const ev=d=>[...trip(d).map(t=>[0,'',`<a href="${t.h}">${t.n}</a>, ${t.t}`,'w',t.j,0,0,t.n]),...klub(d)];
+const row=(d,L=ev(d))=>{const dt=fmt(d);return L.length?`<div class="day"><div class="date"><b>${DAYS[(d.getDay()+6)%7]}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${TN[t]}</span>${j&&d>=day0?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''};
 const days=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Date(y,m,i+1)),pad=(y,m)=>(new Date(y,m,1).getDay()+6)%7;
 // ważne daty: jednorazowe zajęcia i wyprawy, które zaczynają się w okresie a–b
 const extra=(a,b,tt)=>{
  const L=[],pd=(x,y)=>{const[d,m]=x.split('.');return new Date(y,parseInt(m)-1,d)};
  if(!flt||flt=='n'){W.filter(w=>w[6]).forEach(w=>{const d=pd(w[6],w[6].slice(6)),o=L.find(l=>l.n==w[2]);if(d<day0)return;if(o)o.t+=', '+w[6].slice(0,5);else L.push({d,t:w[6].slice(0,5),n:w[2],h:'#owd'})});
- [...X.map(t=>[t.d,t.end,'Wyprawa: '+t.n,'#wyprawy']),...T.map(t=>[t[0],t[5],'Wyprawa: Malediwy, '+t[1],'#malediwy'])].forEach(([t,e,n,h])=>{if(new Date(e+'T23:59')>now)L.push({d:pd(t,e.slice(0,4)),t:t.slice(0,-5),n,h})})}
+ }
+ trip(a,b).forEach(t=>L.push({d:t.a<a?a:t.a,t:t.t,n:'Wyprawa: '+t.n,h:t.h}));
  const Z=L.filter(l=>l.d>=a&&l.d<=b).sort((x,y)=>x.d-y.d);
  return Z.length?`<div class="extra"><h3>${tt}</h3><ul>${Z.map(l=>`<li><b>${l.t}</b><a href="${l.h}">${l.n}</a></li>`).join('')}</ul></div>`:''};
 const none=t=>`<p class="none">${t}</p>`;
 const draw=()=>{
  const y=at.getFullYear(),m=at.getMonth(),mo=monday(at);let a,b,h;
  if(view=='t'){a=mo;b=plus(mo,6);$('#range').textContent=fmt(a)+' – '+fmt(b);
-  h=DAYS.map((_,i)=>row(plus(mo,i))).join('');h=h?`<div class="week">${h}</div>`:none(flt=='s'?'W tym tygodniu nie ma sauny. Zapraszamy w następnym, sauna jest co drugi poniedziałek.':'W tym tygodniu nie ma tych zajęć.')}
+  const V=trip(a,b),nx=flt=='w'&&TR.find(t=>t.a>b);
+  h=DAYS.map((_,i)=>row(plus(mo,i),klub(plus(mo,i)))).join('');
+  if(V.length)h=`<div class="day"><div class="date"><b>Wyprawy</b><span>w tym tygodniu</span></div><div>${V.map(t=>`<div class="slot trp"><time>${t.t}</time><span class="nm"><a href="${t.h}">${t.n}</a></span><span class="tag w">Wyprawa</span>${t.b>=day0?`<button class="link" data-join="${t.j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`+h;
+  h=h?`<div class="week">${h}</div>`:none(nx?`W tym tygodniu nie ma wyprawy. Najbliższa: ${nx.n}, ${nx.t}. <button class="link" data-go="${+nx.a}">Pokaż w kalendarzu</button>`:flt=='w'?'Nie mamy jeszcze kolejnych wypraw.':flt=='s'?'W tym tygodniu nie ma sauny. Zapraszamy w następnym, sauna jest co drugi poniedziałek.':'W tym tygodniu nie ma tych zajęć.')}
  else if(view=='m'){a=new Date(y,m,1);b=new Date(y,m+1,0);$('#range').textContent=MIES[m]+' '+y;const D=days(y,m);
   if(!sel||sel<a||sel>b||!ev(sel).length)sel=D.find(d=>d>=day0&&ev(d).length)||null;
-  h=`<div class="mon">${['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(x=>`<b>${x}</b>`).join('')}${'<i></i>'.repeat(pad(y,m))}${D.map(d=>{const L=ev(d),c=(d<day0?' past':'')+(same(d,day0)?' today':'');return L.length?`<button class="cell${c}" data-d="${d.getDate()}" aria-pressed="${same(d,sel)}" aria-label="${d.getDate()} ${MD[m]}: ${L.map(w=>w[2]).join(', ')}"><strong>${d.getDate()}</strong><div>${L.map(w=>`<span><i class="dot ${w[3]}"></i>${w[1]} ${w[2].replace(/,.*/,'')}</span>`).join('')}</div></button>`:`<div class="cell${c}"><strong>${d.getDate()}</strong></div>`}).join('')}</div>${sel?`<div class="week picked">${row(sel)}</div>`:`<div class="picked">${none('W tym miesiącu nie ma już tych zajęć.')}</div>`}${extra(a,b,'Ważne daty w tym miesiącu')}`}
+  h=`<div class="mon">${['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(x=>`<b>${x}</b>`).join('')}${'<i></i>'.repeat(pad(y,m))}${D.map(d=>{const L=ev(d),c=(d<day0?' past':'')+(same(d,day0)?' today':'');return L.length?`<button class="cell${c}" data-d="${d.getDate()}" aria-pressed="${same(d,sel)}" aria-label="${d.getDate()} ${MD[m]}: ${L.map(w=>w[7]||w[2]).join(', ')}"><strong>${d.getDate()}</strong><div>${L.map(w=>`<span><i class="dot ${w[3]}"></i>${w[1]} ${(w[7]||w[2]).replace(/[,:].*/,'')}</span>`).join('')}</div></button>`:`<div class="cell${c}"><strong>${d.getDate()}</strong></div>`}).join('')}</div>${sel?`<div class="week picked">${row(sel)}</div>`:`<div class="picked">${none('W tym miesiącu nie ma już tych zajęć.')}</div>`}${extra(a,b,'Ważne daty w tym miesiącu')}`}
  else{a=new Date(y,0,1);b=new Date(y,11,31);$('#range').textContent=y;
   h=`<div class="year">${MIES.map((n,i)=>`<button class="ym" data-m="${i}" aria-label="Pokaż ${n.toLowerCase()} ${y}"><b>${n}</b><span>${'<i></i>'.repeat(pad(y,i))}${days(y,i).map(d=>{const t=[...new Set(ev(d).map(w=>w[3]))];return `<i class="${t.length?'on':''}${d<day0?' past':''}">${d.getDate()}<u>${t.map(x=>`<s class="dot ${x}"></s>`).join('')}</u></i>`}).join('')}</span></button>`).join('')}</div>${extra(a,b,'Ważne daty w '+y+' roku')}`}
  $('#cal').innerHTML=h;$('#prev').disabled=a<=from;$('#next').disabled=b>=last;
@@ -1019,7 +1025,8 @@ const move=k=>{const y=at.getFullYear(),m=at.getMonth();at=view=='t'?plus(at,7*k
 $$('[data-do]').forEach(x=>now>new Date(x.dataset.do+'T23:59')&&x.remove()); // znika po terminie
 $('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1);
 $('#views').onclick=e=>{const v=e.target.dataset.v;if(v){view=v;draw()}};
-$('#cal').onclick=e=>{const c=e.target.closest('[data-d]'),y=e.target.closest('[data-m]');
+$('#cal').onclick=e=>{const go=e.target.dataset.go;if(go){at=new Date(+go);draw();return}
+ const c=e.target.closest('[data-d]'),y=e.target.closest('[data-m]');
  if(c){sel=new Date(at.getFullYear(),at.getMonth(),+c.dataset.d);draw();$(`[data-d="${c.dataset.d}"]`).focus({preventScroll:true});$('.picked').scrollIntoView({block:'nearest',behavior:'smooth'})}
  if(y){at=new Date(at.getFullYear(),+y.dataset.m,1);if(at<from)at=from;view='m';draw();$('#terminy').scrollIntoView()}};
 $('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#filter button').forEach(x=>x.setAttribute('aria-pressed',x==b));flt=b.dataset.f;draw()};
@@ -1071,7 +1078,9 @@ $('#malediwy').classList.toggle('pale',X.length%2==0);
 // Malediwy: [termin, łódź, cena, przelot, są miejsca, data zakończenia]
 const T=[['31.01–07.02.2027','MV Seascape','2590 USD','4,5–6 tys. zł',0,'2027-02-07'],['13.02–20.02.2027','Ocean Sapphire','2100 USD','ok. 6 tys. zł',0,'2027-02-20'],['04.04–11.04.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-04-11'],['28.11–05.12.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-12-05'],['05.12–12.12.2027','MV Seascape','2590 USD','4,5–6 tys. zł',1,'2027-12-12']];
 $('#terms').innerHTML=T.filter(t=>new Date(t[5]+'T23:59')>now).map(([d,l,c,p,m])=>`<div class="trm"><b>${d}</b><span>${l}<small>łódź safari</small></span><span><b>${c}</b><small>+ przelot ${p}</small></span><button class="btn${m?'':' line'}" data-join="Malediwy ${d}">${m?'Zapytaj o miejsce':'Lista rezerwowa'}</button></div>`).join('');
-draw(); // kalendarz: po wyprawach, bo pokazuje ich daty
+// wyprawy w kalendarzu: a–b = pierwszy i ostatni dzień, biorą się z list X i T
+const TR=[...X.map(t=>[t.d,t.end,t.n,'#'+t.id,t.n]),...T.map(t=>[t[0],t[5],'Malediwy, '+t[1],'#malediwy','Malediwy '+t[0]])].map(([d,e,n,h,j])=>{const[y,m,g]=e.split('-').map(Number),[x,z]=d.split('.').map(v=>parseInt(v));return{a:new Date(z>m?y-1:y,z-1,x),b:new Date(y,m-1,g),t:d.slice(0,-5),n,h,j}}).filter(t=>t.b>=day0).sort((x,z)=>x.a-z.a);
+draw();
 
 // zapisy
 $('#what').innerHTML=['Jeszcze nie wiem','Pływanie',...X.map(t=>t.n),'Wyprawa: Malediwy',...T.map(t=>'Malediwy '+t[0]),'Nurkowa rekreacja',...C.map(c=>c[1]),...G.map(g=>g[0]),'Serwis sprzętu nurkowego','Zakup sprzętu nurkowego'].map(n=>`<option>${n}</option>`).join('');
