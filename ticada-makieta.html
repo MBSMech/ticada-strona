@@ -1035,6 +1035,9 @@ $('#what').onchange=()=>$('#sum').hidden=true;
 $('#close').onclick=()=>$('#join').close();
 $('#form').onsubmit=e=>{e.preventDefault();$('#ok').hidden=false};
 
+// zdjęcie się nie wczytało: do 3 ponownych prób
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!='IMG')return;const u=i.src.split('?')[0];if(i.dataset.u!=u){i.dataset.u=u;i.dataset.n=0}if(+i.dataset.n>=3)return;const n=++i.dataset.n;setTimeout(()=>{if(i.src.split('?')[0]==u)i.src=u+'?p'+n},n*1500)},true);
+
 // galeria: lista, album, podgląd
 $('#malediwy .more').insertAdjacentHTML('beforebegin',zdj('malediwy'));
 let gk='Wszystkie',cur=null,bi=0;
