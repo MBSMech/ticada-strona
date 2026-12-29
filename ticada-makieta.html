@@ -134,7 +134,7 @@ header .btn{min-height:44px;padding:6px 22px;font-size:16px;white-space:nowrap}
 .pick .a strong{font:600 clamp(28px,3.4vw,40px)/1.08 Jost,sans-serif}
 
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 20px}
-.team img{aspect-ratio:1;border-radius:20px;margin-bottom:12px}.team img[src^="zdjecia/kadra/"]{filter:brightness(1.25)}
+.team img{aspect-ratio:1;border-radius:20px;margin-bottom:12px}
 .team b{display:block;font:600 21px/1.2 Jost,sans-serif}.team span{color:#c3d8e4;font-size:16px}
 .pics{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:12px}
 .pics img{height:100%;border-radius:16px}
@@ -987,7 +987,7 @@ const quiz=i=>{$('#quiz').innerHTML=Q.map(([q],j)=>`<button data-q="${j}" aria-p
 quiz(0);
 $('#quiz').onclick=e=>{const q=e.target.dataset.q;if(q){quiz(+q);$(`[data-q="${q}"]`).focus()}};
 
-$('#team').innerHTML=[['Sebastian Borek','Instruktor, weteran Formozy','zdjecia/kadra/sebastian.jpg'],['Monika Borek','Instruktor ratownictwa, Divemaster','2020/08/IMG_5382-scaled.jpeg'],['Aleksander Borek','Instruktor nurkowania','zdjecia/kadra/aleksander.jpg'],['Bartek Chyży','Instruktor nurkowania PADI i SSI','zdjecia/kadra/bartek.jpg'],['Marek Biernacki','Trener pływania','2020/03/IMG_1352-1-scaled.jpeg'],['Maciej Kuźnicki','Instruktor nurkowania','zdjecia/kadra/maciek.jpg'],['Piotr Woźniak','Instruktor motorowodny','2020/04/Piotr-Foto-scaled.jpg']].map(([n,r,i])=>`<div><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt="${n}"><b>${n}</b><span>${r}</span></div>`).join('');
+$('#team').innerHTML=[['Sebastian Borek','Instruktor, weteran Formozy','zdjecia/kadra/sebastian-2.jpg'],['Monika Borek','Instruktor ratownictwa, Divemaster','2020/08/IMG_5382-scaled.jpeg'],['Aleksander Borek','Instruktor nurkowania','zdjecia/kadra/aleksander-2.jpg'],['Bartek Chyży','Instruktor nurkowania PADI i SSI','zdjecia/kadra/bartek-2.jpg'],['Marek Biernacki','Trener pływania','2020/03/IMG_1352-1-scaled.jpeg'],['Maciej Kuźnicki','Instruktor nurkowania','zdjecia/kadra/maciek-2.jpg'],['Piotr Woźniak','Instruktor motorowodny','2020/04/Piotr-Foto-scaled.jpg']].map(([n,r,i])=>`<div><img loading="lazy" src="${(i.startsWith('zdjecia/')?'':U)+i}" alt="${n}"><b>${n}</b><span>${r}</span></div>`).join('');
 $('#pics').innerHTML=[['podlodowe','2020/03/Podlodowe-20.jpg'],['plywanie','2020/02/plywanie-1.jpeg'],['bubblemaker','2020/03/bubblemaker-4.jpg'],['egipt','2020/03/Egipt-Safari-2019_00301.jpeg'],['ratownictwo','zdjecia/sekcja-ratownictwa.jpg']].map(([a,i])=>`<a href="#album-${a}"><img loading="lazy" src="${src(i)}" alt="Album: ${A.find(x=>x.id==a).t}"></a>`).join('');
 $('#priceN').innerHTML=C.map(c=>`<tr><td>${c[1]}</td><td>${c[4]}</td></tr>`).join('');
 $('#priceP').innerHTML=G.map(g=>`<tr><td>${g[0]}</td><td>${g[3]=='Do ustalenia'?'do ustalenia':g[3]+' / zajęcia'}</td></tr>`).join('');
