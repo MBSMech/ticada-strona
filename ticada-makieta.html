@@ -54,7 +54,10 @@ header .btn{min-height:44px;padding:6px 22px;font-size:16px;white-space:nowrap}
 .hero .wrap{width:100%;display:grid;gap:20px}
 .hero h1{max-width:13ch}
 .hero p{font-size:20px;max-width:46ch}
-.hero.home{padding-bottom:170px}
+.hero.home{padding-bottom:170px;background:linear-gradient(100deg,#04121f 30%,#063a52)}
+@media(min-width:761px){.hero.home p{max-width:min(46ch,44vw)}}
+.hero.home>img{left:auto;right:0;width:min(60%,980px);object-position:50% 24%;-webkit-mask-image:linear-gradient(90deg,#0000,#000 38%);mask-image:linear-gradient(90deg,#0000,#000 38%)}
+@media(max-width:760px){.hero.home{min-height:0;padding-top:max(300px,72vw)}.hero.home>img{width:100%;height:max(400px,96vw);bottom:auto;object-position:50% 54%;-webkit-mask-image:none;mask-image:none}.hero.home::before{background:linear-gradient(180deg,#04121f00 max(210px,52vw),#04121f max(390px,94vw))}}
 .hero{overflow:clip}.hero.shift>img{width:130%;max-width:none}
 .facts{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:6px 0 0}
 .facts li{padding:7px 16px;border-radius:99px;background:#08243fb5;border:1px solid #ffffff4d;font-weight:600;font-size:15px}
@@ -261,8 +264,8 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
 
 <!-- ============ STRONA GŁÓWNA ============ -->
 <main data-view="start">
-  <section class="hero home shift">
-    <img src="https://ticada.pl/wp-content/uploads/2020/03/Wrakowe-12.jpg" alt="Nurek z Ticady przy wraku">
+  <section class="hero home">
+    <img src="zdjecia/start-nurek.jpg" alt="Nurek w masce i z automatem patrzy w obiektyw pod wodą">
     <div class="wrap">
       <h1>Nurkowanie i pływanie w Gdyni</h1>
       <p>Od 2006 roku uczymy dorosłych i dzieci czuć się w wodzie pewnie: od pierwszego oddechu pod powierzchnią po Dive Mastera.</p>
