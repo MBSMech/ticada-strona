@@ -22,12 +22,12 @@ fakty:
   - nazwa: "Teoria"
     wartosc: "5 części"
   - nazwa: "Głębokość"
-    wartosc: "do 5 m"
+    wartosc: "do 4,5 m"
 zapisy:
   tytul: "Zarezerwuj kurs"
   punkty:
     - "Ćwiczenia na basenie z instruktorem"
-    - "Tempo dopasowane do Ciebie"
+    - "Sprzęt, basen i materiały SSI w cenie"
     - "Termin do ustalenia"
   suma: "Cena kursu"
   kwota: "350 zł"
@@ -55,6 +55,12 @@ Kurs nie ma sztywno ustalonej długości. Możesz poświęcić więcej czasu na 
 - Swobodę i pewność siebie pod wodą
 - Odświeżone umiejętności z kursu podstawowego
 - Więcej czasu na podziwianie podwodnego świata, mniej na martwienie się o sprzęt i ćwiczenia
+
+## Co jest w cenie
+
+- Sprzęt nurkowy
+- Wejście na basen
+- Materiały SSI
 
 ## Czego potrzebujesz
 
