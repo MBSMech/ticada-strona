@@ -2,7 +2,7 @@
 tytul: "Zajęcia kondycyjne ABC"
 grupa: "klub"
 kolejnosc: 14
-krotko: "Środa 19:45"
+krotko: "Czwartek 19:30"
 opis: "Maska, fajka i płetwy: kondycja, technika i gry wodne."
 cena: "80 zł"
 okladka: "../../assets/galeria/rugby/04.jpg"
@@ -13,7 +13,7 @@ album: "rugby"
 albumTekst: "Zobacz zdjęcia z podwodnego rugby"
 fakty:
   - nazwa: "Kiedy"
-    wartosc: "środa 19:45"
+    wartosc: "czwartek 19:30"
   - nazwa: "Sezon"
     wartosc: "jesień–wiosna"
   - nazwa: "Sprzęt"
@@ -21,7 +21,7 @@ fakty:
 zapisy:
   tytul: "Zapisz się na zajęcia"
   punkty:
-    - "Każda środa, 19:45"
+    - "Każdy czwartek, 19:30"
     - "Sprzęt ABC w cenie"
     - "Od jesieni do wiosny"
   suma: "Cena za zajęcia"
@@ -57,4 +57,4 @@ ul. Grudzińskiego 1, 81-103 Gdynia
 
 ---
 
-Wolisz ćwiczyć z butlą? Zobacz [czwartkowe zajęcia ze sprzętem nurkowym](/nurkowanie/zajecia-ze-sprzetem/).
+Wolisz ćwiczyć z butlą? Zobacz [zajęcia ze sprzętem nurkowym](/nurkowanie/zajecia-ze-sprzetem/).

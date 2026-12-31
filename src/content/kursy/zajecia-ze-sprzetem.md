@@ -58,4 +58,4 @@ ul. Grudzińskiego 1, 81-103 Gdynia
 
 ---
 
-Chcesz popracować nad kondycją? Zobacz [środowe zajęcia ABC](/nurkowanie/zajecia-abc/).
+Chcesz popracować nad kondycją? Zobacz [zajęcia ABC](/nurkowanie/zajecia-abc/), o tej samej porze.
