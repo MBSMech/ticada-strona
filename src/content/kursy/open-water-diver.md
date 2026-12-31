@@ -13,7 +13,7 @@ album: "owd"
 albumTekst: "Zobacz zdjęcia z kursu"
 fakty:
   - nazwa: "Najbliższy start"
-    wartosc: "14.01.2027"
+    wartosc: "14.01.2027, 19:30"
     doDnia: 2027-01-14
   - nazwa: "Wiek"
     wartosc: "od 10 lat"
@@ -38,7 +38,7 @@ zapisy:
       opis: "Instruktor tylko dla Ciebie"
       cena: 3600
   terminy:
-    - nazwa: "14.01.2027, czwartek"
+    - nazwa: "14.01.2027, czwartek, 19:30"
       doDnia: 2027-01-14
     - nazwa: "Inny, do ustalenia"
   suma: "Cena kursu"
