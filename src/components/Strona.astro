@@ -28,6 +28,7 @@ const dzien = (x?: Date) => (x ? iso(x) : undefined);
   </Tag></aside>
   <div class="course">
     <dl class="nums">{d.fakty.map((f: any) => <div class:list={{ now: f.doDnia }} data-do={dzien(f.doDnia)}><dt>{f.nazwa}</dt><dd>{f.wartosc}</dd></div>)}</dl>
+    {d.standardy && <p class="row" style="margin:-16px 0 40px"><a class="btn line" href={d.standardy} target="_blank" rel="noopener">Standardy SSI</a></p>}
     <div class="cols">{c.czesci.map((h: string) => <div set:html={h} />)}</div>
     {c.koniec && <div class="ending" set:html={c.koniec} />}
   </div>

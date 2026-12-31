@@ -31,6 +31,8 @@ const strona = (image: any) => ({
   albumTekst: z.string().optional(),
   /** `doDnia`: po tym dniu informacja sama znika. */
   fakty: z.array(z.object({ nazwa: z.string(), wartosc: z.string(), doDnia: z.coerce.date().optional() })).default([]),
+  /** Adres strony ze standardami kursu, pokazuje przycisk „Standardy SSI”. */
+  standardy: z.string().url().optional(),
   zapisy: zapisy.optional(),
 });
 
