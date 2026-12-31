@@ -149,7 +149,7 @@ button.cell{background:var(--card);color:var(--ink);cursor:pointer}button.cell:h
 .pics{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:210px;gap:12px}
 .pics img{height:100%;border-radius:16px}
 
-details{border-bottom:1px solid var(--line)}
+details{width:100%;border-bottom:1px solid var(--line)}
 summary{cursor:pointer;padding:18px 0;font-weight:700;font-size:19px}
 details p{padding-bottom:20px;color:var(--soft)}
 table{width:100%;border-collapse:collapse}
