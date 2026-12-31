@@ -13,7 +13,7 @@ const wybrane = ([['podlodowe', 12], ['plywanie', 1], ['bubblemaker', 1], ['egip
 const adresy = JSON.stringify(Object.fromEntries(Object.entries(stare).map(([k, v]) => [k, l(v)])));
 import Zdj from '../components/Zdj.astro';
 import startNurek from '../assets/strony/start-nurek.jpg';
-import aowd04 from '../assets/galeria/aowd/04.jpg';
+import kafelNurkowanie from '../assets/strony/start-kafel-nurkowanie.jpg';
 import plywanie09 from '../assets/galeria/plywanie/09.jpg';
 import egipt08 from '../assets/galeria/egipt/08.jpg';
 import pierwszaLekcja02 from '../assets/galeria/pierwsza-lekcja/02.jpg';
@@ -29,7 +29,7 @@ import pierwszaLekcja02 from '../assets/galeria/pierwsza-lekcja/02.jpg';
 </section>
 
 <div class="doors"><div class="wrap">
-  <a class="door" href={l('/nurkowanie/')}><Zdj src={aowd04} alt="" /><b>Nurkowanie</b><span>Pierwsza lekcja, kursy, specjalizacje, zajęcia dla dzieci i wyprawy</span><i>Zobacz kursy</i></a>
+  <a class="door" href={l('/nurkowanie/')}><Zdj src={kafelNurkowanie} alt="" style="object-position:50% 55%" /><b>Nurkowanie</b><span>Pierwsza lekcja, kursy, specjalizacje, zajęcia dla dzieci i wyprawy</span><i>Zobacz kursy</i></a>
   <a class="door" href={l('/plywanie/')}><Zdj src={plywanie09} alt="" /><b>Pływanie</b><span>Grupy dla dorosłych, aquafitness, selekcja i sekcja ratownictwa dla dzieci i młodzieży</span><i>Znajdź swoją grupę</i></a>
 </div></div>
 
