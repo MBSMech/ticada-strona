@@ -8,7 +8,7 @@ const TYP = { nurkowanie: 'n', plywanie: 'p', aquafitness: 'a', ratownictwo: 'r'
 const razem = (s?: string) => s?.replace(/gr\. (?=\S)/, 'gr.\u00a0').replace(/\//g, '/\u2060');
 const zajecia = (await getCollection('kalendarz'))
   .map(({ data: d }) => ({
-    od: iso(d.dzien), godz: d.godzina, tytul: razem(d.tytul), krotko: razem(d.krotko), typ: TYP[d.dzial], zapis: d.zapis ?? '',
+    od: iso(d.dzien), godz: d.godzina, tytul: razem(d.tytul), krotko: razem(d.krotko), typ: TYP[d.dzial], zapis: d.zapis ?? '', pelne: d.brakMiejsc || undefined,
     co: d.powtarzanie?.coIleTygodni, do: d.powtarzanie && iso(d.powtarzanie.do), wazna: d.waznaData, link: d.link && l(d.link),
   }))
   .sort((a, b) => (a.godz || '99').localeCompare(b.godz || '99') || a.od.localeCompare(b.od));

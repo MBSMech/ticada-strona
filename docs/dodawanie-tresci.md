@@ -14,6 +14,7 @@ dzien: 2027-02-19
 godzina: "19:00"
 zapis: "SCUBA LADIES"         # pozycja w formularzu; bez tego nie ma „Zapisz się”
 waznaData: true               # pokaż na liście „Ważne daty”
+brakMiejsc: true              # „Brak miejsc” zamiast „Zapisz się” (opcjonalnie)
 ---
 ```
 

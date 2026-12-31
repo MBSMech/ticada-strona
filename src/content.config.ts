@@ -60,6 +60,8 @@ const grupy = defineCollection({
     kiedy: z.string(),
     opis: z.string(),
     cena: z.string(),
+    /** Komplet: zamiast „Zapisz się” pokazuje „Lista rezerwowa”. */
+    brakMiejsc: z.boolean().default(false),
     /** Odpowiedź w „Która grupa jest dla Ciebie?”. */
     pytanie: z.string().optional(),
     okladka: image(),
@@ -108,6 +110,8 @@ const kalendarz = defineCollection({
     powtarzanie: z.object({ coIleTygodni: z.number().int().min(1).default(1), do: z.coerce.date() }).optional(),
     /** Co wybrać w formularzu zapisów. Bez tego pola nie ma przycisku „Zapisz się”. */
     zapis: z.string().optional(),
+    /** Komplet: zamiast „Zapisz się” pokazuje „Brak miejsc”. */
+    brakMiejsc: z.boolean().default(false),
     /** Pokaż na liście „Ważne daty”. */
     waznaData: z.boolean().default(false),
     link: z.string().optional(),

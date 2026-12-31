@@ -7,4 +7,5 @@ powtarzanie:
   coIleTygodni: 1
   do: 2027-06-30
 zapis: "Aquafitness"
+brakMiejsc: true
 ---

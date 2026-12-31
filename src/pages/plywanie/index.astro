@@ -3,6 +3,7 @@ import Uklad from '../../layouts/Uklad.astro';
 import Karta from '../../components/Karta.astro';
 import { l, grupy } from '../../pomoc';
 const G = await grupy();
+const kiedy = (g: any) => g.data.kiedy + (g.data.brakMiejsc ? ', brak miejsc' : '');
 const Q = G.filter((g) => g.data.pytanie);
 import Zdj from '../../components/Zdj.astro';
 import plywanie04 from '../../assets/galeria/plywanie/04.jpg';
@@ -22,12 +23,12 @@ import plywanie16 from '../../assets/galeria/plywanie/16.jpg';
 
 <section class="band" id="dobor"><div class="wrap">
   <div class="head"><h2>Która grupa jest dla Ciebie?</h2></div>
-  <div class="pick"><div class="q" id="quiz">{Q.map((g, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{g.data.pytanie}</button>)}</div><div class="a" id="answer" aria-live="polite">{Q.map((g, i) => <div hidden={i > 0}><strong>{g.data.tytul}</strong><b>{g.data.kiedy}</b><p>{g.data.opis}</p><div class="row"><button class="btn" data-join={g.data.tytul}>Zapisz się</button></div></div>)}</div></div>
+  <div class="pick"><div class="q" id="quiz">{Q.map((g, i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{g.data.pytanie}</button>)}</div><div class="a" id="answer" aria-live="polite">{Q.map((g, i) => <div hidden={i > 0}><strong>{g.data.tytul}</strong><b>{kiedy(g)}</b><p>{g.data.opis}</p><div class="row"><button class="btn" data-join={g.data.tytul}>{g.data.brakMiejsc ? 'Lista rezerwowa' : 'Zapisz się'}</button></div></div>)}</div></div>
 </div></section>
 
 <section class="band pale" id="grupy"><div class="wrap">
   <div class="head"><h2>Grupy i godziny</h2></div>
-  <div class="cards three">{G.map((g) => <Karta {...g.data} krotko={g.data.kiedy} href={g.data.zapisy && `/plywanie/${g.id}/`} />)}</div>
+  <div class="cards three">{G.map((g) => <Karta {...g.data} krotko={kiedy(g)} href={g.data.zapisy && `/plywanie/${g.id}/`} />)}</div>
 </div></section>
 
 <section class="band navy" id="selekcja"><div class="wrap split">

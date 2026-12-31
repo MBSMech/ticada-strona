@@ -4,6 +4,7 @@ kolejnosc: 5
 kiedy: "Środa 20:00"
 opis: "Trening całego ciała w wodzie, który wzmacnia mięśnie i oszczędza stawy. Basen z ruchomym dnem tylko dla naszej grupy, dla osób w każdym wieku i o różnej sprawności."
 cena: "Do ustalenia"
+brakMiejsc: true
 pytanie: "Chcę poćwiczyć w wodzie"
 okladka: "../../assets/galeria/aquafitness/01.jpg"
 album: "aquafitness"
@@ -18,14 +19,14 @@ fakty:
   - nazwa: "Basen"
     wartosc: "tylko dla nas"
 zapisy:
-  tytul: "Zapisz się na zajęcia"
+  tytul: "Brak miejsc"
   punkty:
     - "Każda środa, 20:00"
     - "Basen z ruchomym dnem"
     - "Tylko nasza grupa na basenie"
   suma: "Cena za zajęcia"
   kwota: "Zapytaj"
-  przycisk: "Zapisz się"
+  przycisk: "Lista rezerwowa"
   pytanie: "Zapytaj o wolne miejsce:"
 ---
 

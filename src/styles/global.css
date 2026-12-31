@@ -102,6 +102,7 @@ button.cell{background:var(--card);color:var(--ink);cursor:pointer}button.cell:h
 .link{border:0;background:none;color:var(--sky);font-weight:700;text-decoration:underline;text-underline-offset:4px;min-height:44px;padding:0 4px}
 .mini{font-size:15px;color:var(--soft);margin-top:18px}
 
+.full{font-weight:700;color:var(--sun);white-space:nowrap}
 .weeknav{display:flex;align-items:center;gap:14px;margin-bottom:16px}
 .weeknav strong{font:600 24px/1.1 'Jost Variable',sans-serif}
 .weeknav button{width:46px;height:46px;border-radius:50%;border:1px solid currentColor;background:transparent;color:inherit;font-size:20px;padding:0}
@@ -241,7 +242,7 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
  .hero{min-height:560px;padding-bottom:44px}.hero p{font-size:18px}
  .slot{grid-template-columns:auto 1fr auto;gap:4px 12px;padding:16px 18px}
  .weeknav strong{font-size:19px;flex:1;text-align:center}.day{grid-template-columns:1fr}.date{padding:18px 18px 2px}.slot span.link{display:none}
- .slot .nm{grid-column:1/-1;grid-row:2}.slot .tag{justify-self:end}.slot .link{grid-column:1/-1;justify-self:start}
+ .slot .nm{grid-column:1/-1;grid-row:2}.slot .tag{justify-self:end}.slot .link,.slot .full{grid-column:1/-1;justify-self:start}
  .slot time{font-size:20px}
  .path{grid-template-columns:1fr}.path li{padding:0 0 26px 38px}
  .path li::before{top:4px;bottom:-4px;left:9px;right:auto;width:3px;height:auto}.path li:last-child::before{display:none}

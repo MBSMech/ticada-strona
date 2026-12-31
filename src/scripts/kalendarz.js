@@ -18,9 +18,9 @@ const monday=d=>plus(d,-((d.getDay()+6)%7)),same=(a,b)=>a&&b&&fmt(a)==fmt(b);
 // zajęcia danego dnia, z uwzględnieniem filtra
 const trip=(a,b=a)=>flt&&flt!='w'?[]:TR.filter(t=>t.a<=b&&t.b>=a);
 const klub = (d) => W.filter((w) => (!flt || w.typ === flt) && (w.co ? d >= w.od && d <= w.do && Math.round((d - w.od) / 864e5) % (7 * w.co) === 0 : same(d, w.od)))
-  .map((w) => [0, w.godz, w.tytul, w.typ, w.zapis, 0, 0, w.krotko]);
+  .map((w) => [0, w.godz, w.tytul, w.typ, w.zapis, 0, 0, w.krotko, w.pelne]);
 const ev=d=>[...trip(d).map(t=>[0,'',`<a href="${t.h}">${t.n}</a>, ${t.t}`,'w',t.j,0,0,t.n]),...klub(d)];
-const row=(d,L=ev(d))=>{const dt=fmt(d);return L.length?`<div class="day"><div class="date"><b>${DAYS[(d.getDay()+6)%7]}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${TN[t]}</span>${j&&d>=day0?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''};
+const row=(d,L=ev(d))=>{const dt=fmt(d);return L.length?`<div class="day"><div class="date"><b>${DAYS[(d.getDay()+6)%7]}</b><span>${dt}</span>${HOL[dt]?`<em>${HOL[dt]}, zajęcia do potwierdzenia</em>`:''}</div><div>${L.map(([,h,n,t,j,,,,pelne])=>`<div class="slot"><time>${h}</time><span class="nm">${n}</span><span class="tag ${t}">${TN[t]}</span>${pelne?'<span class="full">Brak miejsc</span>':j&&d>=day0?`<button class="link" data-join="${j}">Zapisz się</button>`:'<span class="link"></span>'}</div>`).join('')}</div></div>`:''};
 const days=(y,m)=>Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>new Date(y,m,i+1)),pad=(y,m)=>(new Date(y,m,1).getDay()+6)%7;
 // ważne daty: jednorazowe zajęcia i wyprawy, które zaczynają się w okresie a–b
 const extra=(a,b,tt)=>{
