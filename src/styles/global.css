@@ -25,7 +25,6 @@ button{font:inherit;cursor:pointer}
 .row{display:flex;flex-wrap:wrap;gap:12px}
 
 /* nagłówek */
-.note{background:var(--sun);color:var(--navy);text-align:center;font-size:14px;padding:6px 16px}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,18px)}
 header .wrap{display:flex;align-items:center;gap:28px;height:72px}
 header img{width:128px;object-fit:contain;filter:invert(1);mix-blend-mode:screen}

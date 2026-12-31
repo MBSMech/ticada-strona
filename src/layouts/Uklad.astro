@@ -33,7 +33,6 @@ const pelny = (p: string) => new URL(p, Astro.site).href;
 {og && <meta property="og:image" content={pelny(og)} />}
 </head>
 <body>
-<div class="note">Makieta do oceny układu. Ceny i terminy pochodzą z ticada.pl i ofert wypraw.</div>
 <header><div class="wrap">
   <a href={l('/')} aria-label="Ticada, strona główna"><Image src={logo} alt="Ticada" width={256} loading="eager" /></a>
   <button id="burger" aria-label="Menu" aria-expanded="false"><svg width="22" height="16" stroke="#f0f7fa" stroke-width="2.5" stroke-linecap="round"><path d="M2 2h18M2 8h18M2 14h18"></path></svg></button>
