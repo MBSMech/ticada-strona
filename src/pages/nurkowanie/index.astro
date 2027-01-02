@@ -29,7 +29,7 @@ import pletwy4 from '../../assets/strony/pletwy-4.jpg';
 <section class="band" id="kursy"><div class="wrap">
   <div class="head"><h2>Wybierz kurs</h2></div>
   <div class="tabs" id="kinds">{Object.entries(GRUPY_KURSOW).map(([k, n]) => <button data-k={k} aria-pressed={k === 'start' ? 'true' : 'false'}>{n}</button>)}</div>
-  <div class="cards" id="courses">{K.map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} data-k={grupy(k.data)} hidden={!grupy(k.data).includes('start')} />)}</div>
+  <div class="cards" id="courses">{K.map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} data-k={grupy(k.data)} hidden={!grupy(k.data).includes('start')} wyroznik={k.id === 'open-water-diver' ? 'Najczęściej wybierany' : undefined} />)}</div>
   <p class="mini">Do ceny specjalizacji doliczamy opłatę certyfikacyjną 250 zł. Pełną kwotę znajdziesz po kliknięciu „Więcej”.</p>
 </div></section>
 
