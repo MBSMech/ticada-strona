@@ -51,7 +51,7 @@ wiecej:
     link: "https://www.divessi.com/pl/training/responsible-diver-code-scuba"
     linkTekst: "Przeczytaj Kodeks Odpowiedzialnego Nurka"
   - tytul: "Z czego składa się koszt kursu"
-    opis: "W każdym centrum SSI na koszt szkolenia składają się cztery elementy. Nie wiesz, co obejmuje cena u nas? Zadzwoń, wszystko wyjaśnimy."
+    opis: "Na koszt szkolenia SSI składają się cztery elementy. W Ticadzie wszystkie są w cenie kursu:"
     punkty:
       - "Cyfrowe materiały szkoleniowe"
       - "Nauka teorii i zajęcia w wodzie"
@@ -103,6 +103,7 @@ Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień
 - Kompletny sprzęt nurkowy na czas kursu
 - Materiały do nauki w aplikacji MySSI
 - Wejścia na basen
+- 4 nurkowania na wodach otwartych
 - Pamiątkowe zdjęcia, także podwodne
 - Międzynarodowy certyfikat w telefonie, plastikową kartę można domówić
 
