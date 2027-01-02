@@ -11,6 +11,7 @@ fakty:
 cena: "1050 EUR + 2400 zł"
 cenaOpis: "druga kwota to przelot"
 organizator: "Nautica Safari"
+lodz: "safy-mar"
 zdjecia:
   - "../../assets/wyprawy/egipt-kair/1.jpg"
   - "../../assets/wyprawy/egipt-kair/2.jpg"

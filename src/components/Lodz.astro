@@ -1,0 +1,16 @@
+---
+// Opis łodzi safari pod wyprawą. Dane: src/content/lodzie/.
+import { getEntry, type CollectionEntry } from 'astro:content';
+import Zdj from './Zdj.astro';
+import { linki } from '../pomoc';
+interface Props { lodz: CollectionEntry<'wyprawy'>['data']['lodz'] & {} }
+const wpis = (await getEntry(Astro.props.lodz))!;
+const d = wpis.data;
+const [duze, ...male] = d.zdjecia;
+---
+<section class="band" id="lodz"><div class="wrap split top">
+  <div><Zdj src={duze} alt={d.zdjeciaAlt[0] ?? d.nazwa} /><div class="trio">{male.map((z, i) => <Zdj src={z} alt={d.zdjeciaAlt[i + 1] ?? ''} widths={[320, 640]} sizes="(max-width: 720px) 33vw, 200px" />)}</div>
+    {d.zdjeciaZrodlo && <p class="mini" style="margin:0">Zdjęcia: {d.zdjeciaZrodlo}</p>}</div>
+  <div><h2>Łódź {d.nazwa}</h2><ul class="facts">{d.fakty.map((f) => <li>{f}</li>)}</ul><Fragment set:html={linki(wpis.rendered?.html ?? '')} />
+    <div class="more">{d.listy.map((x, i) => <details open={i === 0}><summary>{x.tytul}</summary><ul class="ticks">{x.punkty.map((p) => <li>{p}</li>)}</ul></details>)}</div></div>
+</div></section>

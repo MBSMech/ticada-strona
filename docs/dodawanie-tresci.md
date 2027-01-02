@@ -29,7 +29,7 @@ powtarzanie:
 Wypraw nie wpisuj do kalendarza, pojawiają się same. Nowy sezon: zmień też `KONIEC_GRAFIKU` w `src/site.ts`.
 
 ## Wyprawa
-Plik w `src/content/wyprawy/` i cztery zdjęcia w `src/assets/wyprawy/<nazwa>/`. Pola: `od`, `do`, `cena`, `fakty`, `plan`, `wCenie`, `osobno`, opcjonalnie `prowadzacy` (żółte oznaczenie ze zdjęciami z kadry, wzór: `egipt-centralne.md`). Opis pod nagłówkiem. Wyprawa z wieloma terminami ma zamiast tego listę `terminy` (pola: `od`, `do`, `lodz`, `cena`, `przelot`, `wolne`) i `naKarcie`. Po zakończeniu sama znika z listy, kalendarza i formularza.
+Plik w `src/content/wyprawy/` i cztery zdjęcia w `src/assets/wyprawy/<nazwa>/`. Pola: `od`, `do`, `cena`, `fakty`, `plan`, `wCenie`, `osobno`, opcjonalnie `prowadzacy` (żółte oznaczenie ze zdjęciami z kadry, wzór: `egipt-centralne.md`) i `lodz` (nazwa pliku z `src/content/lodzie/`, pokazuje opis łodzi pod wyprawą). Opis pod nagłówkiem. Wyprawa z wieloma terminami ma zamiast tego listę `terminy` (pola: `od`, `do`, `lodz`, `cena`, `przelot`, `wolne`) i `naKarcie`. Po zakończeniu sama znika z listy, kalendarza i formularza.
 
 ## Kurs
 Plik w `src/content/kursy/`. Góra pliku to karta, fakty i panel zapisów, dół to opis: najpierw wstęp, potem części od `##`, a po linii `---` dopisek na koniec.

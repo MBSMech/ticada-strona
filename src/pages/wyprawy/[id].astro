@@ -3,6 +3,7 @@ import Uklad from '../../layouts/Uklad.astro';
 import Zdj from '../../components/Zdj.astro';
 import AlbumLink from '../../components/AlbumLink.astro';
 import PrzedWyjazdem from '../../components/PrzedWyjazdem.astro';
+import Lodz from '../../components/Lodz.astro';
 import Prowadzacy from '../../components/Prowadzacy.astro';
 import { l, linki, wyprawy, iso, zakres } from '../../pomoc';
 export const getStaticPaths = async () => (await wyprawy()).map((wpis) => ({ params: { id: wpis.id }, props: { wpis } }));
@@ -30,5 +31,6 @@ const kiedy = w.od && w.do ? zakres(w.od, w.do) : '';
     <div class="trm" data-do={iso(t.do)}><b>{zakres(t.od, t.do)}</b><span>{t.lodz}<small>łódź safari</small></span><span><b>{t.cena}</b><small>+ przelot {t.przelot}</small></span><button class:list={['btn', { line: !t.wolne }]} data-join={`${w.kraj} ${zakres(t.od, t.do)}`}>{t.wolne ? 'Zapytaj o miejsce' : 'Lista rezerwowa'}</button></div>)}</div>}
   {w.uwaga && <p class="mini">{w.uwaga}</p>}
 </div></section>
+{w.lodz && <Lodz lodz={w.lodz} />}
 <PrzedWyjazdem />
 </Uklad>

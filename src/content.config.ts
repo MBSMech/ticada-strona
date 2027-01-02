@@ -87,6 +87,8 @@ const wyprawy = defineCollection({
     organizator: z.string(),
     /** Kto z Ticady prowadzi wyprawę, pokazuje żółte oznaczenie. `osoby` to pliki z kadry, z nich są zdjęcia. */
     prowadzacy: z.object({ kto: z.string(), osoby: z.array(reference('kadra')).min(1) }).optional(),
+    /** Plik z `lodzie`, pokazuje pod wyprawą opis łodzi. */
+    lodz: reference('lodzie').optional(),
     zdjecia: z.array(z.union([z.string().startsWith('https://'), image()])).length(4),
     zdjeciaAlt: z.array(z.string()).default([]),
     zdjeciaZrodlo: z.string().optional(),
@@ -96,6 +98,20 @@ const wyprawy = defineCollection({
     wCenie: z.array(z.string()),
     osobno: z.array(z.string()),
     zasady: z.array(z.string()).default([]),
+  }),
+});
+
+const lodzie = defineCollection({
+  loader: pliki('lodzie'),
+  schema: ({ image }) => z.object({
+    nazwa: z.string(),
+    fakty: z.array(z.string()),
+    /** Pierwsze zdjęcie jest duże, trzy kolejne małe. */
+    zdjecia: z.array(image()).length(4),
+    zdjeciaAlt: z.array(z.string()).default([]),
+    zdjeciaZrodlo: z.string().optional(),
+    /** Rozwijane listy, pierwsza jest otwarta. */
+    listy: z.array(z.object({ tytul: z.string(), punkty: z.array(z.string()) })),
   }),
 });
 
@@ -139,4 +155,4 @@ const kadra = defineCollection({
   schema: ({ image }) => z.object({ imie: z.string(), rola: z.string(), kolejnosc: z.number(), zdjecie: image() }),
 });
 
-export const collections = { kursy, grupy, wyprawy, kalendarz, galeria, kadra };
+export const collections = { kursy, grupy, wyprawy, lodzie, kalendarz, galeria, kadra };

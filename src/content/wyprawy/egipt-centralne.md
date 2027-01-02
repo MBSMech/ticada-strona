@@ -11,6 +11,7 @@ fakty:
 cena: "1520 EUR + 2700 zł"
 cenaOpis: "druga kwota to przelot"
 organizator: "Nautica Safari"
+lodz: "safy-mar"
 prowadzacy:
   kto: "Monika i Sebastian Borek"
   osoby: ["monika-borek", "sebastian-borek"]
