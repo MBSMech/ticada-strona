@@ -58,7 +58,7 @@ Specjalizacja SSI Dry Suit Diving uczy, jak używać go bezpiecznie i wygodnie. 
 
 - Ukończone 12 lat
 - Certyfikat OWD lub równorzędny
-- Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania
+- Oświadczenie o stanie zdrowia, zalecamy też badania lekarskie
 
 ## Gdzie nurkujemy
 

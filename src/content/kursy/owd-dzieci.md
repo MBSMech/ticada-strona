@@ -53,7 +53,7 @@ Dziecko poznaje zasady bezpiecznego nurkowania i ćwiczy na basenie, a potem nur
 ## Czego potrzebuje dziecko
 
 - Ukończonych 10 lat
-- Badań lekarskich
+- Oświadczenia o stanie zdrowia podpisanego przez rodzica, zalecamy też badania lekarskie
 - Podstaw pływania
 
 ## Z kim nurkuje po kursie

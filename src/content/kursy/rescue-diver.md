@@ -61,7 +61,7 @@ Nie masz swojego sprzętu? Zapytaj nas o wypożyczenie.
 - Ukończonych 15 lat
 - Certyfikatu AOWD lub równorzędnego
 - Kursu pierwszej pomocy EFR z ostatnich 2 lat
-- Badań lekarskich
+- Oświadczenia o stanie zdrowia, zalecamy też badania lekarskie
 
 Masz od 12 do 15 lat? Zapytaj nas o możliwość udziału.
 

@@ -60,7 +60,7 @@ Wypożyczenie sprzętu nurkowego jest płatne osobno.
 
 - Ukończone 18 lat
 - Certyfikat AOWD lub równorzędny
-- Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania
+- Oświadczenie o stanie zdrowia, zalecamy też badania lekarskie
 
 ## Gdzie nurkujemy
 

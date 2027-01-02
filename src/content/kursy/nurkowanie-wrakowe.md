@@ -59,7 +59,7 @@ Wypożyczenie sprzętu jest płatne osobno.
 
 - Ukończone 15 lat
 - Certyfikat AOWD lub równorzędny
-- Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania
+- Oświadczenie o stanie zdrowia, zalecamy też badania lekarskie
 - Boja, kołowrotek, przyrząd do cięcia sieci i oświetlenie
 
 ## Gdzie nurkujemy

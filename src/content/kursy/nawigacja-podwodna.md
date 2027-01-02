@@ -60,7 +60,7 @@ Wypożyczenie sprzętu jest płatne osobno.
 
 - Ukończone 10 lat
 - Certyfikat OWD lub równorzędny
-- Zaświadczenie lekarskie o braku przeciwwskazań do nurkowania
+- Oświadczenie o stanie zdrowia, zalecamy też badania lekarskie
 
 ## Gdzie nurkujemy
 
