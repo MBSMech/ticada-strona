@@ -1,6 +1,7 @@
 ---
 import Uklad from '../../layouts/Uklad.astro';
 import PrzedWyjazdem from '../../components/PrzedWyjazdem.astro';
+import Prowadzacy from '../../components/Prowadzacy.astro';
 import { l, wyprawy, iso, zakres } from '../../pomoc';
 const W = await wyprawy();
 const mala = (s: string) => s.replace(/^(Od|Zalecane)/, (x) => x.toLowerCase());
@@ -21,7 +22,7 @@ import egipt08 from '../../assets/galeria/egipt/08.jpg';
 <section class="band" id="lista"><div class="wrap">
   <div class="head"><h2>Wyprawy 2027</h2></div>
   <div class="cards three">{W.map(({ id, data: w }) => { const k = karta(w); return (
-      <article class="card" data-do={w.do && iso(w.do)}><Zdj src={w.zdjecia[0]} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /><div><small>{w.kraj}, {k.kiedy}</small><h3>{k.tytul}</h3><p>{k.opis}</p><div class="foot"><strong>{k.cena}</strong><a class="btn dark" href={l(`/wyprawy/${id}/`)} aria-label={`Szczegóły: ${w.tytul}`}>Szczegóły</a></div></div></article>); })}</div>
+      <article class="card" data-do={w.do && iso(w.do)}><Zdj src={w.zdjecia[0]} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 400px" /><div><small>{w.kraj}, {k.kiedy}</small><h3>{k.tytul}</h3><p>{k.opis}</p>{w.prowadzacy && <Prowadzacy kto={w.prowadzacy} />}<div class="foot"><strong>{k.cena}</strong><a class="btn dark" href={l(`/wyprawy/${id}/`)} aria-label={`Szczegóły: ${w.tytul}`}>Szczegóły</a></div></div></article>); })}</div>
 </div></section>
 
 <PrzedWyjazdem />

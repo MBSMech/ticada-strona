@@ -85,6 +85,8 @@ const wyprawy = defineCollection({
     naKarcie: z.object({ tytul: z.string(), kiedy: z.string(), opis: z.string(), cena: z.string() }).optional(),
     fakty: z.array(z.string()),
     organizator: z.string(),
+    /** Kto z Ticady prowadzi wyprawę, pokazuje żółte oznaczenie z ikoną. */
+    prowadzacy: z.string().optional(),
     zdjecia: z.array(z.union([z.string().startsWith('https://'), image()])).length(4),
     zdjeciaAlt: z.array(z.string()).default([]),
     zdjeciaZrodlo: z.string().optional(),

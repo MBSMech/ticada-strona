@@ -11,6 +11,7 @@ fakty:
 cena: "1520 EUR + 2700 zł"
 cenaOpis: "druga kwota to przelot"
 organizator: "Nautica Safari"
+prowadzacy: "Monika i Sebastian Borek"
 zdjecia:
   - "../../assets/wyprawy/egipt-centralne/1.jpg"
   - "../../assets/wyprawy/egipt-centralne/2.jpg"
