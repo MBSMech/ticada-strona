@@ -34,7 +34,7 @@ Plik w `src/content/wyprawy/` i cztery zdjęcia w `src/assets/wyprawy/<nazwa>/`.
 ## Kurs
 Plik w `src/content/kursy/`. Góra pliku to karta, fakty i panel zapisów, dół to opis: najpierw wstęp, potem części od `##`, a po linii `---` dopisek na koniec.
 
-Kurs jest od razu na liście, w cenniku i w formularzu. Pole `standardy` z adresem strony SSI dodaje przycisk „Standardy SSI”.
+Kurs jest od razu na liście, w cenniku i w formularzu. Pole `standardy` z adresem strony SSI dodaje przycisk „Standardy SSI”. Pole `wiecej` dodaje na dole rozwijane „Więcej informacji” (wzór: `open-water-diver.md`).
 
 ## Album w galerii
 1. Zdjęcia do `src/assets/galeria/<album>/` jako `01.jpg`, `02.jpg`… Pierwsze jest okładką.

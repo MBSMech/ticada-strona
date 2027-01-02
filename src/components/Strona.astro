@@ -30,6 +30,10 @@ const dzien = (x?: Date) => (x ? iso(x) : undefined);
     <dl class="nums">{d.fakty.map((f: any) => <div class:list={{ now: f.doDnia }} data-do={dzien(f.doDnia)}><dt>{f.nazwa}</dt><dd>{f.wartosc}</dd></div>)}</dl>
     {d.standardy && <p class="row" style="margin:-16px 0 40px"><a class="btn line" href={d.standardy} target="_blank" rel="noopener">Standardy SSI</a></p>}
     <div class="cols">{c.czesci.map((h: string) => <div set:html={h} />)}</div>
+    {d.wiecej.length > 0 && <div class="extra-info"><h2>Więcej informacji</h2><div class="more">{d.wiecej.map((w: any) => <details><summary>{w.tytul}</summary>
+      {w.opis && <p>{w.opis}</p>}
+      {w.punkty.length > 0 && <ul class="ticks">{w.punkty.map((p: string) => <li>{p}</li>)}</ul>}
+      {w.link && <p><a class="ph" href={w.link} target="_blank" rel="noopener">{w.linkTekst}</a></p>}</details>)}</div></div>}
     {c.koniec && <div class="ending" set:html={c.koniec} />}
   </div>
 </div></section>

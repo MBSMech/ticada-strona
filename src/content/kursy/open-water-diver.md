@@ -25,6 +25,38 @@ fakty:
     wartosc: "do 18 m"
   - nazwa: "Czas szkolenia wg SSI"
     wartosc: "16–32 godz."
+standardy: "https://www.divessi.com/pl/get-certified/scuba-diving/open-water-diver"
+wiecej:
+  - tytul: "Sprawdzian pływacki przed wodami otwartymi"
+    opis: "Zanim zejdziesz pod wodę w morzu lub jeziorze, sprawdzamy, czy czujesz się w wodzie swobodnie. SSI wymaga dwóch rzeczy:"
+    punkty:
+      - "Krótkiego sprawdzianu pływania"
+      - "Unoszenia się na powierzchni wody"
+  - tytul: "Konto i aplikacja MySSI"
+    opis: "Przed startem zakładasz bezpłatny profil MySSI, na stronie albo w aplikacji na iOS i Androida. Masz w niej wszystko w jednym miejscu, także bez internetu:"
+    punkty:
+      - "Materiały do nauki"
+      - "Dziennik nurkowań"
+      - "Certyfikaty"
+    link: "https://www.divessi.com/pl/join-ssi/register-free/myssi-app"
+    linkTekst: "Zobacz aplikację MySSI"
+  - tytul: "Wybór centrum nurkowego"
+    opis: "Przy rejestracji SSI pyta, w którym centrum się szkolisz. Wybierz Ticadę. Możesz to później zmienić albo dodać kolejne centrum. W aplikacji akceptujesz też zasady ochrony danych (RODO)."
+  - tytul: "Dokumenty przed kursem"
+    opis: "Dwa pierwsze wypełniasz przed startem kursu. Za osobę niepełnoletnią podpisuje rodzic lub opiekun."
+    punkty:
+      - "Kodeks Odpowiedzialnego Nurka SSI"
+      - "Oświadczenie o stanie zdrowia z kwestionariuszem, a jeśli trzeba, zgoda lekarza na nurkowanie"
+      - "Dokument ukończenia szkolenia, który przed certyfikacją wypełnia instruktor"
+    link: "https://www.divessi.com/pl/training/responsible-diver-code-scuba"
+    linkTekst: "Przeczytaj Kodeks Odpowiedzialnego Nurka"
+  - tytul: "Z czego składa się koszt kursu"
+    opis: "W każdym centrum SSI na koszt szkolenia składają się cztery elementy. Nie wiesz, co obejmuje cena u nas? Zadzwoń, wszystko wyjaśnimy."
+    punkty:
+      - "Cyfrowe materiały szkoleniowe"
+      - "Nauka teorii i zajęcia w wodzie"
+      - "Nurkowania szkoleniowe na wodach otwartych"
+      - "Certyfikat"
 zapisy:
   tytul: "Zarezerwuj kurs"
   opcje:

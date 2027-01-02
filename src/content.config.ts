@@ -33,6 +33,8 @@ const strona = (image: any) => ({
   fakty: z.array(z.object({ nazwa: z.string(), wartosc: z.string(), doDnia: z.coerce.date().optional() })).default([]),
   /** Adres strony ze standardami kursu, pokazuje przycisk „Standardy SSI”. */
   standardy: z.string().url().optional(),
+  /** Rozwijane „Więcej informacji” na dole strony. */
+  wiecej: z.array(z.object({ tytul: z.string(), opis: z.string().optional(), punkty: z.array(z.string()).default([]), link: z.string().url().optional(), linkTekst: z.string().optional() })).default([]),
   zapisy: zapisy.optional(),
 });
 

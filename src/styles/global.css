@@ -183,6 +183,7 @@ input,select{font:inherit;min-height:48px;padding:8px 14px;border:1px solid #6f9
 .term{display:grid;gap:8px;justify-items:start;width:100%;padding:24px;border-radius:20px;background:var(--navy);color:#fff}
 .term b{font:600 23px/1.2 'Jost Variable',sans-serif}.term .btn{margin-top:8px}
 .more{width:100%}.more .ticks{padding-bottom:20px}
+.extra-info{margin-top:clamp(36px,5vw,56px)}.extra-info h2{font-size:30px;margin:0 0 8px}.extra-info details p{margin:0;max-width:70ch}
 .plan{list-style:none;margin:0;padding:0 0 14px}.plan li{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:7px 0}
 
 .foot .btn{text-align:center}.term span:first-child{font:600 26px/1.1 'Jost Variable',sans-serif;color:var(--sun)}
