@@ -19,7 +19,7 @@ const kiedy = w.od && w.do ? zakres(w.od, w.do) : '';
     <div><Zdj src={duze} alt={w.zdjeciaAlt[0] ?? w.tytul} eager /><div class="trio">{male.map((z, i) => <Zdj src={z} alt={w.zdjeciaAlt[i + 1] ?? ''} widths={[320, 640]} sizes="(max-width: 720px) 33vw, 200px" />)}</div>
       {w.zdjeciaZrodlo && <p class="mini" style="margin:0">Zdjęcia: {w.zdjeciaZrodlo}</p>}
       {w.cena && <div class="term"><span>{kiedy}</span><b>{w.cena}</b><span>Cena za osobę, {w.cenaOpis}. Organizator: {w.organizator}.</span><button class="btn" data-join={w.tytul} data-do={w.do && iso(w.do)}>Zapytaj o miejsce</button></div>}</div>
-    <div><h1 class="big">{w.tytul}</h1><ul class="facts">{w.fakty.map((f) => <li>{f}</li>)}</ul>{w.prowadzacy && <Prowadzacy kto={w.prowadzacy} />}<Fragment set:html={linki(wpis.rendered?.html ?? '')} />
+    <div><h1 class="big">{w.tytul}</h1><ul class="facts">{w.fakty.map((f) => <li>{f}</li>)}</ul>{w.prowadzacy && <Prowadzacy {...w.prowadzacy} />}<Fragment set:html={linki(wpis.rendered?.html ?? '')} />
       {w.album && <AlbumLink album={w.album} tekst={w.albumTekst} />}
       <div class="more">
         <details open><summary>Plan wyprawy</summary><ol class="plan">{w.plan.map((p) => <li><b>{p.dzien}</b>{p.opis}</li>)}</ol><p>Program może się zmienić ze względu na pogodę.</p></details>

@@ -1,5 +1,8 @@
 ---
-// Wyróżnione oznaczenie, kto prowadzi wyprawę: ikona maski nurkowej i nazwiska.
-const { kto } = Astro.props;
+// Wyróżnione oznaczenie, kto prowadzi wyprawę: małe zdjęcia z kadry i nazwiska.
+import { Image } from 'astro:assets';
+import { getEntries } from 'astro:content';
+const { kto, osoby } = Astro.props;
+const zdjecia = (await getEntries(osoby)).map((o: any) => o.data.zdjecie);
 ---
-<p class="lead"><i><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v4.5a3.5 3.5 0 0 1-3.5 3.5c-2.2 0-2.3-2.5-4-2.5S8.7 16 6.5 16A3.5 3.5 0 0 1 3 12.5Z"></path><path d="M21.5 3v13a4 4 0 0 1-4 4H14"></path></svg></i><span><small>Prowadzący</small><b>{kto}</b></span></p>
+<p class="lead"><i>{zdjecia.map((z) => <u><Image src={z} alt="" width={200} height={200} fit="cover" /></u>)}</i><span><small>Prowadzący</small><b>{kto}</b></span></p>

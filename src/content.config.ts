@@ -1,4 +1,4 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -85,8 +85,8 @@ const wyprawy = defineCollection({
     naKarcie: z.object({ tytul: z.string(), kiedy: z.string(), opis: z.string(), cena: z.string() }).optional(),
     fakty: z.array(z.string()),
     organizator: z.string(),
-    /** Kto z Ticady prowadzi wyprawę, pokazuje żółte oznaczenie z ikoną. */
-    prowadzacy: z.string().optional(),
+    /** Kto z Ticady prowadzi wyprawę, pokazuje żółte oznaczenie. `osoby` to pliki z kadry, z nich są zdjęcia. */
+    prowadzacy: z.object({ kto: z.string(), osoby: z.array(reference('kadra')).min(1) }).optional(),
     zdjecia: z.array(z.union([z.string().startsWith('https://'), image()])).length(4),
     zdjeciaAlt: z.array(z.string()).default([]),
     zdjeciaZrodlo: z.string().optional(),
