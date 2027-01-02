@@ -5,4 +5,4 @@ import { getEntries } from 'astro:content';
 const { kto, osoby } = Astro.props;
 const zdjecia = (await getEntries(osoby)).map((o: any) => o.data.zdjecie);
 ---
-<p class="lead"><i>{zdjecia.map((z) => <u><Image src={z} alt="" width={200} height={200} fit="cover" /></u>)}</i><span><small>Prowadzący</small><b>{kto}</b></span></p>
+<p class="lead"><i>{zdjecia.map((z) => <u><Image src={z} alt="" width={200} height={200} fit="cover" loading="eager" decoding="sync" /></u>)}</i><span><small>Prowadzący</small><b>{kto}</b></span></p>

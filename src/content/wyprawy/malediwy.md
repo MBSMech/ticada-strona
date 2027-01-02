@@ -2,53 +2,25 @@
 tytul: "Malediwy: trasa centralna"
 kraj: "Malediwy"
 kolejnosc: 5
-naKarcie:
-  tytul: "Trasa centralna"
-  kiedy: "kilka terminów"
-  opis: "16–17 nurkowań, AOWD i 40 nurkowań"
-  cena: "2590 USD + przelot"
-terminy:
-  - od: 2027-01-31
-    do: 2027-02-07
-    lodz: "MV Seascape"
-    cena: "2590 USD"
-    przelot: "4,5–6 tys. zł"
-    wolne: false
-  - od: 2027-02-13
-    do: 2027-02-20
-    lodz: "Ocean Sapphire"
-    cena: "2100 USD"
-    przelot: "ok. 6 tys. zł"
-    wolne: false
-  - od: 2027-04-04
-    do: 2027-04-11
-    lodz: "MV Seascape"
-    cena: "2590 USD"
-    przelot: "4,5–6 tys. zł"
-    wolne: true
-  - od: 2027-11-28
-    do: 2027-12-05
-    lodz: "MV Seascape"
-    cena: "2590 USD"
-    przelot: "4,5–6 tys. zł"
-    wolne: true
-  - od: 2027-12-05
-    do: 2027-12-12
-    lodz: "MV Seascape"
-    cena: "2590 USD"
-    przelot: "4,5–6 tys. zł"
-    wolne: true
-uwaga: "Cena za osobę w kajucie na dolnym pokładzie, dopłata do górnej 100 USD. Terminy dotyczą rejsu: wylot z Polski jest zwykle dzień wcześniej, a powrót dzień później. Stan miejsc według nautica.pl z 27.12.2026."
+od: 2027-11-28
+do: 2027-12-05
+cena: "2590 USD + przelot"
+cenaOpis: "kajuta na dolnym pokładzie, do górnej dopłata 100 USD. Przelot kosztuje zwykle 4,5–6 tys. zł"
+uwaga: "Termin dotyczy rejsu: wylot z Polski jest zwykle dzień wcześniej, a powrót dzień później."
 fakty:
   - "9 dni z podróżą"
   - "16–17 nurkowań"
   - "AOWD i 40 nurkowań"
+  - "Łódź MV Seascape"
 organizator: "Nautica Safari"
+prowadzacy:
+  kto: "Monika i Sebastian Borek"
+  osoby: ["monika-borek", "sebastian-borek"]
 zdjecia:
-  - "https://nautica.pl/wp-content/uploads/2026/01/Malediwy-7.jpg"
-  - "https://nautica.pl/wp-content/uploads/2026/01/DSC0168-scaled-1.jpg"
-  - "https://nautica.pl/wp-content/uploads/2026/01/duzosharkowprez-scaled-1.jpg"
-  - "https://nautica.pl/wp-content/uploads/2026/01/DSC1055-1.jpg"
+  - "../../assets/wyprawy/malediwy/1.jpg"
+  - "../../assets/wyprawy/malediwy/2.jpg"
+  - "../../assets/wyprawy/malediwy/3.jpg"
+  - "../../assets/wyprawy/malediwy/4.jpg"
 zdjeciaAlt:
   - "Manta i nurek na Malediwach"
   - "Łódź safari o zachodzie słońca"
@@ -95,4 +67,6 @@ zasady:
   - "Bez rękawiczek"
 ---
 
-Rejs z Male przez atole South Male, Vaavu, Ari i North Male. Dużo nurkowań w prądzie, który przyciąga manty, rekiny i wielkie ławice. Na łodzi jest polski przewodnik, a nitrox masz w cenie.
+Rejs z Male przez atole South Male, Vaavu, Ari i North Male. Dużo nurkowań w prądzie, który przyciąga manty, rekiny i wielkie ławice. Nitrox masz w cenie.
+
+Widoczność to zwykle 20–30 m, a woda ma 28–30°C, więc wystarczy pianka 3–5 mm. Sprzęt i butle płyną na osobnej łodzi dhoni, dlatego na pokładzie jest cicho i wygodnie.
