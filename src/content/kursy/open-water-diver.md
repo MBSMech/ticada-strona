@@ -46,7 +46,7 @@ wiecej:
     opis: "Dwa pierwsze wypełniasz przed startem kursu. Za osobę niepełnoletnią podpisuje rodzic lub opiekun."
     punkty:
       - "Kodeks Odpowiedzialnego Nurka SSI"
-      - "Oświadczenie o stanie zdrowia z kwestionariuszem, a jeśli trzeba, zgoda lekarza na nurkowanie"
+      - "Oświadczenie o stanie zdrowia z kwestionariuszem, a jeśli trzeba, zgoda lekarza na nurkowanie. Badania lekarskie zalecamy każdemu"
       - "Dokument ukończenia szkolenia, który przed certyfikacją wypełnia instruktor"
     link: "https://www.divessi.com/pl/training/responsible-diver-code-scuba"
     linkTekst: "Przeczytaj Kodeks Odpowiedzialnego Nurka"
@@ -110,7 +110,7 @@ Po kursie nurkujesz do 18 m z partnerem, który ma co najmniej taki sam stopień
 ## Czego potrzebujesz
 
 - Ukończonych 10 lat
-- Badań lekarskich
+- Oświadczenia o stanie zdrowia, zalecamy też badania lekarskie
 - Podstaw pływania
 
 Wcześniejsze doświadczenie w nurkowaniu nie jest potrzebne.
