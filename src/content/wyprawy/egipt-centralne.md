@@ -8,6 +8,7 @@ fakty:
   - "8 dni"
   - "3–4 nurkowania dziennie"
   - "Od OWD / P1"
+  - "Cała łódź tylko dla Ticady"
 cena: "1520 EUR + 2700 zł"
 cenaOpis: "druga kwota to przelot"
 organizator: "Nautica Safari"
