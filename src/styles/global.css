@@ -262,7 +262,10 @@ a.card{text-decoration:none;position:relative}a.card:hover h3{text-decoration:un
  #bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;z-index:19;left:0;right:0;bottom:0;padding:10px 14px;background:var(--bg);border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
-.hero.trip>img,.hero.egipt>img{object-position:82% 50%}
+.hero.trip>img{object-position:82% 50%}
+/* Zdjęcie grupowe: cała grupa u góry, tekst pod nią */
+.hero.grupa{--h:min(38vw,68vh);min-height:0;padding-top:calc(var(--h) - 10px);padding-bottom:36px;background:#04121f}.hero.grupa>img{height:var(--h);bottom:auto;object-position:50% -11.3vw}.hero.grupa::before{background:linear-gradient(180deg,#04121f00 calc(var(--h)*.8),#04121f var(--h))}.hero.grupa h1{max-width:none}.hero.grupa .wrap{gap:14px}
+@media(max-width:760px){.hero.grupa{--h:62vw;padding-top:calc(var(--h) + 16px)}.hero.grupa>img{object-position:50% 40%}}
 /* opisy z plików Markdown */
 .cols h3+p{margin:0}.cols p+p,.cols ul+p{margin:12px 0 0}.ending{margin:32px 0 0}.ending p{margin:0}
 h1.big{font-size:clamp(30px,4vw,46px)}#calh{font-size:clamp(30px,4vw,46px)}

@@ -7,11 +7,11 @@ const W = await wyprawy();
 const mala = (s: string) => s.replace(/^(Od|Zalecane|Łódź)/, (x) => x.toLowerCase());
 const karta = (w: any) => w.naKarcie ?? { tytul: w.tytul, kiedy: zakres(w.od, w.do), opis: w.fakty.slice(1).map((f: string, i: number) => (i ? mala(f) : f)).join(', '), cena: w.cena };
 import Zdj from '../../components/Zdj.astro';
-import egipt08 from '../../assets/galeria/egipt/08.jpg';
+import grupa from '../../assets/strony/wyprawy-grupa.jpg';
 ---
-<Uklad tytul="Wyprawy nurkowe 2027 | Ticada" opis="Safari nurkowe w Egipcie, na Malediwach i Raja Ampat w 2027 roku. Terminy, plan i ceny." dzial="wyprawy" zdjecie={egipt08}>
-<section class="hero egipt">
-  <Zdj src={egipt08} alt="Delfiny sfotografowane na wyprawie do Egiptu" />
+<Uklad tytul="Wyprawy nurkowe 2027 | Ticada" opis="Safari nurkowe w Egipcie, na Malediwach i Raja Ampat w 2027 roku. Terminy, plan i ceny." dzial="wyprawy" zdjecie={grupa}>
+<section class="hero grupa">
+  <Zdj src={grupa} alt="Uczestnicy wyprawy Ticady na pokładzie łodzi na Malediwach" eager sizes="100vw" />
   <div class="wrap">
     <h1>Wyprawy nurkowe</h1>
     <p>Mieszkasz na łodzi i nurkujesz kilka razy dziennie w miejscach, do których nie dopływają jednodniowe wycieczki.</p>
