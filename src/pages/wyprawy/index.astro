@@ -4,7 +4,7 @@ import PrzedWyjazdem from '../../components/PrzedWyjazdem.astro';
 import Prowadzacy from '../../components/Prowadzacy.astro';
 import { l, wyprawy, iso, zakres } from '../../pomoc';
 const W = await wyprawy();
-const mala = (s: string) => s.replace(/^(Od|Zalecane|Łódź|Cała)/, (x) => x.toLowerCase());
+const mala = (s: string) => s.replace(/^(Od|Zalecane|Łódź)/, (x) => x.toLowerCase());
 const karta = (w: any) => w.naKarcie ?? { tytul: w.tytul, kiedy: zakres(w.od, w.do), opis: w.fakty.slice(1).map((f: string, i: number) => (i ? mala(f) : f)).join(', '), cena: w.cena };
 import Zdj from '../../components/Zdj.astro';
 import egipt08 from '../../assets/galeria/egipt/08.jpg';
