@@ -11,6 +11,7 @@ fakty:
 cena: "1280 EUR + 2500 zł"
 cenaOpis: "druga kwota to przelot"
 organizator: "Nautica Safari"
+lodz: "safy-mar"
 zdjecia:
   - "../../assets/wyprawy/egipt-techniczne/1.jpg"
   - "../../assets/wyprawy/egipt-techniczne/2.jpg"
