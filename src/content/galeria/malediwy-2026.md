@@ -1,5 +1,5 @@
 ---
-tytul: "Malediwy 2026"
+tytul: "Malediwy"
 opis: "Safari nurkowe"
 kolejnosc: 3
 kategorie:
