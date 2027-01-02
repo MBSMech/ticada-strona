@@ -35,7 +35,7 @@ import pierwszaLekcja02 from '../assets/galeria/pierwsza-lekcja/02.jpg';
 
 <section class="band"><div class="wrap">
   <div class="head"><h2>Od czego najczęściej zaczynacie</h2></div>
-  <div class="cards three">{[lekcja, owd].map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} />)}<Karta {...pocz.data} krotko={pocz.data.kiedy} /></div>
+  <div class="cards three">{[lekcja, owd].map((k) => <Karta {...k.data} href={`/nurkowanie/${k.id}/`} wyroznik={k === owd ? 'Najczęściej wybierany' : undefined} />)}<Karta {...pocz.data} krotko={pocz.data.kiedy} /></div>
 </div></section>
 
 <Kalendarz />

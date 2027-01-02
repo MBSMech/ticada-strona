@@ -67,6 +67,7 @@ header .btn{min-height:44px;padding:6px 22px;font-size:16px;white-space:nowrap}
 .three{grid-template-columns:repeat(3,1fr)}
 .card{display:flex;flex-direction:column;background:var(--card);color:var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .card>img{aspect-ratio:3/2}
+.card.top{position:relative;box-shadow:0 0 0 3px var(--btn)}.badge{position:absolute;top:14px;left:14px;padding:6px 16px;border-radius:99px;background:var(--btn);color:var(--navy);font-style:normal;font-weight:700;font-size:15px}
 .card>div{display:flex;flex-direction:column;gap:10px;padding:22px;flex:1}
 .card p{color:var(--soft);font-size:16px}
 .card small{font-size:15px;font-weight:600;color:var(--sky)}
