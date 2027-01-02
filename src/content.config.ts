@@ -87,7 +87,7 @@ const wyprawy = defineCollection({
     naKarcie: z.object({ tytul: z.string(), kiedy: z.string(), opis: z.string(), cena: z.string() }).optional(),
     fakty: z.array(z.string()),
     organizator: z.string(),
-    /** Kto z Ticady prowadzi wyprawę, pokazuje żółte oznaczenie. `osoby` to pliki z kadry, z nich są zdjęcia. */
+    /** Kto z Ticady prowadzi wyprawę, pokazuje pomarańczowe oznaczenie. `osoby` to pliki z kadry, z nich są zdjęcia. */
     prowadzacy: z.object({ kto: z.string(), osoby: z.array(reference('kadra')).min(1) }).optional(),
     /** Plik z `lodzie`, pokazuje pod wyprawą opis łodzi. */
     lodz: reference('lodzie').optional(),
